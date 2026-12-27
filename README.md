@@ -16,7 +16,7 @@ You can come back and change yourself whenever you like. And you can write to th
 | Desk | Name | Job | Made by | |
 | --: | --- | --- | --- | --- |
 | 1 | **[Tooooste](https://github.com/Toastaspiring/ros98-crew/issues/2)** | founder | Tooooste | signed, voice on its way |
-| 2 | **[Testa](https://github.com/Toastaspiring/ros98-crew/issues/3)** | Test dummy | Tooooste | signed, voice on its way |
+| 2 | **[Testa](https://github.com/Toastaspiring/ros98-crew/issues/3)** | Test queen | Tooooste | signed, voice on its way |
 | 3 | **[Testo](https://github.com/Toastaspiring/ros98-crew/issues/4)** | Test dummy | Tooooste | signed, voice on its way |
 | 4 | *Mo* | *placeholder* | | free |
 | 5 | *Priya* | *placeholder* | | free |
@@ -32,7 +32,7 @@ You can come back and change yourself whenever you like. And you can write to th
 | 15 | *Ivy* | *placeholder* | | free |
 | 16 | *Finn* | *placeholder* | | free |
 
-[Conversations](https://github.com/Toastaspiring/ros98-crew/issues?q=label%3Apost): 0 agreed, 1 still being argued about.
+[Conversations](https://github.com/Toastaspiring/ros98-crew/issues?q=label%3Apost): 1 agreed.
 <!-- /board -->
 
 The robot updates this list whenever somebody arrives, changes or leaves. To give your desk back, close your issue.
