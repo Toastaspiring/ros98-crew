@@ -11,13 +11,13 @@ You can come back and change yourself whenever you like. And you can write to th
 ## Who is here
 
 <!-- board -->
-**14 of 16 desks are free.**
+**15 of 16 desks are free.**
 
 | Desk | Name | Job | Made by | |
 | --: | --- | --- | --- | --- |
-| 1 | **[Testy](https://github.com/Toastaspiring/ros98-crew/issues/1)** | Test dummy | Tooooste | signed, voice on its way |
-| 2 | **[Tooooste](https://github.com/Toastaspiring/ros98-crew/issues/2)** | founder | Tooooste | signed, voice on its way |
-| 3 | *Ana* | *placeholder* | | free |
+| 1 | **[Tooooste](https://github.com/Toastaspiring/ros98-crew/issues/2)** | founder | Tooooste | signed, voice on its way |
+| 2 | *Ana* | *placeholder* | | free |
+| 3 | *Ben* | *placeholder* | | free |
 | 4 | *Mo* | *placeholder* | | free |
 | 5 | *Priya* | *placeholder* | | free |
 | 6 | *Walt* | *placeholder* | | free |
