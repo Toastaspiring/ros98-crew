@@ -125,7 +125,7 @@ function looks() {
   const paints = h('div', { class: 'swatches', role: 'group', 'aria-label': 'Colour of the card' }, COLORS.map((c, i) => h('button', { type: 'button', style: `background:${c}`, 'aria-label': `Colour ${i + 1}`, 'aria-pressed': npc.tint === i, onclick: (e) => { npc.tint = i; for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', b === e.currentTarget); save(); } })));
   drawRack();
   drawSaved();
-  return [head('Who are you on Roblox?', 'Your avatar walks in exactly as it is: clothes, hair, everything. You can change it afterwards, or dress somebody from zero.'),
+  return [head('Who are you on Roblox?', 'Your avatar walks in with everything it wears: clothes, hair, the strange hat. You can change it afterwards, or dress somebody from zero. (In the office everybody has the classic block body. The chairs insist.)'),
     h('div', { class: 'ask' }, who, get), say, saved, rack,
     h('h3', {}, 'Put something on'), h('p', { class: 'fine' }, 'Search for it, or type the number of an item. It does not have to be yours. In here, everything is free.'), h('div', { class: 'ask' }, what, add), note, found,
     h('h3', {}, 'Colour of your card'), paints];
