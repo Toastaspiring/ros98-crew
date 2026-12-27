@@ -1,0 +1,43 @@
+name: New in the office
+description: Puts somebody on the list. The wizard on the site fills this in for you.
+title: "New in the office: "
+labels: ["crew"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Nearly done!** Everything below comes from the wizard at https://toastaspiring.github.io/ros98-crew. Press the green button, and there is a desk with your name on it.
+        If this form is empty, please start [over there](https://toastaspiring.github.io/ros98-crew). It is much more fun.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: What everybody in the office calls this person. Please no real full names.
+    validations:
+      required: true
+  - type: input
+    id: job
+    attributes:
+      label: Job
+    validations:
+      required: true
+  - type: input
+    id: by
+    attributes:
+      label: Made by
+      description: The name for the credits. A nickname is fine.
+    validations:
+      required: true
+  - type: input
+    id: roblox
+    attributes:
+      label: Roblox avatar
+    validations:
+      required: false
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: Looks, personality, routine and words, squeezed into one line. Please do not touch, it bites.
+    validations:
+      required: true

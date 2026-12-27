@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ROS 98 Crew</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bring your Roblox avatar into the office of ROS 98: give it a personality, a routine and your own voice, right here in your browser.">
+<meta name="theme-color" content="#4a8fe2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ROS 98 Crew">
+<meta property="og:description" content="16 desks, and nobody real at them. Bring your Roblox avatar, say what you are like, lend it your voice, and you work here. Pay: 0 Robux.">
+<meta property="og:url" content="https://toastaspiring.github.io/ros98-crew/">
+<meta property="og:image" content="https://toastaspiring.github.io/ros98-crew/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/ui/logo.png">
+<link rel="apple-touch-icon" href="img/ui/logo.png">
+<link rel="preload" href="fonts/PatrickHand-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/PermanentMarker-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<main id="home">
+  <header class="hero">
+    <div class="words">
+      <h1><img class="name" src="img/ui/name.webp" width="1100" height="544" alt="ROS 98 Crew"></h1>
+      <div class="say" data-ink="3.6" data-round="24">
+        <p><b>Hi, I'm Tooooste!</b> I made ROS 98. There is an office in it with 16 desks, and everybody who sits there is made up. I would rather have <b>you</b>.</p>
+        <p>Bring your Roblox avatar, tell me what you are like and what you do all day, and lend it your voice. Then you work in my office. Even when you are offline. Sorry about that.</p>
+        <p class="small">And speak up, please. I live in a snow globe.</p>
+        <svg class="tail" viewBox="0 0 48 44" aria-hidden="true"><path class="in" d="M-5 3L43 13L-5 39Z"/><path class="edge" d="M-1 4C14 5 30 8 44 13C30 20 14 30-1 38"/></svg>
+      </div>
+      <p class="go">
+        <button type="button" class="button big" data-new data-ink="3.4" data-round="12" data-boil>Make yourself</button>
+        <span id="mine" hidden><a class="button" href="#" data-ink="3" data-round="12" data-boil>Go on</a></span>
+        <a class="button" href="#office" data-ink="3" data-round="12" data-boil>Who is here?</a>
+      </p>
+    </div>
+    <img class="host" src="img/me-hello.webp" width="562" height="729" alt="Tooooste's avatar waves at you. Red hair, Christmas sweater, and a snow globe instead of a helmet.">
+  </header>
+
+  <section class="win" id="office" data-ink="4.2">
+    <div class="title" data-ink="3.4" data-under><img src="img/ui/user.webp" alt="" width="30" height="30"><h2>The office</h2><span class="extra" id="tally"></span><span class="knobs" aria-hidden="true"><i data-knob="fold">_</i><i data-knob="big">▢</i><i data-knob="drop">×</i></span></div>
+    <div class="tools">
+      <div class="filter" role="group" aria-label="Show">
+        <button type="button" data-show="all" aria-pressed="true" data-ink="2.6" data-round="9">Everybody <b></b></button>
+        <button type="button" data-show="real" aria-pressed="false" data-ink="2.6" data-round="9">Real people <b></b></button>
+        <button type="button" data-show="free" aria-pressed="false" data-ink="2.6" data-round="9">Free desks <b></b></button>
+      </div>
+      <button type="button" class="button" id="pick" data-ink="3" data-round="12" data-boil><img src="img/boss.webp" alt="" width="34" height="43"> Let the boss pick a desk</button>
+    </div>
+    <ol class="cards" id="cards"></ol>
+    <p class="nobody" id="nobody" hidden></p>
+    <div class="status"><span id="news" role="status">Asking GitHub who is here...</span><a data-repo="/issues?q=label%3Acrew" href="#office">The same list on GitHub</a></div>
+  </section>
+
+  <div class="pair" id="how">
+    <section class="win" data-ink="4.2">
+      <div class="title" data-ink="3.4" data-under><img src="img/ui/notepad.webp" alt="" width="30" height="30"><h2>readme.txt</h2><span class="knobs" aria-hidden="true"><i data-knob="fold">_</i><i data-knob="big">▢</i><i data-knob="drop">×</i></span></div>
+      <ol class="steps">
+        <li><img src="img/ui/user.webp" alt="" width="76" height="76"><div><h3>Walk in</h3><p>Type your Roblox name, and your avatar stands here, with everything it wears. Or dress somebody piece by piece, with anything from the catalogue. In here it is all free.</p></div></li>
+        <li><img src="img/ui/computer.webp" alt="" width="76" height="76"><div><h3>Be somebody</h3><p>How you walk, what you do when the servers burn, how many donuts a day, when you go home. And of course what you say. Stuck? Roll the dice, or steal a line from a colleague.</p></div></li>
+        <li><img src="img/ui/mic.webp" alt="" width="76" height="76"><div><h3>Say it</h3><p>Your lines, your voice, right here in the browser. You see where to breathe and a blue line for the melody. Mess it up as often as you like. The bin is patient.</p></div></li>
+        <li><img src="img/ui/floppy.webp" alt="" width="76" height="76"><div><h3>Sign</h3><p>You get one small file. Drop it into our Discord chat, put yourself on the list, and one of the placeholders gets to go home.</p></div></li>
+      </ol>
+    </section>
+    <section class="offer" aria-labelledby="offer">
+      <img class="strip" src="img/ui/strip.webp" alt="" width="150" height="46">
+      <h2 id="offer">Job offer</h2>
+      <dl>
+        <dt>Pay</dt><dd>0 Robux. We asked the boss for more. He pushed the question off the table.</dd>
+        <dt>Hours</dt><dd>Your choice: early bird, night owl, or never going home. We have day and night now.</dd>
+        <dt>You need</dt><dd>A Roblox avatar, a microphone (the one in your phone will do), and no shame.</dd>
+        <dt>You get</dt><dd>A desk, your name in the credits, and a cat who ignores you personally.</dd>
+      </dl>
+      <img class="boss" src="img/boss.webp" alt="The boss: an orange cat with a tie, eyes closed" width="424" height="535" loading="lazy">
+      <p class="sign">signed, The Boss <span>(paw print pending)</span></p>
+    </section>
+  </div>
+
+  <section class="win" id="questions" data-ink="4.2">
+    <div class="title" data-ink="3.4" data-under><img src="img/ui/help.webp" alt="" width="30" height="30"><h2>Questions nobody asked</h2><span class="knobs" aria-hidden="true"><i data-knob="fold">_</i><i data-knob="big">▢</i><i data-knob="drop">×</i></span></div>
+    <div class="answers">
+      <details><summary>Do I have to be myself?</summary><p>No. Be your evil twin, your grandmother, or a very ambitious lamp. Only not a real person who does not know about it.</p></details>
+      <details><summary>What if I don't want to talk?</summary><p>Then skip that part. A robot reads your lines. He tries really hard. It's really bad.</p></details>
+      <details><summary>I don't have a good microphone.</summary><p>Take your phone, go to a room with a bed in it, and put a blanket over your head. You will look silly and sound great. Hold the phone a hand away from your mouth, a bit to the side.</p></details>
+      <details><summary>I have an accent.</summary><p>Perfect, everybody has one. Keep yours. Just don't put on a fake one: Olga would notice, and she writes reports.</p></details>
+      <details><summary>What happens to the people who are here now?</summary><p>They are placeholders. For every real person, one of them goes home. We have not told them yet. Please do not tell Ben, he only started on Monday.</p></details>
+      <details><summary>What happens to my recordings?</summary><p>They stay on your device until you send me the file. No upload, no account, no cookies. Then the good takes go into the game, which means they get uploaded to Roblox. If you change your mind one day, tell me and I take them out again.</p></details>
+      <details><summary>Where does my avatar come from?</summary><p>From Roblox, by way of roproxy.com, a public mirror that websites are allowed to ask. It gets the name you type, and nothing else.</p></details>
+      <details><summary>I'm not 18 yet.</summary><p>No problem. Just ask a parent first, please, and use a nickname. They may not laugh at the donut lines, but ask anyway.</p></details>
+      <details><summary>Can I make more than one?</summary><p>If there is a free desk, sure. Please make them different. They all eat lunch together.</p></details>
+      <details><summary>Is the cat for sale?</summary><p>No. Tim asked.</p></details>
+    </div>
+  </section>
+</main>
+
+<main id="maker" hidden></main>
+<main id="booth" hidden></main>
+
+<footer class="bar">
+  <button type="button" class="start" id="start" aria-haspopup="menu" aria-expanded="false" data-ink="3" data-round="8"><img src="img/ui/logo.png" alt="" width="28" height="28">Start</button>
+  <a class="task" id="task-office" href="#office" data-ink="2.4" data-round="7"><img src="img/ui/user.webp" alt="" width="22" height="22"><span>The office</span></a>
+  <a class="task" id="task-npc" href="#" hidden data-ink="2.4" data-round="7"><img src="img/ui/computer.webp" alt="" width="22" height="22"><span></span></a>
+  <span class="tray" data-ink="2.2" data-round="7"><button type="button" id="mute" title="Does nothing. It only feels good." aria-label="A speaker button that does nothing"><img src="img/ui/speaker.webp" alt="" width="24" height="24"></button><time id="clock"></time></span>
+</footer>
+
+<div class="menu" id="menu" role="menu" hidden data-ink="3.6">
+  <span class="side" aria-hidden="true">ROS 98 Crew</span>
+  <div>
+    <button type="button" role="menuitem" data-do="new"><img src="img/ui/computer.webp" alt="" width="34" height="34">Make somebody</button>
+    <button type="button" role="menuitem" data-do="mine"><img src="img/ui/cd.webp" alt="" width="34" height="34">My people</button>
+    <a role="menuitem" href="#office"><img src="img/ui/user.webp" alt="" width="34" height="34">The office</a>
+    <a role="menuitem" href="#how"><img src="img/ui/notepad.webp" alt="" width="34" height="34">How it works</a>
+    <button type="button" role="menuitem" data-do="boss"><img src="img/ui/find.webp" alt="" width="34" height="34">Find the boss...</button>
+    <a role="menuitem" href="https://www.roblox.com/games/110008639760551"><img src="img/ui/globe.webp" alt="" width="34" height="34">Play ROS 98</a>
+    <a role="menuitem" data-repo="" href="#office"><img src="img/ui/chat.webp" alt="" width="34" height="34">GitHub</a>
+    <button type="button" role="menuitem" data-do="off"><img src="img/ui/shutdown.webp" alt="" width="34" height="34">Shut Down...</button>
+  </div>
+</div>
+
+<noscript><p class="noscript">This page needs JavaScript. So does Kevin.</p></noscript>
+</body>
+</html>

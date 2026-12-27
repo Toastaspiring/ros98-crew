@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#8fd0f5;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font:14px sans-serif">
+<script type="module">
+import { doll } from '../js/doll.js'; import { item } from '../js/roblox.js';
+const LOOK = { kevin: ['#eab892', 13477818, 125369932, 382537085, 129458426, 10725826963], ana: ['#cc8e69', 3814496544, 30200246, 382537569, 11159990982, 7178744611], ben: ['#ffd6b4', 376524487, 11884330, 382537950, 11180212350, 7178740556], priya: ['#a06842', 727320511, 121390054, 4047886060, 398634487, 10725626210],
+  walt: ['#ffe0c4', 12730109, 461493477, 129459077, 10725826963, 6984769289], zoe: ['#ffcc99', 248286896, 4047884939, 398635338, 15548514852, 6984765766], finn: ['#ffd2ac', 34331160, 4047884046, 398635338, 11180212350], mo: ['#af7d56', 188694851, 10467314620, 398633584, 382538503, 107149502146344, 7192553841, 7192664790] };
+let n = 0;
+for (const [who, [skin, ...ids]] of Object.entries(LOOK)) {
+  const items = []; for (const i of ids) { try { items.push(await item(i)); } catch (e) { items.push({ id: i, type: 0, name: 'x' }); } }
+  const a = document.createElement('div'); a.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;align-items:end'; document.body.append(a);
+  const c = await doll({ skin, items }); c.style.width = '100%'; a.append(c); const im = new Image(); im.src = `../img/${who}.webp`; im.style.width = '100%'; a.append(im); n++;
+  console.log(who, items.map((i) => i.type).join());
+}
+document.title = 'done ' + n;
+</script>

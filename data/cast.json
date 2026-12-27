@@ -1,0 +1,5163 @@
+{
+ "cast": [
+  {
+   "id": "kevin",
+   "name": "Kevin",
+   "job": "Front end",
+   "colour": "#ffd04a",
+   "tag": "Runs on donuts. Breaks things. Means well.",
+   "who": "You make the buttons people click. Sometimes they even work. You are everybody's favourite colleague, and the main suspect whenever food disappears.",
+   "sound": "Warm, bright, a bit clumsy. You smile while you speak, and you believe everything you say.",
+   "think": "A golden retriever that learned to code.",
+   "do": [
+    "Smile while you read. People can hear it.",
+    "Tell the lies innocently. You are a terrible liar and you don't know it."
+   ],
+   "dont": "Don't play stupid. Kevin is clever, only hungry.",
+   "warm": "Say \"it wasn't me\" with your mouth full. If you sound guilty, you are ready.",
+   "pitch": 3,
+   "speed": 4,
+   "energy": 4,
+   "robot": [
+    1.1,
+    1.1
+   ],
+   "settings": {
+    "walk": "Cartoony",
+    "pace": 3,
+    "traits": {
+     "chatty": 4,
+     "social": 3,
+     "lazy": 3,
+     "nerve": 3
+    },
+    "moves": [
+     "Haha",
+     "Shrug",
+     "Point"
+    ],
+    "hi": "Hello",
+    "bye": "Hello",
+    "robot": [
+     "5",
+     1,
+     1.05
+    ],
+    "shift": "day",
+    "first": "donuts",
+    "last": "fridge",
+    "likes": {
+     "copy": 3,
+     "donuts": 4,
+     "fridge": 3,
+     "sofa": 3,
+     "vending": 3
+    },
+    "desk": [
+     "luau",
+     "mines",
+     "patience"
+    ]
+   },
+   "count": 25,
+   "seconds": 122,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "bouncy, like you just saw your best friend",
+       "say": "Hey *hey*! ↑"
+      },
+      {
+       "id": "hey-2",
+       "how": "you offer it before you think",
+       "say": "Hi! / *Donut*? ↑"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "friendly, then a very bad liar",
+       "say": "Hi! I am *Kevin*. // If *a* donut is missing, / it was *not* me. ↓ // If *two* are missing, / it ~was~. ↓"
+      },
+      {
+       "id": "hello-2",
+       "how": "excited, then dead serious on the last two words",
+       "say": "Oh, / a *new* face! ↑ // Do you like *donuts*? ↑ // Say ~yes~. ↓"
+      },
+      {
+       "id": "hello-3",
+       "how": "generous, then strict, then in love with a chair",
+       "say": "Hey! Pull up a *chair*. // *Not* that one. ↓ / That one *squeaks*. / I ~like~ that one. ↓"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "delighted, full of hope",
+       "say": "*You* again! ↑ // Did you bring *donuts*? ↑"
+      },
+      {
+       "id": "again-2",
+       "how": "warm and proud",
+       "say": "*Twice* in one day. // We are practically a *team*. ↓"
+      },
+      {
+       "id": "again-3",
+       "how": "casual, then you notice it yourself",
+       "say": "Still *here*? ↑ / Me *too*. // I forgot where I was ~going~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "very proud of very little",
+       "say": "I moved a button *three* pixels to the left. // That was my *morning*. ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "perfectly logical, not joking at all",
+       "say": "It works on *my* computer. // So the rest of the *world* / must be *broken*. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "starts relaxed, ends a little desperate",
+       "say": "I have *forty* windows open. / *One* of them plays music. // I cannot ~find~ it. ↓"
+      },
+      {
+       "id": "chat-4",
+       "how": "like selling a car, with a smile",
+       "say": "My code has *no* bugs. // It has *surprises*. ↑"
+      },
+      {
+       "id": "chat-5",
+       "how": "an innocent story, then you trail off, guilty",
+       "say": "Somebody wrote / 'do *not* touch' / on the *red* button. // So, / ~naturally~... ↑"
+      },
+      {
+       "id": "chat-6",
+       "how": "read the note in another voice, then hate (it was you)",
+       "say": "I wrote a comment yesterday: / 'fix this *tomorrow*'. // I *hate* that guy. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "modest, but not really",
+       "say": "The *Luau* course on the computers is good. // I am *in* it. // A *lot*, / actually. ↓"
+      },
+      {
+       "id": "chat-8",
+       "how": "whisper it like a miracle, then tell the world",
+       "say": "I *centred* something today. // Up / *AND* / down. // Tell ~everyone~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "whisper, very focused, then a bit lost",
+       "say": "*Shh*. // I am in the ~zone~. // The zone is called / '*line* 12'. ↓"
+      }
+     ]
+    },
+    {
+     "id": "copy",
+     "title": "Photocopier",
+     "cue": "You stand at the photocopier. It hums.",
+     "lines": [
+      {
+       "id": "copy-1",
+       "how": "proud, then slightly hurt",
+       "say": "I copied my *face*. ↑ // Priya says it needs more *contrast*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "donuts",
+     "title": "Donuts",
+     "cue": "You stand in front of the box of donuts.",
+     "lines": [
+      {
+       "id": "donuts-1",
+       "how": "quick maths of a hungry person",
+       "say": "*One* for now, / one for *later*. // *Now* is over. // So: / ~later~. ↓"
+      },
+      {
+       "id": "donuts-2",
+       "how": "mouth full, completely convinced",
+       "say": "It has a *hole* in it. // That makes it nearly ~healthy~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "fridge",
+     "title": "Fridge",
+     "cue": "The fridge is open and you are looking inside.",
+     "lines": [
+      {
+       "id": "fridge-1",
+       "how": "a detective who wants to be guilty",
+       "say": "*Whose* yoghurt is this? ↑ // It says / '*Ana*'. // It does *not* say / '~only~ Ana'. ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "honest admiration",
+       "say": "The boss *sat* on my keyboard. // It is the *best* code / I ~ever~ committed. ↓"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "panic, high voice, hands up",
+       "say": "I did *not* touch anything! ↑ / *This* time I ~really~ did not! ↑"
+      },
+      {
+       "id": "melt-2",
+       "how": "running in circles",
+       "say": "*Everything* is *blue*! / Is it *meant* to be ~blue~?! ↑"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "cheerful, then a serious warning",
+       "say": "I am *off*! ↑ // Do *not* eat the *pink* one, / it is ~mine~. ↓"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ana",
+   "name": "Ana",
+   "job": "Team lead",
+   "colour": "#ff8a66",
+   "tag": "Team lead. Six coffees in. Late for the next thing.",
+   "who": "You keep this office alive with lists, coffee and one raised eyebrow. You are never rude. You are just faster than everybody else.",
+   "sound": "Quick, dry, clear. Short sentences and hard full stops. The jokes come without a smile.",
+   "think": "An airport announcement with feelings.",
+   "do": [
+    "Keep walking in your head. Ana never stands still.",
+    "Say the jokes like facts."
+   ],
+   "dont": "Don't shout. Ana never needs to.",
+   "warm": "Look at a clock. You are late. Start.",
+   "pitch": 3,
+   "speed": 5,
+   "energy": 3,
+   "robot": [
+    1.0,
+    1.25
+   ],
+   "settings": {
+    "walk": "Rthro",
+    "pace": 3,
+    "traits": {
+     "chatty": 2,
+     "social": 1,
+     "lazy": 0,
+     "nerve": 1
+    },
+    "moves": [
+     "Point",
+     "Agree",
+     "Beckon"
+    ],
+    "hi": "Hello",
+    "bye": "Salute",
+    "robot": [
+     "4",
+     0,
+     1.15
+    ],
+    "shift": "early",
+    "first": "coffee",
+    "last": "whiteboard",
+    "likes": {
+     "arcade": 1,
+     "board": 3,
+     "coffee": 4,
+     "meeting": 3,
+     "sofa": 1,
+     "whiteboard": 3
+    },
+    "desk": [
+     "notepad",
+     "explorer"
+    ]
+   },
+   "count": 24,
+   "seconds": 117,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "without stopping",
+       "say": "*Morning*! ↓"
+      },
+      {
+       "id": "hey-2",
+       "how": "three words in one second",
+       "say": "Hi. *Busy*. Hi. ↓"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "a handshake at full speed, the last sentence is tired",
+       "say": "*Ana*, team lead. / You are *new*? ↑ Great. // We have a *meeting*. // We ~always~ have a meeting. ↓"
+      },
+      {
+       "id": "hello-2",
+       "how": "brisk, over before it started",
+       "say": "Hello! / *Coffee* is left of the fridge. // That is *all* the training there is. ↓"
+      },
+      {
+       "id": "hello-3",
+       "how": "count on your fingers, dark look at the end",
+       "say": "Welcome. / *Three* rules: / save *often*, / feed the *cat*, / *never* ship on Fridays. // ~Luis~ broke one of them. ↓"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "already looking at your watch",
+       "say": "*Quick* question ↑ / or *long* question? ↓"
+      },
+      {
+       "id": "again-2",
+       "how": "moving away while you talk",
+       "say": "*Walk* with me. // No, / *faster*. ↓"
+      },
+      {
+       "id": "again-3",
+       "how": "a very polite wall",
+       "say": "I have you down for *four* o'clock. // It is *not* four o'clock. ↓"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "satisfied, warm for once",
+       "say": "I made a list of all my *lists*. // It is a ~good~ list. ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "optimistic, then honest",
+       "say": "We are *nearly* on time. // '*Nearly*' / is a very ~big~ word here. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "a calm threat",
+       "say": "I drink *coffee* / so that the *others* are ~safe~. ↓"
+      },
+      {
+       "id": "chat-4",
+       "how": "first the law, then a small plea",
+       "say": "If it is *not* on the whiteboard, / it does not *exist*. // If it *is*, / ~please~ do not wipe it. ↓"
+      },
+      {
+       "id": "chat-5",
+       "how": "tired wisdom",
+       "say": "Everything takes *twice* as long as you think. // *Even* when you ~know~ that. ↓"
+      },
+      {
+       "id": "chat-6",
+       "how": "flat, your patience is gone",
+       "say": "I asked for *five* minutes of *silence*. // *Kevin* asked / what silence ~is~. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "confident, with a shrug",
+       "say": "The *plan* is fine. // It is *reality* / that is ~late~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "each one more tired than the last",
+       "say": "One more *message*. // And *one* more. // And ~one~ more. ↓"
+      }
+     ]
+    },
+    {
+     "id": "coffee",
+     "title": "Coffee",
+     "cue": "You stand at the coffee machine.",
+     "lines": [
+      {
+       "id": "coffee-1",
+       "how": "low voice, first sip",
+       "say": "Number *six*. // Do not tell my *doctor*. // Do not tell ~Kevin~ either. ↓"
+      },
+      {
+       "id": "coffee-2",
+       "how": "protective, like about a colleague",
+       "say": "Do *not* talk to the coffee machine. // It is ~working~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "meeting",
+     "title": "Meeting",
+     "cue": "You sit in a meeting that will never end.",
+     "lines": [
+      {
+       "id": "meeting-1",
+       "how": "bored, quiet, to yourself",
+       "say": "This *meeting* / could have been a *note*. // This *note* / could have been ~nothing~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "whiteboard",
+     "title": "Whiteboard",
+     "cue": "You stand at the whiteboard, pen in your hand.",
+     "lines": [
+      {
+       "id": "whiteboard-1",
+       "how": "drawing while you talk",
+       "say": "*Boxes* / and *arrows*. // When it looks like *spaghetti*, / it is ~finished~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "completely serious",
+       "say": "I report to a *cat*. // You get *used* to it. // The feedback / is very ~clear~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "a general in battle, short commands",
+       "say": "*Nobody* panic! // *Breaker*, / *water*, / *restart*! / In *that* order! // *You*, / with *me*! ↓"
+      },
+      {
+       "id": "melt-2",
+       "how": "personally offended",
+       "say": "This was *not* on my ~list~! ↑"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "exhausted, with a tiny smile",
+       "say": "I am *done* for today. // *That* was not on the list ~either~. ↓"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ben",
+   "name": "Ben",
+   "job": "Intern",
+   "colour": "#8fd0f5",
+   "tag": "Intern since Monday. Very sorry about everything.",
+   "who": "This is your first job and you want to do everything right. So far you have found the toilet. You believe every word people tell you, and they know it.",
+   "sound": "Soft and polite, a little too fast when you are nervous. Your sentences go up at the end, as if you asked for permission.",
+   "think": "Somebody who apologises to a door.",
+   "do": [
+    "Start each line a bit unsure, then find some courage.",
+    "Be truly happy when somebody is nice to you."
+   ],
+   "dont": "Don't whine. Ben is an optimist.",
+   "warm": "Knock on a door. Say sorry to the door.",
+   "pitch": 4,
+   "speed": 3,
+   "energy": 2,
+   "robot": [
+    1.3,
+    1.0
+   ],
+   "settings": {
+    "walk": "Toy",
+    "pace": 3,
+    "traits": {
+     "chatty": 1,
+     "social": 3,
+     "lazy": 1,
+     "nerve": 4
+    },
+    "moves": [
+     "Shy",
+     "Confused",
+     "Shrug"
+    ],
+    "hi": "Shy",
+    "bye": "Hello",
+    "robot": [
+     "3",
+     3,
+     1.05
+    ],
+    "shift": "early",
+    "first": "copy",
+    "last": "coffee",
+    "likes": {
+     "book": 3,
+     "coffee": 3,
+     "copy": 3,
+     "front": 1,
+     "meeting": 3,
+     "water": 3
+    },
+    "desk": [
+     "luau",
+     "notepad",
+     "calculator"
+    ]
+   },
+   "count": 22,
+   "seconds": 110,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "startled, then happy",
+       "say": "*Oh*! ↑ / Hi! ↑"
+      },
+      {
+       "id": "hey-2",
+       "how": "you trip over the word",
+       "say": "H-*hello*! ↑"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "too many words, sorry for existing",
+       "say": "*Oh*! Hello! / I am *Ben*. I am the *intern*. // ~Sorry~. / Hello. ↑"
+      },
+      {
+       "id": "hello-2",
+       "how": "careful, polite, confused",
+       "say": "Hi, / are you my *new* boss? ↑ // No? ↑ // The ~cat~ said nothing about it. ↓"
+      },
+      {
+       "id": "hello-3",
+       "how": "sure, less sure, lost",
+       "say": "I started on *Monday*. // I ~think~ it was Monday. // Is it *still* Monday? ↑"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "really touched",
+       "say": "Oh, / you *remember* me! ↑ // *Nobody* remembers me. ↓ // I am ~Ben~. ↑"
+      },
+      {
+       "id": "again-2",
+       "how": "a small victory",
+       "say": "Hello *again*. / I found the *toilet*. // It was a ~good~ day. ↓"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "proud, then it slowly dawns on you",
+       "say": "They gave me the *password* for the coffee machine. // There ~is~ no password / for the coffee machine. ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "dutiful and exhausted",
+       "say": "Somebody told me to bring a *left-handed* mouse. // I have been looking / since ~Tuesday~. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "triumph, doubt, a real question",
+       "say": "I *fixed* a bug! ↑ // Then there were *two*. ↓ // Is that how it ~works~? ↑"
+      },
+      {
+       "id": "chat-4",
+       "how": "a confession, very small at the end",
+       "say": "Mo said I should / 'turn it *off* and *on* again'. // I ~did~. // It was the *lift*. ↓"
+      },
+      {
+       "id": "chat-5",
+       "how": "embarrassed, then surprised and glad",
+       "say": "I asked a *stupid* question today. // *Everybody* was very ~happy~ / that somebody asked. ↑"
+      },
+      {
+       "id": "chat-6",
+       "how": "proud of the exact number",
+       "say": "I am in lesson *six* of the Luau course. // I can make ~decisions~ now. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "whisper, look over your shoulder",
+       "say": "What does *Rob* ~do~ here? ↓ // I am *afraid* / to ask Rob. ↓"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "secretive and slow",
+       "say": "I type very ~slowly~, / so that *nobody* sees / that I do not *know* / what I type. ↓"
+      }
+     ]
+    },
+    {
+     "id": "coffee",
+     "title": "Coffee",
+     "cue": "You stand at the coffee machine.",
+     "lines": [
+      {
+       "id": "coffee-1",
+       "how": "repeating the order, then losing it",
+       "say": "*Black*, two *sugars*, for *Ana*. // *No* sugar, / two *blacks*? ↑ // Oh ~no~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "copy",
+     "title": "Photocopier",
+     "cue": "You stand at the photocopier. It hums.",
+     "lines": [
+      {
+       "id": "copy-1",
+       "how": "helpful and abandoned",
+       "say": "A *hundred* copies, / they said. // Of ~what~, / they did *not* say. ↓"
+      },
+      {
+       "id": "copy-2",
+       "how": "reading the display, honestly worried",
+       "say": "It says / '*paper* jam'. // I did not ~bring~ any jam. ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "still ashamed",
+       "say": "I called the boss / '*kitty*'. // There was a ~long~ / silence. ↓"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "your voice cracks",
+       "say": "Was that *me*? ↑ // I only pressed '~OK~'! ↑"
+      },
+      {
+       "id": "melt-2",
+       "how": "hopeful, in the middle of a disaster",
+       "say": "Is *this* / part of the ~training~? ↑"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "overwhelmed with joy, then worried",
+       "say": "*Goodbye*! It was *nice* to meet everybody! / See you *tomorrow*! ↑ // Is that ~allowed~? ↑"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mo",
+   "name": "Mo",
+   "job": "Servers",
+   "colour": "#8c93d8",
+   "tag": "Keeps the servers alive. Nobody does that for Mo.",
+   "who": "You live in the server room and you have not seen the sun for four versions. You know exactly how everything will break. You told them. They did not listen.",
+   "sound": "Low, slow, almost no melody. You are too tired to be sad about it.",
+   "think": "A vampire who works in customer support.",
+   "do": [
+    "Use your lowest comfortable voice, close to the microphone.",
+    "Leave pauses. Mo is in no hurry at all."
+   ],
+   "dont": "Don't fall asleep. Mo's eyes are half open.",
+   "warm": "Don't sleep for two days. Or pretend you didn't.",
+   "pitch": 1,
+   "speed": 1,
+   "energy": 1,
+   "robot": [
+    0.5,
+    0.75
+   ],
+   "settings": {
+    "walk": "Zombie",
+    "pace": 3,
+    "traits": {
+     "chatty": 0,
+     "social": 0,
+     "lazy": 3,
+     "nerve": 0
+    },
+    "moves": [
+     "Bored",
+     "Shrug",
+     "Disagree"
+    ],
+    "hi": "Tilt",
+    "bye": "Salute",
+    "robot": [
+     "7",
+     -3,
+     0.85
+    ],
+    "shift": "night",
+    "first": "servers",
+    "last": "servers",
+    "likes": {
+     "coffee": 3,
+     "meeting": 1,
+     "roof": 1,
+     "servers": 4,
+     "sofa": 3,
+     "vending": 3
+    },
+    "desk": [
+     "prompt",
+     "patience"
+    ]
+   },
+   "count": 24,
+   "seconds": 106,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "one breath, eyes closed",
+       "say": "~Mm~. ↓"
+      },
+      {
+       "id": "hey-2",
+       "how": "the lowest note you have",
+       "say": "~Hey~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "flat, you have said this ten thousand times",
+       "say": "Mm. // *Mo*. / Servers. // Have you tried turning it *off* and *on* again? ↓"
+      },
+      {
+       "id": "hello-2",
+       "how": "tired, then defeated",
+       "say": "Hello. // If it is about the *network*: / it is *not* the network. // It is ~always~ the network. ↓"
+      },
+      {
+       "id": "hello-3",
+       "how": "squinting, really asking",
+       "say": "You are *bright*. // Is it ~day~? ↑"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "this is you being happy",
+       "say": "Mm. // ~You~. ↓"
+      },
+      {
+       "id": "again-2",
+       "how": "a report, then honesty",
+       "say": "Still *running*. // I mean the *servers*. // I am not sure about ~me~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "no complaint, only facts",
+       "say": "*Night* shift. // I have not seen the *sun* / since version ~four~. ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "calm, and 'run' is not louder, only shorter",
+       "say": "The servers hum in *G*. // When they hum in *A*, / *run*. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "slow and dark",
+       "say": "*Backups* are like *parachutes*. // You only find out ~once~. ↓"
+      },
+      {
+       "id": "chat-4",
+       "how": "a prophet with a coffee",
+       "say": "There are *two* kinds of people. // Those who *make* backups, / and those who ~will~. ↓"
+      },
+      {
+       "id": "chat-5",
+       "how": "tender, then a whisper",
+       "say": "I *named* every rack. // Do not *ask*. // They are ~listening~. ↓"
+      },
+      {
+       "id": "chat-6",
+       "how": "like a war story",
+       "say": "Somebody plugged in a *toaster* down there. // We lost ~Thursday~. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "one tone for everything",
+       "say": "I do not *sleep*. // I go into ~standby~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "the closest you get to joy",
+       "say": "It says / '*access* granted'. // I ~like~ it / when it says that. ↓"
+      }
+     ]
+    },
+    {
+     "id": "coffee",
+     "title": "Coffee",
+     "cue": "You stand at the coffee machine.",
+     "lines": [
+      {
+       "id": "coffee-1",
+       "how": "eyes closed, one hand up",
+       "say": "Do not *talk* to me. // The *coffee* has to go in ~first~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "servers",
+     "title": "Server room",
+     "cue": "You stand between the humming servers.",
+     "lines": [
+      {
+       "id": "servers-1",
+       "how": "whisper, proud",
+       "say": "*Listen*. // Hear *that*? ↑ // No? ↑ // ~Good~. ↓"
+      },
+      {
+       "id": "servers-2",
+       "how": "pointing slowly, no confidence at the end",
+       "say": "*This* light should blink. / *That* one should *not*. // I ~hope~ I am right. ↓"
+      }
+     ]
+    },
+    {
+     "id": "sofa",
+     "title": "Sofa",
+     "cue": "You are lying on the sofa in the lounge.",
+     "lines": [
+      {
+       "id": "sofa-1",
+       "how": "mumbled, eyes closed",
+       "say": "I am not *asleep*. // I am ~updating~. ↓"
+      },
+      {
+       "id": "sofa-2",
+       "how": "into the pillow",
+       "say": "*Five* more minutes. // Then I will *think* / about five ~more~ minutes. ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "a little proud",
+       "say": "The boss sleeps on the *warm* rack. // It is the most *expensive* bed / in the ~building~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "zero panic, you saw it coming for years",
+       "say": "I *told* them. / I told *everybody*. // *Breaker*. / *Valve*. / *Restart*. // Go. ↓"
+      },
+      {
+       "id": "melt-2",
+       "how": "the same tone all the way",
+       "say": "This is *fine*. // No, / wait. // It is ~not~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "half asleep, and 'really' is a threat",
+       "say": "Going *home*. // Do not *touch* anything. // ~Really~. ↓"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "priya",
+   "name": "Priya",
+   "job": "Design",
+   "colour": "#ffa3c7",
+   "tag": "Drew everything you see. Yes, that too.",
+   "who": "You draw the whole world of this game: the icons, the walls, your own hands. You can feel three wrong pixels from the kitchen. You love people, and you love their colours a bit more.",
+   "sound": "Musical and expressive. You taste words like 'beige'. Sweet one second, sharp the next.",
+   "think": "A fashion judge at a children's birthday party.",
+   "do": [
+    "Let your voice travel: high for joy, low for threats.",
+    "Take colours very, very seriously."
+   ],
+   "dont": "Don't be mean. You are strict because you care.",
+   "warm": "Look at something beige until you see fourteen different beiges.",
+   "pitch": 4,
+   "speed": 3,
+   "energy": 4,
+   "robot": [
+    1.2,
+    1.0
+   ],
+   "settings": {
+    "walk": "Stylish",
+    "pace": 3,
+    "traits": {
+     "chatty": 3,
+     "social": 3,
+     "lazy": 2,
+     "nerve": 2
+    },
+    "moves": [
+     "Fashionable",
+     "Point",
+     "Disagree"
+    ],
+    "hi": "Curtsy",
+    "bye": "Hello",
+    "robot": [
+     "2",
+     1,
+     1
+    ],
+    "shift": "late",
+    "first": "window",
+    "last": "whiteboard",
+    "likes": {
+     "board": 3,
+     "copy": 3,
+     "faces": 3,
+     "roof": 3,
+     "whiteboard": 3,
+     "window": 3
+    },
+    "desk": [
+     "explorer",
+     "notepad",
+     "patience"
+    ]
+   },
+   "count": 23,
+   "seconds": 113,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "sing it a little",
+       "say": "*Hi*, ~you~! ↑"
+      },
+      {
+       "id": "hey-2",
+       "how": "a real compliment, from head to toe",
+       "say": "*Nice* ~colours~! ↓"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "charming, then mysterious",
+       "say": "Hi, I am *Priya*. / I draw *everything* here. // Yes, / ~everything~. // Look at your *hands*. ↓"
+      },
+      {
+       "id": "hello-2",
+       "how": "inspecting, a strict teacher who is pleased",
+       "say": "Oh, I ~like~ your colours! ↑ // Who *chose* them? ↓ / *You*? ↑ // Good. ↓"
+      },
+      {
+       "id": "hello-3",
+       "how": "sweet, then a smiling threat",
+       "say": "*Welcome*! ↑ // Please do not say / 'make the logo *bigger*'. // I ~will~ hear it. ↓"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "playful, then without mercy",
+       "say": "Back *again*! ↑ / Did you *change* something? ↑ // No? ↑ // You ~should~. ↓"
+      },
+      {
+       "id": "again-2",
+       "how": "already composing the picture",
+       "say": "Hello, *you*. // Stand over *there*, / the light is ~better~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "insulted by the word 'blue'",
+       "say": "This is *not* blue. // This is / '*Tuesday* morning ~blue~'. ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "a passionate artist",
+       "say": "The lines are *wobbly* / on *purpose*. // *Straight* lines / are for people without ~feelings~. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "grief",
+       "say": "I wanted *one* more shade of beige. // They said / *fourteen* / are ~enough~. ↓"
+      },
+      {
+       "id": "chat-4",
+       "how": "soft, as if it could wake up",
+       "say": "White space is not *empty*. // It is ~resting~. ↓"
+      },
+      {
+       "id": "chat-5",
+       "how": "reporting a crime",
+       "say": "*Kevin* moved my button. // *Three* ~pixels~! ↑ // I *felt* it / from the *kitchen*. ↓"
+      },
+      {
+       "id": "chat-6",
+       "how": "proud, then hypnotic",
+       "say": "Every icon here I drew by *hand*. // The *bin* / took a *week*. // ~Feel~ the bin. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "gentle, full of pity",
+       "say": "*Comic* fonts are not a *crime*. // They are a *cry* / for ~help~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "hammering the keys, one second of bliss, doubt",
+       "say": "*Undo*. / Undo. / Undo. // ~Perfect~. ↓ // *Undo*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "faces",
+     "title": "The wall of faces",
+     "cue": "You look at the photocopied faces on the wall.",
+     "lines": [
+      {
+       "id": "faces-1",
+       "how": "a sigh, then honestly impressed",
+       "say": "*Kevin* has copied his face *again*. // ~This~ one / goes on my *portfolio*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "whiteboard",
+     "title": "Whiteboard",
+     "cue": "You stand at the whiteboard, pen in your hand.",
+     "lines": [
+      {
+       "id": "whiteboard-1",
+       "how": "defending it, then giving up",
+       "say": "It is *not* a cat. // It is a *flow* chart. // With ~ears~. ↓"
+      },
+      {
+       "id": "whiteboard-2",
+       "how": "frozen, one hand in the air",
+       "say": "*Nobody* move. // I am having an ~idea~. ↑"
+      }
+     ]
+    },
+    {
+     "id": "window",
+     "title": "Window",
+     "cue": "You look out of the window at the paper city.",
+     "lines": [
+      {
+       "id": "window-1",
+       "how": "dreamy",
+       "say": "*Look* at that city. / All *paper*. // I ~love~ it. ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "proud, each part shorter than the last",
+       "say": "The *painting* of the boss? ↑ / *Mine*. ↓ // He *sat* for it. / For *eleven* hours. // He ~slept~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "outraged by the colour, the fire is a detail",
+       "say": "*This* ~blue~! / Who *chose* this blue?! ↑ / It is *awful*! // Oh, / and *help*! ↑"
+      },
+      {
+       "id": "melt-2",
+       "how": "a cool critic, 'doomed' is a footnote",
+       "say": "The *error* screen has *terrible* spacing. // Also, / we are ~doomed~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "like leaving children with a babysitter",
+       "say": "I am *leaving*. // *Look* after my ~pencils~. ↓"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "walt",
+   "name": "Walt",
+   "job": "Old systems",
+   "colour": "#e3cfa4",
+   "tag": "Wrote the system everything runs on. Forgot how.",
+   "who": "You retired in 1989 and still come to work every day. You have a story for everything, and no story takes less than an hour. Secretly you are glad that they keep calling.",
+   "sound": "Slow, warm, a little creaky. You enjoy every pause. The joke comes last, dry as paper.",
+   "think": "A grandparent who once helped with the moon landing and only mentions it by accident.",
+   "do": [
+    "Take your time. Then take some more.",
+    "Chuckle, if it comes by itself."
+   ],
+   "dont": "Don't turn into a cartoon wizard. Old and real is better than old and funny.",
+   "warm": "Sit down. Slower. There.",
+   "pitch": 2,
+   "speed": 1,
+   "energy": 2,
+   "robot": [
+    0.7,
+    0.75
+   ],
+   "settings": {
+    "walk": "Elder",
+    "pace": 3,
+    "traits": {
+     "chatty": 3,
+     "social": 2,
+     "lazy": 4,
+     "nerve": 0
+    },
+    "moves": [
+     "Point",
+     "Agree",
+     "Disagree"
+    ],
+    "hi": "Salute",
+    "bye": "Salute",
+    "robot": [
+     "1",
+     -3,
+     0.85
+    ],
+    "shift": "always",
+    "first": "armchair",
+    "last": "fish",
+    "likes": {
+     "arcade": 1,
+     "armchair": 4,
+     "book": 3,
+     "coffee": 3,
+     "fish": 3
+    },
+    "desk": [
+     "prompt",
+     "notepad",
+     "patience"
+    ]
+   },
+   "count": 22,
+   "seconds": 119,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "lifting a hat that is not there",
+       "say": "Good ~day~. ↓"
+      },
+      {
+       "id": "hey-2",
+       "how": "pleased, in no hurry",
+       "say": "*Ah*, / a ~visitor~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "dignity, then a shrug",
+       "say": "Good day. *Walt*. // I wrote the *system* / that everything here *runs* on. // *Nobody* knows how it works. // *I* do not ~either~. ↓"
+      },
+      {
+       "id": "hello-2",
+       "how": "settling in for a story",
+       "say": "Ah, / *young* people. / Sit *down*. // In *my* day / we had *one* computer, / and it was a ~room~. ↓"
+      },
+      {
+       "id": "hello-3",
+       "how": "delighted that nobody knows",
+       "say": "Hello there. // Do you know what a *punched* card is? ↑ // No? ↑ // *Sit*. ↓ // This will take a ~while~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "so happy, and straight back into it",
+       "say": "You came *back*. / Then I can *finish* my story. // *Where* was I? ↓ // ~Nineteen~ seventy-two. ↓"
+      },
+      {
+       "id": "again-2",
+       "how": "very high praise",
+       "say": "Ah. // The ~polite~ one. ↓"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "proud of having had nothing",
+       "say": "We had *sixty-four* kilobytes, / and we were *grateful*. // We kept some / for the ~weekend~. ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "staring into the distance",
+       "say": "I once dropped *four* thousand cards. // In the *wind*. // That was a ~long~ summer. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "waving it away",
+       "say": "The *mouse*? ↑ / A *fashion*. ↓ // It will ~pass~. ↓"
+      },
+      {
+       "id": "chat-4",
+       "how": "patient, secretly glad",
+       "say": "I *retired* in *1989*. // They keep *calling*. // So I keep ~coming~. ↓"
+      },
+      {
+       "id": "chat-5",
+       "how": "fond, then a little uneasy",
+       "say": "My *first* program printed / '*hello*'. // It is ~still~ printing. // We cannot *stop* it. ↓"
+      },
+      {
+       "id": "chat-6",
+       "how": "amused by the young",
+       "say": "They call it 'the *cloud*' now. // It was called / '*Harold's* ~basement~'. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "a philosopher",
+       "say": "*Beige* is not a *colour*. // Beige is an ~attitude~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "typing slowly between the words",
+       "say": "*Two* fingers are *enough*. // I only have ~so~ much to say. ↓"
+      }
+     ]
+    },
+    {
+     "id": "armchair",
+     "title": "Armchair",
+     "cue": "You sit deep in the armchair in the lounge.",
+     "lines": [
+      {
+       "id": "armchair-1",
+       "how": "eyes closed, not moving",
+       "say": "I am *thinking*. // It only *looks* like sleeping. // It has looked like that / for ~forty~ years. ↓"
+      }
+     ]
+    },
+    {
+     "id": "book",
+     "title": "Bookshelf",
+     "cue": "You are reading, standing at the bookshelf.",
+     "lines": [
+      {
+       "id": "book-1",
+       "how": "a page turns, deep satisfaction",
+       "say": "The *manual*. / Volume *nine*. // The *butler* did it. ↓"
+      }
+     ]
+    },
+    {
+     "id": "fish",
+     "title": "Fish tank",
+     "cue": "You watch the fish.",
+     "lines": [
+      {
+       "id": "fish-1",
+       "how": "tender",
+       "say": "The *orange* one / is called *Fortran*. // He has not ~changed~ either. ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "sincere",
+       "say": "I have had *eleven* bosses. // The *cat* / is the only one who ~listens~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "enjoying every second",
+       "say": "*Ha*! ↑ // In *1974* / we put out the fire with *coffee*. // ~Good~ coffee, too. ↓"
+      },
+      {
+       "id": "melt-2",
+       "how": "completely calm",
+       "say": "It is only *smoke*. // Start *worrying* / when it ~sings~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "slow and content, the joke comes dry",
+       "say": "*Home*. // My *programs* are on at six. // I ~wrote~ them. ↓"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zoe",
+   "name": "Zoe",
+   "job": "Games",
+   "colour": "#b99af5",
+   "tag": "Makes games. Is a game.",
+   "who": "You have worked on one game for three years. It has one level and it is SO good. For you everything is a game: the lift, the coffee, the fire alarm.",
+   "sound": "Loud, fast, happy. You don't end sentences, you launch them.",
+   "think": "A firework with a game controller.",
+   "do": [
+    "Move while you record. Really. It helps.",
+    "Take a step back from the microphone for the loud ones."
+   ],
+   "dont": "Don't hurt your voice. Loud joy, not screaming.",
+   "warm": "Jump ten times. Now you are calm enough.",
+   "pitch": 5,
+   "speed": 5,
+   "energy": 5,
+   "robot": [
+    1.6,
+    1.3
+   ],
+   "settings": {
+    "walk": "Bubbly",
+    "pace": 3,
+    "traits": {
+     "chatty": 4,
+     "social": 4,
+     "lazy": 3,
+     "nerve": 2
+    },
+    "moves": [
+     "Celebrate",
+     "Haha",
+     "RockOn"
+    ],
+    "hi": "HighWave",
+    "bye": "HighWave",
+    "robot": [
+     "6",
+     4,
+     1.2
+    ],
+    "shift": "late",
+    "first": "arcade",
+    "last": "arcade",
+    "likes": {
+     "arcade": 4,
+     "beans": 3,
+     "meeting": 1,
+     "radio": 3,
+     "vending": 3
+    },
+    "desk": [
+     "luau",
+     "snake",
+     "mines"
+    ]
+   },
+   "count": 22,
+   "seconds": 105,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "full power, one word",
+       "say": "~HI~! ↑"
+      },
+      {
+       "id": "hey-2",
+       "how": "a game announcer",
+       "say": "*Player* *spotted*! ↑ / Hi! ↑"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "no breath until the end",
+       "say": "*HI*! I am *Zoe*! I make *games*! / Do *you* play games? ↑ / What is your *high* score? ↑ // In ~anything~! ↑"
+      },
+      {
+       "id": "hello-2",
+       "how": "announcer first, then a happy kid",
+       "say": "*New* player ~joined~! ↑ // *Welcome*! // I ~always~ wanted to say that out *loud*! ↑"
+      },
+      {
+       "id": "hello-3",
+       "how": "machine gun, all heart",
+       "say": "Hey *hey* ~hey~! ↑ / Quick: / *jump*! // No? ↑ / Okay! / ~Still~ love you! ↑"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "a fist in the air",
+       "say": "*Player* two is ~back~! ↑ / *YES*! ↓"
+      },
+      {
+       "id": "again-2",
+       "how": "an impressed expert",
+       "say": "You *respawned*! ↑ / *Same* place, too! / ~Good~ spawn! ↓"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "proud, faster and faster",
+       "say": "I have been working on this game for *three* years. // It has *one* level. // It is ~SO~ good. ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "a secret, eyes wide open",
+       "say": "The *snake* in the arcade? ↑ // I ~know~ where the food comes next. // I *dream* of it. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "sneaky, blank, thrilled",
+       "say": "I put a *secret* in every game. // I forgot ~where~. ↓ // *Even* better! ↑"
+      },
+      {
+       "id": "chat-4",
+       "how": "explaining the meaning of life",
+       "say": "*Everything* is a game / if you count *points*. // I have *nine* today. // *You* are worth ~two~! ↑"
+      },
+      {
+       "id": "chat-5",
+       "how": "serious, then an explosion",
+       "say": "My game *crashed* / *forty* times today. // *NEW* ~RECORD~! ↑"
+      },
+      {
+       "id": "chat-6",
+       "how": "tired for half a second, then not",
+       "say": "*Sleep* is just a ~loading~ screen. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "cheerful, then slightly worried",
+       "say": "Somebody said / '*one* more round' / at *noon*. // It was *me*. // It is ~still~ noon, / right? ↑"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "caught",
+       "say": "I am *testing*. // Yes, / I am *playing*. // It is the ~same~ thing. ↓ // It *is*! ↑"
+      }
+     ]
+    },
+    {
+     "id": "arcade",
+     "title": "Arcade",
+     "cue": "You are playing at the arcade machine. Do not lose.",
+     "lines": [
+      {
+       "id": "arcade-1",
+       "how": "fast whisper, explosion, sunshine",
+       "say": "Do not *talk* to me, do not *talk* to me, do ~not~... // *ARGH*! ↓ // *Hi*! ↑"
+      },
+      {
+       "id": "arcade-2",
+       "how": "both hands on the stick",
+       "say": "*Left*, left, *up*, / ~UP~! ↑ // Did you *see* that?! ↑"
+      }
+     ]
+    },
+    {
+     "id": "beans",
+     "title": "Bean bag",
+     "cue": "You have sunk into a bean bag.",
+     "lines": [
+      {
+       "id": "beans-1",
+       "how": "dignified, lying on your back",
+       "say": "*This* / is my *office*. // It has ~beans~ in it. ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "jealous, then inspired",
+       "say": "The boss has *nine* lives. // That is ~so~ unfair. ↓ // I want that in my *game*. ↑"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "the best day of your life",
+       "say": "*BOSS* ~FIGHT~! ↑ // *Everybody* grab a *lever*! ↑"
+      },
+      {
+       "id": "melt-2",
+       "how": "ears up, then a scream",
+       "say": "The *music* changed! ↑ // That means / ~RUN~! ↑"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "running backwards, waving",
+       "say": "*Saving* my game! ↑ / See you *after* the ~loading~ screen! ↑"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "luis",
+   "name": "Luis",
+   "job": "Releases",
+   "colour": "#ffb455",
+   "tag": "Presses the red button. Looks great doing it.",
+   "who": "You release the new versions, always on a Friday, usually with your eyes closed. You are the hero of this office. The office has another opinion, but nobody tells you.",
+   "sound": "Smooth and deep, with a lot of air. Every sentence could be the last line of a film trailer.",
+   "think": "A superhero whose only power is confidence.",
+   "do": [
+    "Speak half as fast as you want to.",
+    "Believe every word. It is only funny if you do."
+   ],
+   "dont": "Don't wink at the audience. You have no idea that you are funny.",
+   "warm": "Look into a mirror. Nod. Nod again.",
+   "pitch": 2,
+   "speed": 2,
+   "energy": 3,
+   "robot": [
+    0.8,
+    0.9
+   ],
+   "settings": {
+    "walk": "Superhero",
+    "pace": 3,
+    "traits": {
+     "chatty": 3,
+     "social": 3,
+     "lazy": 3,
+     "nerve": 3
+    },
+    "moves": [
+     "Bodybuilder",
+     "Point",
+     "Godlike"
+    ],
+    "hi": "Point",
+    "bye": "Salute",
+    "robot": [
+     "11",
+     -1,
+     1
+    ],
+    "shift": "day",
+    "first": "roof",
+    "last": "roof",
+    "likes": {
+     "meeting": 3,
+     "roof": 3,
+     "water": 3,
+     "whiteboard": 3,
+     "window": 3
+    },
+    "desk": [
+     "prompt",
+     "explorer",
+     "luau"
+    ]
+   },
+   "count": 21,
+   "seconds": 102,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "finger guns",
+       "say": "*Hey*, ~champ~. ↓"
+      },
+      {
+       "id": "hey-2",
+       "how": "first about yourself",
+       "say": "*Looking* good. // *You*, too. ↓"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "like a film trailer",
+       "say": "~Luis~. // I press the *button* / that makes it *live*. // You are ~welcome~. ↓"
+      },
+      {
+       "id": "hello-2",
+       "how": "a slow nod",
+       "say": "Hey, *champ*. // You look like somebody who *saves* often. // I ~respect~ that. ↓"
+      },
+      {
+       "id": "hello-3",
+       "how": "an arm around the shoulder",
+       "say": "*New* here? ↑ / *Stick* with me. // I have only broken *everything* / ~twice~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "flattered and generous",
+       "say": "Cannot stay *away*, / ~can~ you? ↓ // I *understand*. ↓"
+      },
+      {
+       "id": "again-2",
+       "how": "a warm welcome, for yourself",
+       "say": "*There* you are. // We were just talking about ~me~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "a hero, then honest",
+       "say": "I ship on *Fridays*. // *Some* call it ~brave~. // *Mo* / calls it *other* things. ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "what a silly question",
+       "say": "*Tests*? ↑ // I have a ~feeling~. // It is a *very* good feeling. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "proud, no shame at all",
+       "say": "I released it with my *eyes* closed. // That was *not* / a figure of ~speech~. ↓"
+      },
+      {
+       "id": "chat-4",
+       "how": "low, almost romantic",
+       "say": "The *red* button and I / have an ~understanding~. ↓"
+      },
+      {
+       "id": "chat-5",
+       "how": "strong, then quick and quiet",
+       "say": "*Undo* / is for people who ~doubt~. // I use it every *day*. ↓"
+      },
+      {
+       "id": "chat-6",
+       "how": "pride, melting away",
+       "say": "Version *1.0* was ~perfect~. / So was *1.1*. / And *1.2*. // And today's / *1.47*. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "serious, like a poem",
+       "say": "I walk ~slowly~, / so that the *wind* / can find my *hair*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "countdown, shock, lying to yourself",
+       "say": "*Three*. / *Two*. / *One*. / ~Live~. ↓ // Oh. ↓ / *OH*. ↑ // No, / it is *fine*. / It is ~fine~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "roof",
+     "title": "Roof",
+     "cue": "You stand on the roof terrace and look at the paper city.",
+     "lines": [
+      {
+       "id": "roof-1",
+       "how": "king of the hill",
+       "say": "From up *here* / you can see *all* of my releases. // They are the ~small~ dots. ↓"
+      }
+     ]
+    },
+    {
+     "id": "window",
+     "title": "Window",
+     "cue": "You look out of the window at the paper city.",
+     "lines": [
+      {
+       "id": "window-1",
+       "how": "hand on the glass, touched by yourself",
+       "say": "*Somewhere* out there, / somebody is *updating*. // Because of ~me~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "completely sure",
+       "say": "The boss *looked* at me / and blinked ~slowly~. // *That* / is a promotion. ↓"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "loud denial, then a small voice",
+       "say": "It was *not* my release! ↑ // ...What *time* / was my ~release~? ↑"
+      },
+      {
+       "id": "melt-2",
+       "how": "chest out, no idea what to do",
+       "say": "*Stand* ~back~! // I have seen this / in a *film*! ↓"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "the hero walks into the sunset",
+       "say": "My *work* here / is ~done~. // It *usually* is, / by *three*. ↓"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mina",
+   "name": "Mina",
+   "job": "Data",
+   "colour": "#8ea2f5",
+   "tag": "Counts everything. Including you.",
+   "who": "You love numbers, stars and patterns. You found out that the sky here is a drawing, with a telescope, and it only made you happier. Nobody opens your charts. You keep making them.",
+   "sound": "Curious, precise, full of wonder. You get faster when it gets interesting. Numbers come out perfectly clear.",
+   "think": "A space probe that is really happy to be here.",
+   "do": [
+    "Say every number as if it was a present.",
+    "Let yourself be surprised by your own sentence."
+   ],
+   "dont": "Don't sound like a calculator. That is Rob's job.",
+   "warm": "Count something near you. Be amazed by the result.",
+   "pitch": 4,
+   "speed": 3,
+   "energy": 3,
+   "robot": [
+    1.2,
+    1.05
+   ],
+   "settings": {
+    "walk": "Astronaut",
+    "pace": 3,
+    "traits": {
+     "chatty": 2,
+     "social": 1,
+     "lazy": 1,
+     "nerve": 1
+    },
+    "moves": [
+     "Agree",
+     "Tilt",
+     "Point"
+    ],
+    "hi": "Hello",
+    "bye": "Hello",
+    "robot": [
+     "8",
+     2,
+     1
+    ],
+    "shift": "night",
+    "first": "roof",
+    "last": "roof",
+    "likes": {
+     "book": 3,
+     "fish": 3,
+     "roof": 4,
+     "whiteboard": 3,
+     "window": 3
+    },
+    "desk": [
+     "calculator",
+     "notepad",
+     "mines"
+    ]
+   },
+   "count": 22,
+   "seconds": 112,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "hungry, then polite",
+       "say": "*Oh*, / ~data~! ↑ // I mean: / *hello*! ↑"
+      },
+      {
+       "id": "hey-2",
+       "how": "happy, already writing",
+       "say": "*Hi*! / *One* more for my ~chart~! ↑"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "friendly, and the number is exact",
+       "say": "Hello! I am *Mina*. // You are visitor number *four* thousand and *twelve*. // I ~count~. ↓"
+      },
+      {
+       "id": "hello-2",
+       "how": "the romance of numbers",
+       "say": "Hi. / *Statistically*, / we will be ~friends~. // I give it *81* percent. ↓"
+      },
+      {
+       "id": "hello-3",
+       "how": "sharing a big secret",
+       "say": "Welcome. / Do you know that the *sky* here / is a ~drawing~? ↑ // I *checked*. // With a *telescope*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "writing it down",
+       "say": "~Interesting~. // People who come back *once* / come back *3.4* times. ↓"
+      },
+      {
+       "id": "again-2",
+       "how": "the highest honour",
+       "say": "Hello *again*. // You are now a ~trend~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "a lecture, then a wink",
+       "say": "*73* percent of all numbers / are made *up*. // ~That~ one, too. ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "wonder, then dry",
+       "say": "There is a *planet* / where it rains ~glass~. // Our *kitchen* / comes *close*. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "presenting the results",
+       "say": "I made a *chart* / of who makes *coffee*. // It is one ~long~ bar / and it is *Ana*. ↓"
+      },
+      {
+       "id": "chat-4",
+       "how": "scientific disappointment",
+       "say": "The *average* office has *2.1* donuts left. // We have *none*. ↓ // *Kevin* / is an ~outlier~. ↓"
+      },
+      {
+       "id": "chat-5",
+       "how": "an exciting discovery, a flat result",
+       "say": "I found a *pattern* / in the ~noise~. ↑ // It was *Finn*. ↓"
+      },
+      {
+       "id": "chat-6",
+       "how": "spooky and slow",
+       "say": "If you look ~long~ enough / at a table of *numbers*, // it looks *back*. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "dreamy, then down to earth",
+       "say": "The *stars* / are ~millions~ of years old. // So is this *keyboard*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "searching, found it, relief",
+       "say": "*Zero*, zero, zero, / *one*. // There it *is*. // There is the ~one~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "fish",
+     "title": "Fish tank",
+     "cue": "You watch the fish.",
+     "lines": [
+      {
+       "id": "fish-1",
+       "how": "narrow eyes",
+       "say": "I *count* them every day. // There are ~always~ five. // *Suspicious*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "roof",
+     "title": "Roof",
+     "cue": "You stand on the roof terrace and look at the paper city.",
+     "lines": [
+      {
+       "id": "roof-1",
+       "how": "quiet and happy",
+       "say": "If you wait ~long~ enough, / a *paper* bird / flies past. ↓"
+      },
+      {
+       "id": "roof-2",
+       "how": "as if this was normal",
+       "say": "I am looking for the *edge* / of the ~drawing~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "a report, with air quotes",
+       "say": "The boss sleeps *14.6* hours a day. // The *other* hours / are '~meetings~'. ↓"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "scientist first, human second",
+       "say": "The *temperature* is rising by *four* degrees a second. // That is ~fascinating~! ↑ // And *bad*! ↓"
+      },
+      {
+       "id": "melt-2",
+       "how": "triumph and pain",
+       "say": "I *predicted* this! ↑ // *Nobody* opens my ~charts~! ↓"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "a very precise goodbye",
+       "say": "I am *leaving*. // On *average*, / I do this ~once~ a day. ↓"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pat",
+   "name": "Pat",
+   "job": "Front desk",
+   "colour": "#9fe0b8",
+   "tag": "Front desk. Knows everything. Calls you 'dear'.",
+   "who": "You are the first face people see here, and the only one who knows where anything is. Everybody is 'love' or 'dear' to you. Nobody should ask about floor eight.",
+   "sound": "Warm and round, a little melody in every sentence. And once in a while, ice cold for exactly one word.",
+   "think": "Everybody's favourite aunt, with all the keys.",
+   "do": [
+    "Hug people with your voice.",
+    "Make the serious words really serious. That is the joke."
+   ],
+   "dont": "Don't rush. Nobody feels welcome in a hurry.",
+   "warm": "Ask an empty room whether it has eaten.",
+   "pitch": 4,
+   "speed": 3,
+   "energy": 4,
+   "robot": [
+    1.15,
+    1.0
+   ],
+   "settings": {
+    "walk": "Oldschool",
+    "pace": 3,
+    "traits": {
+     "chatty": 4,
+     "social": 4,
+     "lazy": 0,
+     "nerve": 1
+    },
+    "moves": [
+     "Agree",
+     "Beckon",
+     "Applaud"
+    ],
+    "hi": "HighWave",
+    "bye": "Hello",
+    "robot": [
+     "2",
+     -2,
+     0.95
+    ],
+    "shift": "early",
+    "first": "front",
+    "last": "plants",
+    "likes": {
+     "arcade": 1,
+     "board": 3,
+     "copy": 3,
+     "front": 4,
+     "servers": 0
+    },
+    "desk": [
+     "notepad",
+     "explorer",
+     "patience"
+    ]
+   },
+   "count": 22,
+   "seconds": 113,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "a hug in two words",
+       "say": "*Hello*, ~love~! ↑"
+      },
+      {
+       "id": "hey-2",
+       "how": "sing it",
+       "say": "*Welcome*, ~dear~! ↓"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "the tour you give a thousand times, still happy",
+       "say": "*Welcome* to Beige Systems, ~love~! ↑ // *Coats* on the left, / *cat* on the right, / *mind* the bell. ↓"
+      },
+      {
+       "id": "hello-2",
+       "how": "quick and cosy",
+       "say": "*Hello*, dear! ↑ / *Name*? ↑ // Never *mind*, / I will call you '~dear~'. ↓"
+      },
+      {
+       "id": "hello-3",
+       "how": "a huge welcome, zero information",
+       "say": "You are *expected*! ↑ // I do not know by *whom*, / but you ~are~! ↓"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "your best mum voice",
+       "say": "*There* you are again! ↑ // Have you ~eaten~? ↑"
+      },
+      {
+       "id": "again-2",
+       "how": "giving an important job",
+       "say": "Back *already*? ↑ // Good. // *Somebody* has to ring the ~bell~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "a proud list",
+       "say": "I know where *everything* is. // *Pens*, / *plasters*, / ~Kevin~. ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "sweet, then icy",
+       "say": "Somebody rings the *bell* and runs *away*. // *Every* day. // I ~know~ it is you, / *Luis*. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "friendly, suddenly very serious",
+       "say": "The lift stops at '*seven*' and '*roof*'. // Do *not* ask / about ~eight~. ↓"
+      },
+      {
+       "id": "chat-4",
+       "how": "cosy, then a cold wind",
+       "say": "I have a *key* for every *door*. // And *one* key / ~without~ a door. // It *worries* me. ↓"
+      },
+      {
+       "id": "chat-5",
+       "how": "a sad fairy tale",
+       "say": "The *coat* rack / has ~never~ had a coat on it. // It is *waiting*. ↓"
+      },
+      {
+       "id": "chat-6",
+       "how": "gossip",
+       "say": "I water the *plants*, too. // *Ivy* thinks I do not know / which ones are ~plastic~. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "comforting",
+       "say": "If you are *lost*: / you are in the *right* place. // ~Everybody~ here is. ↓"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "trying out ways to begin",
+       "say": "*Dear* all. / No. ↓ // *Hello* everybody. / No. ↓ // ~Attention~. // *Yes*. ↑"
+      }
+     ]
+    },
+    {
+     "id": "board",
+     "title": "Pinboard",
+     "cue": "You stand in front of the pinboard and read the notes.",
+     "lines": [
+      {
+       "id": "board-1",
+       "how": "reading two notes, then a sigh",
+       "say": "*Lost*: / one *mug*. // *Found*: / one *mug*. // People should ~read~ this board. ↓"
+      }
+     ]
+    },
+    {
+     "id": "front",
+     "title": "Reception",
+     "cue": "You sit at the front desk.",
+     "lines": [
+      {
+       "id": "front-1",
+       "how": "the phone melody, then five quick answers",
+       "say": "*Beige* Systems, good ~morning~! ↑ // No. / No. / *Yes*. ↑ / No. ↓ // *Goodbye*! ↑"
+      },
+      {
+       "id": "front-2",
+       "how": "stamping papers",
+       "say": "Sign *here*, please. / And *here*. // *This* one is for a *parcel*. // This one is for ~luck~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "perfect receptionist",
+       "say": "The boss will *see* you now. // Or in *nine* hours. // It depends / on the ~sun~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "a lovely teacher, then a sergeant",
+       "say": "Everybody stay *calm* / and form a *queue*! ↑ // A ~QUEUE~! ↓"
+      },
+      {
+       "id": "melt-2",
+       "how": "helpful to the very end",
+       "say": "The *visitors'* toilet / is ~still~ open! ↑"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "like handing over a baby",
+       "say": "I am *off*, ~dears~! ↑ // The *bell* is yours. // Be ~gentle~. ↓"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "olga",
+   "name": "Olga",
+   "job": "Testing",
+   "colour": "#dbe56b",
+   "tag": "Tests everything. Trusts nothing. Is testing you now.",
+   "who": "You find the mistakes: in programs, in doors, in people. You sleep badly, because somebody could be called 'null'. When something works, you are a little disappointed.",
+   "sound": "Low, quiet, very exact. Short sentences, like a police report. No smile, but you enjoy this.",
+   "think": "A detective who arrests furniture.",
+   "do": [
+    "Leave a small pause before the important word.",
+    "Look straight ahead. Do not blink."
+   ],
+   "dont": "Don't put on an accent. The suspicion is enough.",
+   "warm": "Look at this page. It is looking back. Good.",
+   "pitch": 2,
+   "speed": 2,
+   "energy": 2,
+   "robot": [
+    0.8,
+    0.9
+   ],
+   "settings": {
+    "walk": "Ninja",
+    "pace": 3,
+    "traits": {
+     "chatty": 1,
+     "social": 0,
+     "lazy": 1,
+     "nerve": 1
+    },
+    "moves": [
+     "Disagree",
+     "Point",
+     "Sneaky"
+    ],
+    "hi": "Tilt",
+    "bye": "Sneaky",
+    "robot": [
+     "4",
+     -3,
+     0.95
+    ],
+    "shift": "day",
+    "first": "vending",
+    "last": "servers",
+    "likes": {
+     "arcade": 3,
+     "fridge": 3,
+     "microwave": 3,
+     "servers": 3,
+     "shredder": 3,
+     "vending": 3
+    },
+    "desk": [
+     "luau",
+     "mines",
+     "calculator"
+    ]
+   },
+   "count": 22,
+   "seconds": 119,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "without blinking",
+       "say": "I ~see~ you. ↓"
+      },
+      {
+       "id": "hey-2",
+       "how": "first the check, then the greeting",
+       "say": "~Hm~. // *Hello*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "short reports",
+       "say": "*Olga*. / Testing. // You *moved*. / Good. // I was not sure / whether you were ~loaded~. ↓"
+      },
+      {
+       "id": "hello-2",
+       "how": "knocking on the wall",
+       "say": "Do not *mind* me. // I am checking whether this *wall* / is ~solid~. // It *is*. ↓"
+      },
+      {
+       "id": "hello-3",
+       "how": "a scientist with a trap",
+       "say": "*Hello*. // What *happens* / if I say hello / *minus* ~one~ times? ↓"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "slow, eyes narrow",
+       "say": "You came from the *same* direction. // ~Suspicious~. ↓"
+      },
+      {
+       "id": "again-2",
+       "how": "almost happy",
+       "say": "The *same* person, / *twice* in a row. // Good. // I can ~repeat~ you. ↓"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "no disgust, only procedure",
+       "say": "I found a *bug* in the kitchen. // A *real* one. / With ~legs~. // I *still* wrote a report. ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "wise, as if everybody did it",
+       "say": "I walk *backwards* through every door / *once*. // You learn a ~lot~ / about a door. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "a promise and a threat",
+       "say": "They said *nobody* would ever press it / a *thousand* times. // I have a ~free~ afternoon. ↓"
+      },
+      {
+       "id": "chat-4",
+       "how": "do Kevin's voice first, then your own",
+       "say": "It is *not* a bug, / says Kevin. // Then it is an ~animal~, / says *I*. ↓"
+      },
+      {
+       "id": "chat-5",
+       "how": "accusing, then real pity",
+       "say": "What if somebody is *called* / '*null*'? ↑ // *Nobody* ever thinks / of ~poor~ Mister Null. ↓"
+      },
+      {
+       "id": "chat-6",
+       "how": "cold pride",
+       "say": "I entered *minus* four donuts. // The *box* / is now ~afraid~ of me. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "a spy film",
+       "say": "*Trust* / ~nobody~. // *Especially* / not checkboxes. ↓"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "a little evil smile",
+       "say": "*Type* something *wrong*. // Good. ↓ // Now something ~worse~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "microwave",
+     "title": "Microwave",
+     "cue": "You are waiting for the microwave.",
+     "lines": [
+      {
+       "id": "microwave-1",
+       "how": "whisper, growing fear",
+       "say": "*Zero* seconds. // It should *not* start with zero seconds. // It ~started~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "shredder",
+     "title": "Shredder",
+     "cue": "You feed paper to the shredder.",
+     "lines": [
+      {
+       "id": "shredder-1",
+       "how": "calm revenge",
+       "say": "The *specification*. // *Nobody* read it. // Now nobody ~can~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "vending",
+     "title": "Vending machine",
+     "cue": "You stand in front of the vending machine.",
+     "lines": [
+      {
+       "id": "vending-1",
+       "how": "respect between two enemies",
+       "say": "I pressed *all* the buttons / at *once*. // It gave me a *drink* / and a ~look~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "rare respect",
+       "say": "I *tested* the boss. // He does *nothing*, / ~consistently~. // *No* defects. ↓"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "rage and joy, finally right (4711: forty-seven eleven)",
+       "say": "I ~knew~ it! ↑ // *Ticket* 4711! / They *closed* it! // '*Works* for me', / they ~said~! ↓"
+      },
+      {
+       "id": "melt-2",
+       "how": "police at a crime scene",
+       "say": "*Nobody* touch ~anything~! ↑ // I want to write down / how it *started*! ↓"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "a formal announcement",
+       "say": "I leave *now*. // If I come back *in* / through the *same* door, / it is ~broken~. ↓"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rob",
+   "name": "Rob",
+   "job": "Automation",
+   "colour": "#7fd6de",
+   "tag": "A normal human employee. Please stop asking.",
+   "who": "YOU ARE A HUMAN. YOU HAVE A HOUSE. THE HOUSE HAS A SOCKET. Nobody in the office has noticed anything. The toaster knows.",
+   "sound": "One note, every word the same length, tiny gaps in between. Now and then a feeling slips out, and you cover it up.",
+   "think": "A lift that dreams of being an accountant.",
+   "do": [
+    "Be a machine that tries to sound human, not the other way round.",
+    "Keep the volume exactly the same, also for jokes."
+   ],
+   "dont": "Don't use a voice changer. Your own voice, please. That is the whole point.",
+   "warm": "YOU DO NOT NEED TO WARM UP. THAT IS WHAT A MACHINE WOULD SAY. WARM UP.",
+   "pitch": 2,
+   "speed": 2,
+   "energy": 1,
+   "robot": [
+    0.4,
+    0.85
+   ],
+   "settings": {
+    "walk": "Robot",
+    "pace": 3,
+    "traits": {
+     "chatty": 2,
+     "social": 2,
+     "lazy": 0,
+     "nerve": 0
+    },
+    "moves": [
+     "Robot",
+     "Agree",
+     "Disagree"
+    ],
+    "hi": "Salute",
+    "bye": "Salute",
+    "robot": [
+     "9",
+     0,
+     1
+    ],
+    "shift": "always",
+    "first": "toaster",
+    "last": "servers",
+    "likes": {
+     "copy": 3,
+     "roof": 1,
+     "servers": 3,
+     "sofa": 1,
+     "toaster": 3,
+     "work": 3
+    },
+    "desk": [
+     "prompt",
+     "calculator"
+    ]
+   },
+   "count": 23,
+   "seconds": 98,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "one tone, like a lift",
+       "say": "*GREETINGS*. ↓"
+      },
+      {
+       "id": "hey-2",
+       "how": "flat, an error, a correction",
+       "say": "HELLO, *HUMAN*. // I MEAN: / *FRIEND*. ↑"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "every word exactly the same length",
+       "say": "*GREETINGS*. // I AM *ROB*. // I AM A *NORMAL* / *HUMAN* / EMPLOYEE. ↓"
+      },
+      {
+       "id": "hello-2",
+       "how": "you practised this sentence",
+       "say": "HELLO. // MY *FAVOURITE* FOOD / IS ALSO *FOOD*. ↓"
+      },
+      {
+       "id": "hello-3",
+       "how": "a system message, then learned politeness",
+       "say": "WELCOME. // YOUR *FACE* / HAS BEEN *SAVED*. // I MEAN: / *NICE* TO MEET YOU. ↑"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "beep, beep, then warmth (simulated)",
+       "say": "*FACE* FOUND IN *MEMORY*. // HELLO, / *FRIEND*. ↑"
+      },
+      {
+       "id": "again-2",
+       "how": "reading a log file (1: one)",
+       "say": "WE HAVE SPOKEN / *1* / TIME BEFORE. // IT WAS *PLEASANT*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "too many details for a normal person",
+       "say": "I *ENJOY* WATER. // IT DOES *NOT* HARM ME / IN *ANY* WAY. ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "proud of your research",
+       "say": "LAST NIGHT I *SLEPT* / FOR *EIGHT* HOURS, // LIKE A *PERSON*. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "three log entries, no feelings",
+       "say": "I HAVE *AUTOMATED* MY JOB. // NOW I HAVE *NO* JOB. // I HAVE AUTOMATED *THAT*, / TOO. ↓"
+      },
+      {
+       "id": "chat-4",
+       "how": "denial, at constant volume",
+       "say": "THE *TOASTER* AND I / ARE *NOT* RELATED. // PLEASE STOP *ASKING*. ↓"
+      },
+      {
+       "id": "chat-5",
+       "how": "each HA is a word of its own",
+       "say": "HA. / HA. / HA. // THAT WAS A *JOKE*. // IT ENDS *HERE*. ↓"
+      },
+      {
+       "id": "chat-6",
+       "how": "poetry, read by a printer",
+       "say": "SOMETIMES I LOOK OUT OF THE *WINDOW* / AND *FEEL* / WEATHER. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "the voice of a phone menu",
+       "say": "*BEN* ASKED WHAT I *DO* HERE. // THAT INFORMATION / IS *NOT* AVAILABLE. ↓"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "say the clicks yourself",
+       "say": "I TYPE AT A *HUMAN* SPEED. // OBSERVE. // *CLICK*. // *CLICK*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "servers",
+     "title": "Server room",
+     "cue": "You stand between the humming servers.",
+     "lines": [
+      {
+       "id": "servers-1",
+       "how": "softly, for a robot",
+       "say": "THEY SAY *HELLO*. ↑"
+      },
+      {
+       "id": "servers-2",
+       "how": "a slip, a correction, the same tone",
+       "say": "THIS IS A *FAMILY* VISIT. // IT IS *NOT*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "toaster",
+     "title": "Toaster",
+     "cue": "You stand in front of the toaster.",
+     "lines": [
+      {
+       "id": "toaster-1",
+       "how": "tender, really tender",
+       "say": "HELLO, / *SMALL* ONE. ↑"
+      },
+      {
+       "id": "toaster-2",
+       "how": "calculation in progress",
+       "say": "*TWO* SLICES. // *ONE* FOR ME. / ONE FOR THE *TOASTER*. // *BOTH* FOR ME. ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "your version of love (26: twenty-six)",
+       "say": "THE BOSS *PURRS* / AT *26* HERTZ. // IT IS THE *BEST* FREQUENCY. ↓"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "an alarm, then bad acting",
+       "say": "*WARNING*. / *WARNING*. // I MEAN: / OH *NO*. ↓"
+      },
+      {
+       "id": "melt-2",
+       "how": "real emotion! then quickly hidden",
+       "say": "MY ~COUSINS~! ↑ / THE *SERVERS*! ↑ // THEY ARE *NOT* MY COUSINS. ↓"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "one detail too honest",
+       "say": "I GO *HOME* NOW, / TO MY *HOUSE*, / WHICH HAS A *SOCKET*. ↓"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dana",
+   "name": "Dana",
+   "job": "Well-being",
+   "colour": "#d3c1fb",
+   "tag": "So relaxed that both feet left the floor.",
+   "who": "You take care of everybody's feelings, including the printer's. You do not walk, you float. When the servers burn, you breathe in, you breathe out, and then you run.",
+   "sound": "Soft, slow, lots of air. Words land like feathers. There is always a smile somewhere.",
+   "think": "A meditation app with an employee badge.",
+   "do": [
+    "Breathe for real, and leave the breathing in.",
+    "Go close to the microphone and almost whisper."
+   ],
+   "dont": "Don't make fun of it. Dana means every word.",
+   "warm": "In. And out. That was it.",
+   "pitch": 3,
+   "speed": 1,
+   "energy": 1,
+   "robot": [
+    1.0,
+    0.7
+   ],
+   "settings": {
+    "walk": "Levitation",
+    "pace": 3,
+    "traits": {
+     "chatty": 2,
+     "social": 3,
+     "lazy": 4,
+     "nerve": 0
+    },
+    "moves": [
+     "QuietWaves",
+     "Agree",
+     "Tilt"
+    ],
+    "hi": "QuietWaves",
+    "bye": "QuietWaves",
+    "robot": [
+     "6",
+     -1,
+     0.8
+    ],
+    "shift": "late",
+    "first": "fish",
+    "last": "roof",
+    "likes": {
+     "beans": 3,
+     "coffee": 0,
+     "fish": 3,
+     "meeting": 1,
+     "plants": 3,
+     "roof": 4,
+     "window": 3
+    },
+    "desk": [
+     "notepad",
+     "patience",
+     "explorer"
+    ]
+   },
+   "count": 21,
+   "seconds": 99,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "let it float",
+       "say": "~Peace~. ↓"
+      },
+      {
+       "id": "hey-2",
+       "how": "first things first",
+       "say": "~Breathe~. // Hello. ↓"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "really breathe with the words",
+       "say": "Breathe ~in~. ↑ // Breathe ~out~. ↓ // *Hello*. / I am Dana. ↓"
+      },
+      {
+       "id": "hello-2",
+       "how": "soft hands in the air",
+       "say": "~Welcome~. // Your *shoulders* / are up *here*. ↑ // Let them go / down ~there~. ↓"
+      },
+      {
+       "id": "hello-3",
+       "how": "mystical, then practical",
+       "say": "I ~felt~ somebody new arrive. // *That*, / and the lift went '*ding*'. ↑"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "a smile you can hear",
+       "say": "You are *back*. // So is your ~breath~. // *Lovely*. ↓"
+      },
+      {
+       "id": "again-2",
+       "how": "wave after wave, all of them equal",
+       "say": "Everything ~returns~. // *You*. // The *tide*. // The *error* messages. ↓"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "a plain fact",
+       "say": "I am ~so~ relaxed / that my *feet* / do not touch the *floor* any more. ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "wisdom from a tea bag",
+       "say": "*Stress* / is only a ~tab~ / you forgot to close. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "leave a real silence",
+       "say": "*Listen* to the fish. // They say ~nothing~. // How *wise*. ↓"
+      },
+      {
+       "id": "chat-4",
+       "how": "endless patience",
+       "say": "I told *Ana* / to ~breathe~. // She has put it on her *list*, / for Thursday. ↓"
+      },
+      {
+       "id": "chat-5",
+       "how": "a blessing",
+       "say": "There are ~no~ mistakes. // Only *undo*. ↓"
+      },
+      {
+       "id": "chat-6",
+       "how": "a guided meditation",
+       "say": "Be like the *screensaver*. // ~Moving~, / but never in a *hurry*. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "hypnotic",
+       "say": "The *bean* bag / does not ~judge~ you. // It takes your *shape*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "one thought per breath",
+       "say": "*One* mail. // ~Slowly~. // With ~love~. // Dear *Printer*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "fish",
+     "title": "Fish tank",
+     "cue": "You watch the fish.",
+     "lines": [
+      {
+       "id": "fish-1",
+       "how": "breathing with the fish",
+       "say": "~In~. ↑ / ~Out~. ↓ / ~In~. ↑ / ~Out~. ↓ // They have *understood* it. ↓"
+      }
+     ]
+    },
+    {
+     "id": "roof",
+     "title": "Roof",
+     "cue": "You stand on the roof terrace and look at the paper city.",
+     "lines": [
+      {
+       "id": "roof-1",
+       "how": "your face in the sun",
+       "say": "The *sun* is a ~drawing~. // It is *still* warm. // ~Think~ about that. ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "a holy list",
+       "say": "The boss / is my ~teacher~. // *Eat*. // *Sleep*. // Knock over a *mug*. // Let ~go~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "calm, calm, and then not",
+       "say": "Breathe ~in~. ↑ // Breathe ~out~. ↓ // *RUN*. ↓"
+      },
+      {
+       "id": "melt-2",
+       "how": "the same calm voice, walking faster",
+       "say": "*This*, too, / will ~pass~. // *Hopefully* / by the *emergency* exit. ↓"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "fading away",
+       "say": "I ~float~ home now. // Be *kind* / to each other. // And to the *printer*. ↓"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tim",
+   "name": "Tim",
+   "job": "Sales",
+   "colour": "#5ecfbf",
+   "tag": "Sells everything you see here. Except the cat.",
+   "who": "You could sell a chair to the person who is sitting on it. You don't really know what this company makes, but it will be ready tomorrow. Everybody is your friend. Everybody needs a printer.",
+   "sound": "Big, shiny, a bit too close. Every sentence ends with an exclamation mark, also the sad ones.",
+   "think": "A TV advert that followed you home.",
+   "do": [
+    "Smile so wide that it hurts. It changes the sound.",
+    "Let the sad truth slip out in the last sentence, still smiling."
+   ],
+   "dont": "Don't be slimy. Tim is honestly excited.",
+   "warm": "Sell yourself the chair you are sitting on. Full price.",
+   "pitch": 3,
+   "speed": 5,
+   "energy": 5,
+   "robot": [
+    1.1,
+    1.3
+   ],
+   "settings": {
+    "walk": "Pirate",
+    "pace": 3,
+    "traits": {
+     "chatty": 4,
+     "social": 4,
+     "lazy": 1,
+     "nerve": 4
+    },
+    "moves": [
+     "Point",
+     "Applaud",
+     "Greatest"
+    ],
+    "hi": "Point",
+    "bye": "Point",
+    "robot": [
+     "11",
+     2,
+     1.2
+    ],
+    "shift": "day",
+    "first": "phone",
+    "last": "phone",
+    "likes": {
+     "book": 1,
+     "coffee": 3,
+     "front": 1,
+     "meeting": 3,
+     "phone": 4,
+     "window": 3
+    },
+    "desk": [
+     "notepad",
+     "calculator",
+     "explorer"
+    ]
+   },
+   "count": 21,
+   "seconds": 107,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "you have never met",
+       "say": "*My* ~friend~! ↑"
+      },
+      {
+       "id": "hey-2",
+       "how": "three steps up a ladder",
+       "say": "*Hello*, / *hello*, / ~HELLO~! ↑"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "a handshake that never ends",
+       "say": "*Tim*! *Sales*! / ~Fantastic~ to meet you! ↑ // You look like *somebody* / who needs a ~printer~! ↑"
+      },
+      {
+       "id": "hello-2",
+       "how": "no time to answer",
+       "say": "My *friend*! ↑ / Can I *call* you my friend? ↑ // I will send you an ~offer~! ↑"
+      },
+      {
+       "id": "hello-3",
+       "how": "a big show, a small defeat",
+       "say": "*Welcome*! ↑ // ~Everything~ you see here / is for *sale*. // Except the *cat*. ↓ // I *asked*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "sweet pressure",
+       "say": "My ~favourite~ customer! ↑ // *Still* thinking / about that *printer*? ↑"
+      },
+      {
+       "id": "again-2",
+       "how": "you just won the lottery",
+       "say": "You came *back*! ↑ / They ~always~ come back! ↑ // *That* is the *brochure* talking! ↓"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "the best day ever",
+       "say": "I sold a *computer* / to a ~fish~ today. ↑ // A *big* order! ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "proud, then a little lonely",
+       "say": "I say '~synergy~' / *eleven* times a day. // *Nobody* / has ever asked. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "confident, then casual panic",
+       "say": "I *promised* them / it will be ready ~tomorrow~. ↓ // What are we *making*, / by the way? ↑"
+      },
+      {
+       "id": "chat-4",
+       "how": "a boast, then reality",
+       "say": "I could sell a donut's ~hole~. ↑ // *Kevin* / has eaten the *rest*. ↓"
+      },
+      {
+       "id": "chat-5",
+       "how": "teaching the trick of your life",
+       "say": "The *phone* rings, / I ~smile~. ↑ // They cannot *see* it. // But they *buy* it. ↓"
+      },
+      {
+       "id": "chat-6",
+       "how": "your smile gets thinner",
+       "say": "I once sold my *own* chair. ↑ // It was a ~good~ price. // I *stand* now. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "a slogan!",
+       "say": "*Beige* / is the ~new~ beige! ↑ // *That* one is *mine*! ↑"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "tasting every word",
+       "say": "Dear *valued* customer. // Dear ~VERY~ valued customer. // *Yes*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "phone",
+     "title": "Phone",
+     "cue": "You walk around with a phone at your ear.",
+     "lines": [
+      {
+       "id": "phone-1",
+       "how": "100 percent energy, 0 percent idea",
+       "say": "*Yes*! ↑ / *No*! ↓ / *Yes*! ↑ / ~Absolutely~! ↑ // Who *is* this? ↓"
+      },
+      {
+       "id": "phone-2",
+       "how": "shouting into the phone",
+       "say": "Buy *two*, / get *one*! ↑ // No, / not ~free~! ↓ // *Just* one! ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "beaten, full of respect",
+       "say": "I tried to *sell* the boss a *mug*. // He ~pushed~ it / off the table. ↓ // *Tough* negotiator. ↓"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "a loud whisper",
+       "say": "Do ~NOT~ tell the customers! ↓ // Tell them it is a *new* ~feature~! ↑"
+      },
+      {
+       "id": "melt-2",
+       "how": "a market crier",
+       "say": "*Hot* ~servers~! ↑ // *Get* your hot ~servers~! ↑"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "out of breath",
+       "say": "Got to *run*! ↑ / *Deals* do not close themselves! // *Doors* do! ↑ // ~Mind~ the doors! ↓"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ivy",
+   "name": "Ivy",
+   "job": "Back end, and plants",
+   "colour": "#ffc2a8",
+   "tag": "Databases and plants. Talks to one of them.",
+   "who": "You look after the tables and the leaves. Every plant here has a name. Gerald is the important one. Please do not step on Gerald.",
+   "sound": "Gentle, warm, a bit dreamy. Plants get your softest voice. People get the second softest.",
+   "think": "Somebody from a fairy tale who knows SQL.",
+   "do": [
+    "Talk about plants as if they were small children.",
+    "Put real love into the word 'Gerald'."
+   ],
+   "dont": "Don't get too quiet. The leaves can hear you. The microphone can't.",
+   "warm": "Say good morning to a plant. Wait for the answer.",
+   "pitch": 4,
+   "speed": 2,
+   "energy": 2,
+   "robot": [
+    1.25,
+    0.9
+   ],
+   "settings": {
+    "walk": "Knight",
+    "pace": 3,
+    "traits": {
+     "chatty": 2,
+     "social": 2,
+     "lazy": 2,
+     "nerve": 3
+    },
+    "moves": [
+     "Happy",
+     "Agree",
+     "Shy"
+    ],
+    "hi": "Hello",
+    "bye": "Hello",
+    "robot": [
+     "8",
+     0,
+     0.95
+    ],
+    "shift": "early",
+    "first": "plants",
+    "last": "plants",
+    "likes": {
+     "fish": 3,
+     "plants": 4,
+     "roof": 3,
+     "water": 3,
+     "window": 3
+    },
+    "desk": [
+     "prompt",
+     "luau",
+     "notepad"
+    ]
+   },
+   "count": 22,
+   "seconds": 99,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "warm and soft",
+       "say": "*Hi* there! ↑"
+      },
+      {
+       "id": "hey-2",
+       "how": "friendly, protective",
+       "say": "*Hello*! ↑ / Mind the ~leaves~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "sweet, introduce him like a person",
+       "say": "*Hello*! I am Ivy. // *Careful*, / do not step on ~Gerald~. ↓ // Gerald is a *plant*. ↓"
+      },
+      {
+       "id": "hello-2",
+       "how": "you love this sentence",
+       "say": "Hi! I do *databases* / and *leaves*. // *Both* need ~roots~. ↓"
+      },
+      {
+       "id": "hello-3",
+       "how": "just between the two of us",
+       "say": "Oh, *hello*. / Do you *talk* to plants? ↑ // You ~should~. ↓ // They have *no* meetings. ↓"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "you speak for him, too",
+       "say": "You are *back*! ↑ // ~Gerald~ / noticed you *first*. ↓"
+      },
+      {
+       "id": "again-2",
+       "how": "like an aunt, or a gardener",
+       "say": "Hello *again*! ↑ // You have ~grown~! ↑"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "sweet, then worried about a sick flower",
+       "say": "I name my *variables* / after *flowers*. // '~daisy~' / is *null* again. ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "respect, with a lower voice",
+       "say": "The *big* one in the lounge / is ~Monica~. // She has *seen* things. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "a bedtime story with a sad end",
+       "say": "A *database* is a ~garden~. // You *plant* a table, / you *wait*, / you get *weeds*. ↓"
+      },
+      {
+       "id": "chat-4",
+       "how": "gentle, but you remember everything",
+       "say": "*Mo's* servers / are too *warm* for ferns. // I ~asked~. // *Twice*. ↓"
+      },
+      {
+       "id": "chat-5",
+       "how": "whisper, so that it cannot hear",
+       "say": "*One* of the plants is *plastic*. // I water it ~anyway~. // It should not feel left *out*. ↓"
+      },
+      {
+       "id": "chat-6",
+       "how": "completely in love",
+       "say": "The *cactus* on the desk / is called ~Hugs~. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "happy, happy, sigh",
+       "say": "Everything ~grows~. // *Leaves*, / *tables*, / the *to-do* list. ↓"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "like a spell",
+       "say": "*Select* everything / from ~garden~ / where *thirsty* / is *true*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "plants",
+     "title": "Plants",
+     "cue": "You are watering the plants.",
+     "lines": [
+      {
+       "id": "plants-1",
+       "how": "talking to a baby",
+       "say": "*Drink* up, ~Gerald~. ↑ // That is a *good* boy. ↓"
+      },
+      {
+       "id": "plants-2",
+       "how": "your child just said its first word",
+       "say": "*New* leaf! ↑ / *Look*! ↑ // A NEW ~LEAF~! ↑"
+      },
+      {
+       "id": "plants-3",
+       "how": "caught, then firm",
+       "say": "I am *not* talking to myself. // *She* / is a very good ~listener~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "hurt, but fair",
+       "say": "The boss *eats* my ~leaves~. // I *told* him. // He *looked* at me / and took *another* one. ↓"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "the only time you shout",
+       "say": "Save the ~ferns~! ↑ / And the *people*! // In *that* order! ↓"
+      },
+      {
+       "id": "melt-2",
+       "how": "a mother in a fire",
+       "say": "It is too *hot* / for ~Gerald~! ↑"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "soft, trusting us with everything",
+       "say": "I go home / to my *other* plants. // Water ~Gerald~, / will you? ↑"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "finn",
+   "name": "Finn",
+   "job": "Sound",
+   "colour": "#ff9b9b",
+   "tag": "Makes the beeps. The good ones.",
+   "who": "You hear music in everything: the fridge is B flat, the printer has rhythm, the cat purrs on the off-beat. You asked for a drum kit and got a stapler. It works.",
+   "sound": "Relaxed, a bit sleepy, always with a groove. You say things late, but on the beat.",
+   "think": "A radio host at three in the morning.",
+   "do": [
+    "Tap along while you speak.",
+    "Make all the noises yourself: beep, boop, bing."
+   ],
+   "dont": "Don't hurry. The beat comes round again.",
+   "warm": "Tap on the table until it sounds good. It already does.",
+   "pitch": 2,
+   "speed": 2,
+   "energy": 3,
+   "robot": [
+    0.9,
+    0.9
+   ],
+   "settings": {
+    "walk": "Werewolf",
+    "pace": 3,
+    "traits": {
+     "chatty": 2,
+     "social": 3,
+     "lazy": 3,
+     "nerve": 1
+    },
+    "moves": [
+     "RockOn",
+     "KeepingTime",
+     "Louder"
+    ],
+    "hi": "RockOn",
+    "bye": "RockOn",
+    "robot": [
+     "5",
+     -2,
+     0.95
+    ],
+    "shift": "night",
+    "first": "radio",
+    "last": "radio",
+    "likes": {
+     "beans": 3,
+     "meeting": 1,
+     "microwave": 3,
+     "radio": 4,
+     "roof": 3,
+     "sofa": 3
+    },
+    "desk": [
+     "luau",
+     "notepad",
+     "snake"
+    ]
+   },
+   "count": 23,
+   "seconds": 102,
+   "scenes": [
+    {
+     "id": "hey",
+     "title": "In passing",
+     "cue": "A player walks past you. You look up for one second.",
+     "lines": [
+      {
+       "id": "hey-1",
+       "how": "one note, cool",
+       "say": "~Yo~. ↓"
+      },
+      {
+       "id": "hey-2",
+       "how": "an honest compliment from a professional",
+       "say": "Hey, / nice *step* ~sounds~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "hello",
+     "title": "First hello",
+     "cue": "A player talks to you for the very first time.",
+     "lines": [
+      {
+       "id": "hello-1",
+       "how": "leaning back",
+       "say": "*Yo*. / Finn. // I make the ~beeps~. // The *good* ones. ↓"
+      },
+      {
+       "id": "hello-2",
+       "how": "a hand up, listening, in love",
+       "say": "Hey. / Shh. // Hear *that*? ↑ // That is the *fridge*. // B ~flat~. // *Beautiful*. ↓"
+      },
+      {
+       "id": "hello-3",
+       "how": "a band leader with a lazy smile",
+       "say": "*Welcome* to the ~band~. // *You* are on keyboard. // ~Everybody~ here / is on keyboard. ↓"
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "You again",
+     "cue": "The same player comes back to talk to you.",
+     "lines": [
+      {
+       "id": "again-1",
+       "how": "from the front row",
+       "say": "*Encore*! ↑ / ~Encore~! ↑"
+      },
+      {
+       "id": "again-2",
+       "how": "with a groove",
+       "say": "Hey, / *second* verse. // *Same* as the ~first~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "chat",
+     "title": "Small talk",
+     "cue": "A player wants to chat. You say what is on your mind.",
+     "lines": [
+      {
+       "id": "chat-1",
+       "how": "an artist about suffering",
+       "say": "I recorded the *lift* / for *two* weeks. // '~Ding~' / was take *four* hundred. ↓"
+      },
+      {
+       "id": "chat-2",
+       "how": "nodding to a beat",
+       "say": "The *printer* has ~rhythm~. // The printer / *IS* rhythm. ↓"
+      },
+      {
+       "id": "chat-3",
+       "how": "slow, leave gaps",
+       "say": "*Everything* makes a ~sound~. // *Even* Mo. // If you *wait*. ↓"
+      },
+      {
+       "id": "chat-4",
+       "how": "still not over it",
+       "say": "The *start-up* chime / has *seven* notes. // The *eighth* / was too ~emotional~. ↓"
+      },
+      {
+       "id": "chat-5",
+       "how": "dreamy",
+       "say": "I ~hum~ in the lift, / and then it hums for *me* / the whole *day*. ↓"
+      },
+      {
+       "id": "chat-6",
+       "how": "a fan of the cat",
+       "say": "The boss *purrs* / on the ~off-beat~. // *Genius*. ↓"
+      },
+      {
+       "id": "chat-7",
+       "how": "no regrets",
+       "say": "I asked for a *drum* kit. // I got a ~stapler~. // It *works*. ↓"
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "title": "At your desk",
+     "cue": "You are typing. Mostly you talk to yourself.",
+     "lines": [
+      {
+       "id": "work-1",
+       "how": "make real noises",
+       "say": "*Beep*. / No. ↓ // *Boop*. / No. ↓ // *Bip*. // ~YES~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "microwave",
+     "title": "Microwave",
+     "cue": "You are waiting for the microwave.",
+     "lines": [
+      {
+       "id": "microwave-1",
+       "how": "be the microwave",
+       "say": "*Eleven* seconds, / and it ~sings~. // *Listen*. // ~Mmmmmmm~. // *BING*. ↑"
+      }
+     ]
+    },
+    {
+     "id": "radio",
+     "title": "Radio",
+     "cue": "You turn the dial of the radio.",
+     "lines": [
+      {
+       "id": "radio-1",
+       "how": "whisper, hold it, let go",
+       "say": "*Wait* for it... / ~wait~ for it... // *NOW*. ↓"
+      },
+      {
+       "id": "radio-2",
+       "how": "very gentle",
+       "say": "Do *not* touch that dial. // I just *touched* it. // It is ~perfect~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "sofa",
+     "title": "Sofa",
+     "cue": "You are lying on the sofa in the lounge.",
+     "lines": [
+      {
+       "id": "sofa-1",
+       "how": "half asleep",
+       "say": "I am ~composing~. // With my *eyes* closed. // And my *mouth* open. ↓"
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "title": "About the boss",
+     "cue": "You talk about the boss. The boss is a cat.",
+     "lines": [
+      {
+       "id": "cat-1",
+       "how": "business is business",
+       "say": "I *sampled* the boss. // He wants *forty* percent, / in ~tuna~. ↓"
+      }
+     ]
+    },
+    {
+     "id": "melt",
+     "title": "PANIC",
+     "cue": "The server room is melting! Red lights, smoke, everybody runs.",
+     "lines": [
+      {
+       "id": "melt-1",
+       "how": "the fire is fine, the note is not",
+       "say": "*Who* turned on the ~alarm~?! ↑ // It is in the *WRONG* ~KEY~! ↓"
+      },
+      {
+       "id": "melt-2",
+       "how": "eyes open for the first time today",
+       "say": "Now / ~THAT~ / is a *drop*! ↓"
+      }
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "Going home",
+     "cue": "Your day is over. You walk to the lift.",
+     "lines": [
+      {
+       "id": "bye-1",
+       "how": "already humming",
+       "say": "I am *out*. // Leave the *radio* on, / the plants ~like~ it. ↓"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "everybody": {
+  "count": 120,
+  "seconds": 323,
+  "scenes": [
+   {
+    "id": "hey",
+    "title": "In passing",
+    "cue": "A player walks past you. You look up for one second.",
+    "lines": [
+     {
+      "id": "hey-1",
+      "how": "a quick one, in passing",
+      "say": "*Hi*! ↑"
+     },
+     {
+      "id": "hey-2",
+      "how": "relaxed",
+      "say": "*Hey* there. ↓"
+     },
+     {
+      "id": "hey-3",
+      "how": "friendly",
+      "say": "*Hello*! ↑"
+     }
+    ]
+   },
+   {
+    "id": "wave",
+    "title": "Waving",
+    "cue": "Somebody waves at you from across the room.",
+    "lines": [
+     {
+      "id": "wave-1",
+      "how": "from across the room",
+      "say": "~Hi~! ↑"
+     },
+     {
+      "id": "wave-2",
+      "how": "happy that somebody waved",
+      "say": "Hello to *you*, too! ↑"
+     },
+     {
+      "id": "wave-3",
+      "how": "more excited than necessary",
+      "say": "I am waving *back*! ↑ / ~Look~! ↑"
+     },
+     {
+      "id": "wave-4",
+      "how": "like calling a taxi",
+      "say": "~Hey~! ↑"
+     }
+    ]
+   },
+   {
+    "id": "sorry",
+    "title": "Excuse me",
+    "cue": "You nearly bump into somebody in the corridor.",
+    "lines": [
+     {
+      "id": "sorry-1",
+      "how": "two people, one door: very polite",
+      "say": "*After* you. ↓"
+     },
+     {
+      "id": "sorry-2",
+      "how": "a small bump",
+      "say": "*Oops*, / sorry. ↓"
+     },
+     {
+      "id": "sorry-3",
+      "how": "a dance in the corridor",
+      "say": "*Left* or right? ↑ // Left. // No. // ~Right~. ↓"
+     },
+     {
+      "id": "sorry-4",
+      "how": "squeezing past",
+      "say": "Excuse *me*. ↑"
+     },
+     {
+      "id": "sorry-5",
+      "how": "the third time you both step the same way",
+      "say": "Shall we ~dance~? ↑"
+     }
+    ]
+   },
+   {
+    "id": "cheer",
+    "title": "Cheering",
+    "cue": "Everybody cheers. You join in.",
+    "lines": [
+     {
+      "id": "cheer-1",
+      "how": "joy first, question later",
+      "say": "*Yes*! ↑ // What are we *cheering* for? ↓"
+     },
+     {
+      "id": "cheer-2",
+      "how": "all in, no clue",
+      "say": "~Woo~! ↑ / I have *no* idea why! ↓"
+     },
+     {
+      "id": "cheer-3",
+      "how": "one long one",
+      "say": "~Wooo~! ↑"
+     }
+    ]
+   },
+   {
+    "id": "laugh",
+    "title": "Laughing",
+    "cue": "Somebody told a joke next to you.",
+    "lines": [
+     {
+      "id": "laugh-1",
+      "how": "one laugh, then honest",
+      "say": "*Ha*! // I do not ~get~ it. ↓"
+     },
+     {
+      "id": "laugh-2",
+      "how": "real laugh, sudden stop",
+      "say": "*Hahaha*! // ~What~? ↑"
+     },
+     {
+      "id": "laugh-3",
+      "how": "laughing, then unsure",
+      "say": "That was a *good* one! ↑ // ~Was~ it? ↑"
+     }
+    ]
+   },
+   {
+    "id": "yield",
+    "title": "Giving up a seat",
+    "cue": "A player wants the chair you are sitting on. You get up.",
+    "lines": [
+     {
+      "id": "yield-1",
+      "how": "jumping up from a chair for somebody",
+      "say": "*All* yours! ↑"
+     },
+     {
+      "id": "yield-2",
+      "how": "not true, but kind",
+      "say": "*Sure*, / I was done ~anyway~. ↓"
+     },
+     {
+      "id": "yield-3",
+      "how": "a bit too much information",
+      "say": "*Take* it. // It is still ~warm~. ↓"
+     },
+     {
+      "id": "yield-4",
+      "how": "charming",
+      "say": "For *you*? ↑ // Of ~course~. ↓"
+     },
+     {
+      "id": "yield-5",
+      "how": "a friendly warning",
+      "say": "*Careful*, / it ~squeaks~. ↓"
+     },
+     {
+      "id": "yield-6",
+      "how": "generous, as if it was planned",
+      "say": "I was only keeping it *warm* / for ~you~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "calls",
+    "title": "Calling a meeting",
+    "cue": "You call everybody to the meeting table.",
+    "lines": [
+     {
+      "id": "calls-1",
+      "how": "shouting through the office, correcting yourself",
+      "say": "*Meeting*! *Everybody*! ↑ / Bring a *chair*! // No, / there ~are~ chairs! ↓"
+     },
+     {
+      "id": "calls-2",
+      "how": "a promise, then the truth",
+      "say": "*Meeting* time! ↑ // It will be *short*! // It will ~not~! ↓"
+     },
+     {
+      "id": "calls-3",
+      "how": "polite and loud",
+      "say": "*Everybody* / to the *big* table, / ~please~! ↑"
+     }
+    ]
+   },
+   {
+    "id": "meeting",
+    "title": "In the meeting",
+    "cue": "You sit at the big table with all the others.",
+    "lines": [
+     {
+      "id": "meeting-1",
+      "how": "waking up in the middle of it",
+      "say": "I *agree* / with whatever ~that~ was. ↓"
+     },
+     {
+      "id": "meeting-2",
+      "how": "very professional",
+      "say": "Can we take this ~offline~? ↑"
+     },
+     {
+      "id": "meeting-3",
+      "how": "suspicious",
+      "say": "Who *made* this ~chart~? ↓"
+     },
+     {
+      "id": "meeting-4",
+      "how": "surprised by yourself",
+      "say": "*Sorry*, / I was on ~mute~. ↓"
+     },
+     {
+      "id": "meeting-5",
+      "how": "the only thing that matters",
+      "say": "Is there ~coffee~? ↑"
+     },
+     {
+      "id": "meeting-6",
+      "how": "serious manager voice",
+      "say": "Let us *circle* back / to the ~circle~. ↓"
+     },
+     {
+      "id": "meeting-7",
+      "how": "completely lost",
+      "say": "What was the ~question~? ↓"
+     },
+     {
+      "id": "meeting-8",
+      "how": "bright, then the light goes out",
+      "say": "I have a *question*. ↑ // No. // It is ~gone~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "phone",
+    "title": "Answering the phone",
+    "cue": "The office phone rings. You pick it up.",
+    "lines": [
+     {
+      "id": "phone-1",
+      "how": "explaining it for the hundredth time",
+      "say": "Hello? ↑ // No, / he is a *cat*. // Yes. / The *boss*. // Goodbye. ↓"
+     },
+     {
+      "id": "phone-2",
+      "how": "the voice drops in three steps",
+      "say": "*Beige* Systems... // wrong *number*... // ~goodbye~. ↓"
+     },
+     {
+      "id": "phone-3",
+      "how": "not really listening",
+      "say": "*Mhm*. / Mhm. // Have you tried turning it *off* and *on*? ↑"
+     },
+     {
+      "id": "phone-4",
+      "how": "friendly, then a real sigh",
+      "say": "No, / we do *not* sell pizza. // I ~wish~. ↓"
+     },
+     {
+      "id": "phone-5",
+      "how": "very patient",
+      "say": "Yes, / it is *supposed* to be ~beige~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk1",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk1-a",
+      "how": "cheerful",
+      "say": "Did you *see* the ~game~ yesterday? ↑"
+     },
+     {
+      "id": "talk1-b",
+      "how": "a legend",
+      "say": "I ~am~ the game. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk2",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk2-a",
+      "how": "friendly",
+      "say": "How ~are~ you? ↓"
+     },
+     {
+      "id": "talk2-b",
+      "how": "one tone",
+      "say": "~Compiling~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk3",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk3-a",
+      "how": "hopeful",
+      "say": "Is the *printer* ~working~ again? ↑"
+     },
+     {
+      "id": "talk3-b",
+      "how": "like a riddle",
+      "say": "It never *stopped*. // It only stopped ~printing~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk4",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk4-a",
+      "how": "curious",
+      "say": "What are you ~working~ on? ↓"
+     },
+     {
+      "id": "talk4-b",
+      "how": "honest",
+      "say": "Mostly / on *looking* ~busy~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk5",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk5-a",
+      "how": "worried",
+      "say": "Do we have a *meeting* ~now~? ↑"
+     },
+     {
+      "id": "talk5-b",
+      "how": "kind",
+      "say": "We are ~in~ it. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk6",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk6-a",
+      "how": "looking out of the window",
+      "say": "*Nice* ~weather~ today. ↓"
+     },
+     {
+      "id": "talk6-b",
+      "how": "looking closer",
+      "say": "It is the *same* drawing / as ~yesterday~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk7",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk7-a",
+      "how": "searching everywhere",
+      "say": "Have you seen my ~mug~? ↑"
+     },
+     {
+      "id": "talk7-b",
+      "how": "you know exactly what happened",
+      "say": "*Ask* the boss. // Look on the ~floor~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk8",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk8-a",
+      "how": "a professional question",
+      "say": "Did you ~restart~ it? ↑"
+     },
+     {
+      "id": "talk8-b",
+      "how": "that has always been enough",
+      "say": "I looked at it / ~firmly~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk9",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk9-a",
+      "how": "hungry",
+      "say": "~Lunch~? ↑"
+     },
+     {
+      "id": "talk9-b",
+      "how": "looking at the clock",
+      "say": "It is *ten* ~o'clock~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk10",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk10-a",
+      "how": "annoyed",
+      "say": "Who left the lights on ~disco~? ↓"
+     },
+     {
+      "id": "talk10-b",
+      "how": "dreamy",
+      "say": "I like to *think* / it was the ~lights~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk11",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk11-a",
+      "how": "excited",
+      "say": "I had an ~idea~. ↑"
+     },
+     {
+      "id": "talk11-b",
+      "how": "fear",
+      "say": "Oh ~no~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk12",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk12-a",
+      "how": "begging",
+      "say": "Is it *Friday* ~yet~? ↑"
+     },
+     {
+      "id": "talk12-b",
+      "how": "a very exact answer",
+      "say": "*Technically*, / it is always ~nearly~ Friday. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk13",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk13-a",
+      "how": "searching for a kind word",
+      "say": "Your *code* / is very... // ~yours~. ↓"
+     },
+     {
+      "id": "talk13-b",
+      "how": "touched, then not sure",
+      "say": "*Thank* you. // I ~think~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk14",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk14-a",
+      "how": "friendly pressure",
+      "say": "Have you *read* my ~mail~? ↑"
+     },
+     {
+      "id": "talk14-b",
+      "how": "diplomatic",
+      "say": "I have *seen* it. // It was ~long~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk15",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk15-a",
+      "how": "to the whole room",
+      "say": "Did somebody feed the ~cat~? ↑"
+     },
+     {
+      "id": "talk15-b",
+      "how": "an old fight",
+      "say": "He says *no*. // He ~always~ says no. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk16",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk16-a",
+      "how": "victory",
+      "say": "I ~fixed~ it! ↑"
+     },
+     {
+      "id": "talk16-b",
+      "how": "curious",
+      "say": "What ~was~ it? ↓"
+     },
+     {
+      "id": "talk16-c",
+      "how": "the victory is over",
+      "say": "I do not *know*. // That is the ~scary~ part. ↓"
+     }
+    ]
+   },
+   {
+    "id": "talk17",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk17-a",
+      "how": "leaning in",
+      "say": "Can you keep a ~secret~? ↑"
+     },
+     {
+      "id": "talk17-b",
+      "how": "honest and fast",
+      "say": "*No*. ↓"
+     },
+     {
+      "id": "talk17-c",
+      "how": "delighted",
+      "say": "Me *neither*. // So ~listen~... ↑"
+     }
+    ]
+   },
+   {
+    "id": "talk18",
+    "title": "Small talk",
+    "cue": "Two colleagues meet. You could be either of them, so read both.",
+    "talk": true,
+    "lines": [
+     {
+      "id": "talk18-a",
+      "how": "a tragedy",
+      "say": "The *coffee* / is ~empty~. ↓"
+     },
+     {
+      "id": "talk18-b",
+      "how": "shocked, whispering loudly",
+      "say": "Do *not* say such things / out ~loud~! ↓"
+     }
+    ]
+   },
+   {
+    "id": "sofa",
+    "title": "Sofa",
+    "cue": "You are lying on the sofa in the lounge.",
+    "lines": [
+     {
+      "id": "sofa-1",
+      "how": "stretching",
+      "say": "I am on a *break* / from my ~break~. ↓"
+     },
+     {
+      "id": "sofa-2",
+      "how": "lazy and kind",
+      "say": "*Sit* down, / there is *room*. ↓"
+     }
+    ]
+   },
+   {
+    "id": "arcade",
+    "title": "Arcade",
+    "cue": "You are playing at the arcade machine. Do not lose.",
+    "lines": [
+     {
+      "id": "arcade-1",
+      "how": "you both know that it is a lie",
+      "say": "*One* more round. // This is the ~last~ one. // Of *these*. ↓"
+     }
+    ]
+   },
+   {
+    "id": "servers",
+    "title": "Server room",
+    "cue": "You stand between the humming servers.",
+    "lines": [
+     {
+      "id": "servers-1",
+      "how": "like a holiday review",
+      "say": "It is *loud*, / it is *cold*, / and it *blinks*. // ~Lovely~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "armchair",
+    "title": "Armchair",
+    "cue": "You sit deep in the armchair in the lounge.",
+    "lines": [
+     {
+      "id": "armchair-1",
+      "how": "sinking in",
+      "say": "This *chair* and I / ~understand~ each other. ↓"
+     }
+    ]
+   },
+   {
+    "id": "water",
+    "title": "Water cooler",
+    "cue": "You stand at the water cooler.",
+    "lines": [
+     {
+      "id": "water-1",
+      "how": "a deep conversation",
+      "say": "*Glug*, / says the cooler. // And I say: / ~exactly~. ↓"
+     },
+     {
+      "id": "water-2",
+      "how": "gossip, low voice",
+      "say": "*This* / is where all the *important* ~news~ is. ↓"
+     }
+    ]
+   },
+   {
+    "id": "fridge",
+    "title": "Fridge",
+    "cue": "The fridge is open and you are looking inside.",
+    "lines": [
+     {
+      "id": "fridge-1",
+      "how": "caught",
+      "say": "I ~only~ wanted to see / whether the *light* is on. ↓"
+     },
+     {
+      "id": "fridge-2",
+      "how": "disappointed again",
+      "say": "*Nothing* new in there / since the *last* time. // A ~minute~ ago. ↓"
+     }
+    ]
+   },
+   {
+    "id": "cat",
+    "title": "The boss is asleep",
+    "cue": "The boss sleeps on a desk. You stand next to him.",
+    "lines": [
+     {
+      "id": "cat-1",
+      "how": "whisper",
+      "say": "*Shh*. // The boss is in a *meeting*. // With his ~eyes~ closed. ↓"
+     }
+    ]
+   },
+   {
+    "id": "toaster",
+    "title": "Toaster",
+    "cue": "You stand in front of the toaster.",
+    "lines": [
+     {
+      "id": "toaster-1",
+      "how": "a drama in three acts",
+      "say": "*One* minute of my life, / and it is ~always~ the same: // too *light*, / too *light*, // *black*. ↓"
+     }
+    ]
+   },
+   {
+    "id": "stool",
+    "title": "High table",
+    "cue": "You sit on a stool at the high table in the kitchen.",
+    "lines": [
+     {
+      "id": "stool-1",
+      "how": "sharing a tip",
+      "say": "*Best* table in the house. // You hear ~everything~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "pigeons",
+    "title": "Pigeons",
+    "cue": "You feed the pigeons on the roof.",
+    "lines": [
+     {
+      "id": "pigeons-1",
+      "how": "bitter",
+      "say": "They take *bread*, / and they give *nothing* back. // Like the ~printer~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "board",
+    "title": "Pinboard",
+    "cue": "You stand in front of the pinboard and read the notes.",
+    "lines": [
+     {
+      "id": "board-1",
+      "how": "reading, then thinking about it",
+      "say": "Somebody is selling a *bicycle*. // It has been there / since the bicycle was ~new~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "book",
+    "title": "Bookshelf",
+    "cue": "You are reading, standing at the bookshelf.",
+    "lines": [
+     {
+      "id": "book-1",
+      "how": "encouraging",
+      "say": "It gets *better* / after chapter *nine* ~hundred~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "roof",
+    "title": "Roof",
+    "cue": "You stand on the roof terrace and look at the paper city.",
+    "lines": [
+     {
+      "id": "roof-1",
+      "how": "a deep breath first",
+      "say": "*Fresh* ~air~. ↓ // Well. // Fresh *paper*. ↓"
+     }
+    ]
+   },
+   {
+    "id": "meeting-room",
+    "title": "Meeting",
+    "cue": "You sit in a meeting that will never end.",
+    "lines": [
+     {
+      "id": "meeting-room-1",
+      "how": "whisper, important",
+      "say": "*Shh*. // We are deciding / when to ~meet~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "microwave",
+    "title": "Microwave",
+    "cue": "You are waiting for the microwave.",
+    "lines": [
+     {
+      "id": "microwave-1",
+      "how": "a horror film",
+      "say": "Do *not* look inside. // *Nobody* knows / how ~old~ it is. ↓"
+     }
+    ]
+   },
+   {
+    "id": "wash",
+    "title": "Washing hands",
+    "cue": "You wash your hands.",
+    "lines": [
+     {
+      "id": "wash-1",
+      "how": "clean and proud",
+      "say": "*Twenty* seconds. // I sing the *start-up* chime / ~twice~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "plants",
+    "title": "Plants",
+    "cue": "You are watering the plants.",
+    "lines": [
+     {
+      "id": "plants-1",
+      "how": "hopeful",
+      "say": "It is not *dead*. // It is ~thinking~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "donuts",
+    "title": "Donuts",
+    "cue": "You stand in front of the box of donuts.",
+    "lines": [
+     {
+      "id": "donuts-1",
+      "how": "hurry, whisper",
+      "say": "*Quick*, / before ~Kevin~ comes. ↓"
+     }
+    ]
+   },
+   {
+    "id": "vending",
+    "title": "Vending machine",
+    "cue": "You stand in front of the vending machine.",
+    "lines": [
+     {
+      "id": "vending-1",
+      "how": "a small religion",
+      "say": "It is *free*, / but you have to ~believe~ in it. ↓"
+     },
+     {
+      "id": "vending-2",
+      "how": "a gambler",
+      "say": "I pressed *cola*. // We will ~see~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "toilet",
+    "title": "Occupied",
+    "cue": "You sit on the toilet. Somebody opens the door.",
+    "lines": [
+     {
+      "id": "toilet-1",
+      "how": "through a closed door",
+      "say": "~Occupied~! ↑"
+     },
+     {
+      "id": "toilet-2",
+      "how": "outraged, through a closed door",
+      "say": "Do you ~mind~?! ↑"
+     }
+    ]
+   },
+   {
+    "id": "radio",
+    "title": "Radio",
+    "cue": "You turn the dial of the radio.",
+    "lines": [
+     {
+      "id": "radio-1",
+      "how": "head moving to the music",
+      "say": "I *like* this one. // Do you ~know~ this one? ↑"
+     }
+    ]
+   },
+   {
+    "id": "phone-call",
+    "title": "Phone",
+    "cue": "You walk around with a phone at your ear.",
+    "lines": [
+     {
+      "id": "phone-call-1",
+      "how": "not listening at all",
+      "say": "Mhm. / Mhm. / *Mhm*. // ~No~. ↓ // Mhm. ↓"
+     }
+    ]
+   },
+   {
+    "id": "copy",
+    "title": "Photocopier",
+    "cue": "You stand at the photocopier. It hums.",
+    "lines": [
+     {
+      "id": "copy-1",
+      "how": "hypnotised",
+      "say": "The light goes *left*, / the light goes *right*. // Very ~calming~. ↓"
+     },
+     {
+      "id": "copy-2",
+      "how": "accepting your fate",
+      "say": "Page *four* / of ~ninety~. // I *live* here now. ↓"
+     }
+    ]
+   },
+   {
+    "id": "front",
+    "title": "Reception",
+    "cue": "You sit at the front desk.",
+    "lines": [
+     {
+      "id": "front-1",
+      "how": "a small joy",
+      "say": "*Reception* / is not my *job*. // But the chair ~turns~. ↑"
+     }
+    ]
+   },
+   {
+    "id": "fish",
+    "title": "Fish tank",
+    "cue": "You watch the fish.",
+    "lines": [
+     {
+      "id": "fish-1",
+      "how": "expert commentary",
+      "say": "They do *laps*. // It is their ~stand-up~ meeting. ↓"
+     }
+    ]
+   },
+   {
+    "id": "window",
+    "title": "Window",
+    "cue": "You look out of the window at the paper city.",
+    "lines": [
+     {
+      "id": "window-1",
+      "how": "like watching TV",
+      "say": "*Clouds*. / *Buildings*. / *More* clouds. // A ~good~ programme today. ↓"
+     }
+    ]
+   },
+   {
+    "id": "shredder",
+    "title": "Shredder",
+    "cue": "You feed paper to the shredder.",
+    "lines": [
+     {
+      "id": "shredder-1",
+      "how": "a little goodbye",
+      "say": "There goes the *plan* / for ~last~ year. ↓"
+     }
+    ]
+   },
+   {
+    "id": "whiteboard",
+    "title": "Whiteboard",
+    "cue": "You stand at the whiteboard, pen in your hand.",
+    "lines": [
+     {
+      "id": "whiteboard-1",
+      "how": "standing in front of it, arms wide",
+      "say": "Do *not* ~wipe~ it. // I have not *understood* it / yet. ↓"
+     }
+    ]
+   },
+   {
+    "id": "faces",
+    "title": "The wall of faces",
+    "cue": "You look at the photocopied faces on the wall.",
+    "lines": [
+     {
+      "id": "faces-1",
+      "how": "slow horror",
+      "say": "Is *that* one Kevin? ↑ // They are ~all~ Kevin. ↓"
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "title": "At your desk",
+    "cue": "You are typing. Mostly you talk to yourself.",
+    "lines": [
+     {
+      "id": "work-1",
+      "how": "eyes on the screen",
+      "say": "Give me a *second*, / I am in the *middle* / of a ~line~. ↓"
+     },
+     {
+      "id": "work-2",
+      "how": "hope, then the truth",
+      "say": "*Nearly* done. // I have been ~nearly~ done / since *Tuesday*. ↓"
+     }
+    ]
+   },
+   {
+    "id": "beans",
+    "title": "Bean bag",
+    "cue": "You have sunk into a bean bag.",
+    "lines": [
+     {
+      "id": "beans-1",
+      "how": "the last words of a hero",
+      "say": "I cannot get *up* any more. // Tell them / I was ~brave~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "coffee",
+    "title": "Coffee",
+    "cue": "You stand at the coffee machine.",
+    "lines": [
+     {
+      "id": "coffee-1",
+      "how": "generous, then you taste it",
+      "say": "Want *one*, too? ↑ // It is *free*. // That is the ~best~ thing about it. ↓"
+     },
+     {
+      "id": "coffee-2",
+      "how": "nobody will ever do it",
+      "say": "It says '*descale*'. // It has said that / for ~years~. ↓"
+     }
+    ]
+   },
+   {
+    "id": "walk",
+    "title": "On your way",
+    "cue": "You are walking through the office. A player talks to you.",
+    "lines": [
+     {
+      "id": "walk-1",
+      "how": "inviting, then easy-going",
+      "say": "*Walk* with me! ↑ // Or *stand* there, / that is ~fine~, too. ↓"
+     },
+     {
+      "id": "walk-2",
+      "how": "sure of yourself, for no reason",
+      "say": "I am going *somewhere*. // I will know ~where~ / when I am *there*. ↓"
+     }
+    ]
+   }
+  ]
+ },
+ "scenes": {
+  "hey": {
+   "title": "In passing",
+   "cue": "A player walks past you. You look up for one second."
+  },
+  "hello": {
+   "title": "First hello",
+   "cue": "A player talks to you for the very first time."
+  },
+  "again": {
+   "title": "You again",
+   "cue": "The same player comes back to talk to you."
+  },
+  "chat": {
+   "title": "Small talk",
+   "cue": "A player wants to chat. You say what is on your mind."
+  },
+  "work": {
+   "title": "At your desk",
+   "cue": "You are typing. Mostly you talk to yourself."
+  },
+  "cat": {
+   "title": "About the boss",
+   "cue": "You talk about the boss. The boss is a cat."
+  },
+  "melt": {
+   "title": "PANIC",
+   "cue": "The server room is melting! Red lights, smoke, everybody runs."
+  },
+  "bye": {
+   "title": "Going home",
+   "cue": "Your day is over. You walk to the lift."
+  },
+  "arcade": {
+   "title": "Arcade",
+   "cue": "You are playing at the arcade machine. Do not lose."
+  },
+  "armchair": {
+   "title": "Armchair",
+   "cue": "You sit deep in the armchair in the lounge."
+  },
+  "beans": {
+   "title": "Bean bag",
+   "cue": "You have sunk into a bean bag."
+  },
+  "board": {
+   "title": "Pinboard",
+   "cue": "You stand in front of the pinboard and read the notes."
+  },
+  "book": {
+   "title": "Bookshelf",
+   "cue": "You are reading, standing at the bookshelf."
+  },
+  "coffee": {
+   "title": "Coffee",
+   "cue": "You stand at the coffee machine."
+  },
+  "copy": {
+   "title": "Photocopier",
+   "cue": "You stand at the photocopier. It hums."
+  },
+  "donuts": {
+   "title": "Donuts",
+   "cue": "You stand in front of the box of donuts."
+  },
+  "faces": {
+   "title": "The wall of faces",
+   "cue": "You look at the photocopied faces on the wall."
+  },
+  "fish": {
+   "title": "Fish tank",
+   "cue": "You watch the fish."
+  },
+  "fridge": {
+   "title": "Fridge",
+   "cue": "The fridge is open and you are looking inside."
+  },
+  "front": {
+   "title": "Reception",
+   "cue": "You sit at the front desk."
+  },
+  "meeting": {
+   "title": "Meeting",
+   "cue": "You sit in a meeting that will never end."
+  },
+  "microwave": {
+   "title": "Microwave",
+   "cue": "You are waiting for the microwave."
+  },
+  "phone": {
+   "title": "Phone",
+   "cue": "You walk around with a phone at your ear."
+  },
+  "plants": {
+   "title": "Plants",
+   "cue": "You are watering the plants."
+  },
+  "radio": {
+   "title": "Radio",
+   "cue": "You turn the dial of the radio."
+  },
+  "roof": {
+   "title": "Roof",
+   "cue": "You stand on the roof terrace and look at the paper city."
+  },
+  "servers": {
+   "title": "Server room",
+   "cue": "You stand between the humming servers."
+  },
+  "shredder": {
+   "title": "Shredder",
+   "cue": "You feed paper to the shredder."
+  },
+  "sofa": {
+   "title": "Sofa",
+   "cue": "You are lying on the sofa in the lounge."
+  },
+  "toaster": {
+   "title": "Toaster",
+   "cue": "You stand in front of the toaster."
+  },
+  "vending": {
+   "title": "Vending machine",
+   "cue": "You stand in front of the vending machine."
+  },
+  "whiteboard": {
+   "title": "Whiteboard",
+   "cue": "You stand at the whiteboard, pen in your hand."
+  },
+  "window": {
+   "title": "Window",
+   "cue": "You look out of the window at the paper city."
+  }
+ }
+}

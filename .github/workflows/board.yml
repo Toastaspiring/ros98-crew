@@ -1,0 +1,29 @@
+name: The robot at the reception
+on:
+  issues:
+    types: [opened, edited, closed, reopened, deleted, labeled, unlabeled]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: board
+  cancel-in-progress: false
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Count everybody
+        run: node .github/board.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Keep the list
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "Reception robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Who is here"
+          git pull --rebase
+          git push
