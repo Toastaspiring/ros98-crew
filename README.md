@@ -9,7 +9,26 @@ There is an office in my Roblox game [ROS 98](https://www.roblox.com/games/11000
 ## Who is here
 
 <!-- board -->
-The robot at the reception has not counted yet.
+**16 of 16 desks are free.**
+
+| Desk | Name | Job | Made by | |
+| --: | --- | --- | --- | --- |
+| 1 | *Kevin* | *placeholder* | | free |
+| 2 | *Ana* | *placeholder* | | free |
+| 3 | *Ben* | *placeholder* | | free |
+| 4 | *Mo* | *placeholder* | | free |
+| 5 | *Priya* | *placeholder* | | free |
+| 6 | *Walt* | *placeholder* | | free |
+| 7 | *Zoe* | *placeholder* | | free |
+| 8 | *Luis* | *placeholder* | | free |
+| 9 | *Mina* | *placeholder* | | free |
+| 10 | *Pat* | *placeholder* | | free |
+| 11 | *Olga* | *placeholder* | | free |
+| 12 | *Rob* | *placeholder* | | free |
+| 13 | *Dana* | *placeholder* | | free |
+| 14 | *Tim* | *placeholder* | | free |
+| 15 | *Ivy* | *placeholder* | | free |
+| 16 | *Finn* | *placeholder* | | free |
 <!-- /board -->
 
 The robot updates this list whenever somebody arrives, changes or leaves. To give your desk back, close your issue.
