@@ -76,6 +76,7 @@ for (const t of board.threads) {
     // whoever is in the game says the old words until somebody has moved the new ones in, too
     await mark(n, STATE[t.state], [...Object.values(STATE), ...(moved ? ['in the game'] : [])]);
   }
+  t.from = { ...t.from, issue: n, url: `https://github.com/${repo}/issues/${n}`, done: t.from.done && !moved };
   if (home && !moved && !silent(n)) continue;
   const id = l.by ? l.a.id : l.b.id, open = `[Open the post](${SITE}/#post)`;
   await say(n, t.state === 'yes' ? (temp ? `**Pat, front desk:** ${names[1]} says yes to everything, bless. ${l.kind === 'line' ? 'Tooooste reads it before it goes into the game.' : `You can record your half now. Tooooste reads it before it goes into the game.`}` : `${callFor(id, t.first)}**Pat, front desk:** It is a deal! ${l.kind === 'line' ? `**${names[1]}** says that now.` : `**${names[0]}** and **${names[1]}** can record their halves. ${open}`}`)
