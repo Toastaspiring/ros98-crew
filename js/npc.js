@@ -1,5 +1,6 @@
 // One person of the office: what defines them, whether it makes sense, and how it fits into a short code.
 import { close, open as read } from './code.js';
+import { trouble } from './polite.js';
 import { ACTS, APPS, DAYS, EVENTS, GESTURES, GREETINGS, HOW_OFTEN, MOMENTS, MOVES, ODDS, ORDER, PLACE, ROBOTS, SCENES, SHIFTS, TIMES, TRAITS, WALKS, WHO } from './office.js';
 
 export const small = () => Math.random().toString(36).slice(2, 8).padEnd(6, '0');
@@ -119,6 +120,12 @@ export function missing(npc) {
   if (!npc.look.user && !npc.look.items.length) out.push(['looks', 'some clothes']);
   if (!npc.job) out.push(['self', 'a job']);
   if (npc.moments.some((m) => m.lines.some((l) => l.text) && ((m.who === 'friend' && !m.user) || (m.who === 'crew' && !m.mate)))) out.push(['moments', 'a name in one of your moments']);
+  // what Roblox would turn into #### anyway, and what the board does not show
+  const no = (step, text) => { if (trouble(text)) out.push([step, `other words for "${[...text].slice(0, 26).join('')}${text.length > 26 ? '...' : ''}"`]); };
+  for (const t of [npc.name, npc.job, npc.about]) no('self', t);
+  no('sign', npc.by);
+  for (const k of ORDER) for (const l of npc.says[k]) no('words', l.text);
+  for (const m of npc.moments) for (const l of m.lines) no('moments', l.text);
   for (const k of ORDER) { const n = SCENES[k][0] - npc.says[k].filter((l) => l.text).length; if (n > 0) out.push(['words', { hey: 'something for people who walk by', hello: 'a first hello', again: 'a second hello', chat: n === 1 ? 'one more thing to chat about' : `${n} things to chat about`, work: 'something to mumble at work', cat: 'an opinion about the boss', melt: 'something to shout in a fire', bye: 'a goodbye' }[k]]); }
   return out;
 }

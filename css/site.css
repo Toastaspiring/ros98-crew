@@ -449,6 +449,7 @@ dialog .body h3 { font-size: 27px; margin-bottom: 8px; }
 .lines li { display: grid; grid-template-columns: minmax(0, 1fr) 34px; gap: 0 8px; align-items: center; }
 .lines li small { grid-row: 2; color: var(--soft); font-size: 15px; padding-left: 10px; }
 .lines li small:empty { display: none; }
+.lines li small.no { color: #b3261e; font-weight: 700; }
 .part textarea { field-sizing: content; resize: none; line-height: 1.25; display: block; }
 .lines .bin { width: 34px; height: 44px; display: grid; place-items: center; opacity: .7; }
 .lines .bin:hover { opacity: 1; }

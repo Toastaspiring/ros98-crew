@@ -3,6 +3,7 @@
 // What people write there is only ever text, and what counts is signed (js/key.js).
 import { find } from './code.js';
 import { open, title, words } from './npc.js';
+import { rude, said, written } from './polite.js';
 import { open as openLetter, threads, where } from './post.js';
 
 export const REPO = 'Toastaspiring/ros98-crew';
@@ -48,7 +49,7 @@ export function may(base, p) {
 /** All letters in some issues, opened. */
 export async function letters(issues) {
   const out = [];
-  for (const i of issues) for (const code of find('T98', i.body)) { const o = await openLetter(code); if (o) out.push({ ...o, issue: i.number, url: i.html_url, order: i.number, login: i.user?.login ?? '', done: labels(i).includes('in the game') }); }
+  for (const i of issues) for (const code of find('T98', i.body)) { const o = await openLetter(code); if (o) out.push({ ...o, issue: i.number, url: i.html_url, order: i.number, login: i.user?.login ?? '', done: labels(i).includes('in the game'), trusted: labels(i).includes('let them in') }); }
   return out;
 }
 
@@ -63,6 +64,7 @@ export async function readBoard(issues, temps, more = []) {
   const people = [], odd = [], changes = [], ids = new Map(), names = new Map([...temps.values()].map((n) => [n.toLowerCase(), null]));
   for (const p of all) {
     if (!p.npc || !p.name) { odd.push({ ...p, why: 'code' }); continue; }
+    if (!p.trusted && rude(said(p.npc))) { odd.push({ ...p, why: 'rude' }); continue; } // (Tooooste may think that it is fine)
     const low = p.name.toLowerCase(), base = ids.get(p.npc.id), free = !names.has(low) || (base && names.get(low) === base);
     if (base && !may(base, p)) odd.push({ ...p, why: 'key', of: base });
     else if (!free) odd.push({ ...p, why: 'name', of: base });
@@ -76,8 +78,8 @@ export async function readBoard(issues, temps, more = []) {
   }
   const here = people.filter((p) => !p.gone);
   // (closed forms only count when they are letters: the robot closes those it has put somewhere else)
-  const mail = await letters(real.filter((i) => i.state !== 'closed' || labels(i).includes(POST))), post = threads([...mail, ...more], keys(here), temps);
-  return { crew: here.slice(0, DESKS), waiting: here.slice(DESKS), left: people.filter((p) => p.gone), changes, odd, mail, threads: post.threads, returned: post.odd };
+  const all_ = await letters(real.filter((i) => i.state !== 'closed' || labels(i).includes(POST))), mail = all_.filter((e) => e.trusted || !rude(written(e.letter))), post = threads([...mail, ...more], keys(here), temps);
+  return { crew: here.slice(0, DESKS), waiting: here.slice(DESKS), left: people.filter((p) => p.gone), changes, odd, mail, threads: post.threads, returned: [...post.odd, ...all_.filter((e) => !mail.includes(e)).map((e) => ({ ...e, why: 'rude' }))] };
 }
 export const keys = (people) => new Map(people.map((p) => [p.npc.id, { name: p.name, pubs: [p.pub, ...p.was].filter(Boolean) }]));
 
@@ -96,7 +98,7 @@ export function desks(crew, names) {
 }
 
 // ------------------------------------------------------------------ forms, filled in
-const LONG = 7400; // GitHub does not like longer addresses
+const LONG = 6300; // GitHub does not like longer addresses (and those who still have to log in there get an error from about 7000)
 /** { url, paste: what is too long for a link and has to be pasted into the last field } */
 function form(template, fields) {
   const at = (f) => `https://github.com/${REPO}/issues/new?${new URLSearchParams({ template, ...f })}`;

@@ -36,6 +36,7 @@ async function mark(n, want, others) {
   for (const l of others) if (l !== want && has.includes(l)) await api(`/issues/${n}/labels/${encodeURIComponent(l)}`, 'DELETE');
 }
 /** Calls somebody, when they came with an account of their own. */
+const HIDDEN = 'Olga is reading this one', hide = (n, code) => (issue(n).title === HIDDEN ? null : api(`/issues/${n}`, 'PATCH', { title: HIDDEN, body: `### Code\n\n\`\`\`text\n${code}\n\`\`\`\n` }));
 const call = (login, robot) => (login && login !== owner && !robot ? `@${login} ` : '');
 const callFor = (id, first) => { const p = people.find((x) => x.npc.id === id); return p ? call(p.login, p.robot) : id ? '' : call(first?.login); };
 
@@ -46,11 +47,15 @@ for (const c of board.changes) {
   await file(c.issue, p.gone ? `**Pat, front desk:** Oh no! We will miss **${md(p.name)}**. The desk is free again. The boss did not look up, but I think he knows.` : `**Pat, front desk:** Noted! **${md(p.name)}** has changed, and everybody can see it. (It is all in number ${p.issue} now, so I close this one.)`);
 }
 for (const p of board.left) if (issue(p.issue).state === 'open') await close(p.issue);
+// (Tooooste has let them in after all)
+for (const p of people) if (issue(p.issue).title === HIDDEN) await api(`/issues/${p.issue}`, 'PATCH', { title: p.name, body: crewText(p.npc, p.code) });
 for (const { person: p, instead } of seats) if (p && silent(p.issue)) await say(p.issue, `**Pat, front desk:** Welcome to Beige Systems, love! Coats on the left, cat on the right, mind the bell. **${md(p.name)}** gets the desk of ${instead}. (${instead} took it well.)\n\nWhat happens now? Send Tooooste your file on Discord, if you have not done that yet. When the voice is here, this gets the label \`voice recorded\`, and when ${md(p.name)} has moved in, \`in the game\`.\n\nYou can change everything whenever you like: open [the site](${SITE}) in the same browser. Changed your mind? Close this issue, and the desk is free again. No hard feelings.`);
 for (const p of board.waiting) if (silent(p.issue)) await say(p.issue, `**Pat, front desk:** Oh dear, every desk is taken! ${md(p.name)} is on the waiting list now. It is in the kitchen, next to the donuts. There are worse places.`);
 for (const p of board.crew) if (labels(issue(p.issue)).includes('waiting list')) await say(p.issue, `**Pat, front desk:** Good news! Somebody left, and **${md(p.name)}** has a desk now. Bring your mug.`);
 for (const p of board.odd) {
+  if (p.why === 'rude') await hide(p.issue, p.code);
   if (silent(p.issue)) await say(p.issue, p.why === 'name' ? `**Olga, testing:** There is a **${md(p.name)}** here already. Suspicious. Please choose another name in the wizard and send the form again. I keep my eyes on both of you.`
+    : p.why === 'rude' ? `**Olga, testing:** I read everything before it goes on the board. One thing in here would turn into ##### in Roblox, so I took the words away and kept the code. Please say it differently and send the form again. (I am wrong sometimes. Rarely. Then Tooooste can put the label \`let them in\` here.)`
     : p.why === 'key' ? `**Olga, testing:** This wants to change **${md(p.of.name)}**, but it was signed with a different staff pass. So nothing happens. Is it you, on another device? Then bring your pass along (Start menu, "My staff pass"), or send it from the GitHub account that signed the contract. If Tooooste knows you, he can put the label \`let them in\` here.`
     : `**Olga, testing:** This form has no code, or a broken one. The wizard on ${SITE} makes one for you: last step, "Put me on the list".`);
   await mark(p.issue, 'needs a fix', ['waiting list']);
@@ -86,7 +91,11 @@ for (const t of board.threads) {
 }
 // the forms that brought them, and letters that do not count
 const whose = (n) => [...homes.values()].some((h) => h.number === n);
-for (const r of board.returned) if (!whose(r.issue)) await file(r.issue, r.why === 'late' ? '**Pat, front desk:** This came too late, the letter has changed in the meantime. Open the post on the site to see the newest one.' : `**Olga, testing:** This letter says it is from **${md(r.letter.by ? r.letter.b.name : r.letter.a.name)}**, but it was signed by somebody else. Nice try. I kept the envelope.`);
+for (const r of board.returned) {
+  if (whose(r.issue) || people.some((p) => p.issue === r.issue)) continue; // (a person who brought a strange letter stays a person)
+  if (r.why === 'rude' && issue(r.issue)?.state === 'open') await hide(r.issue, r.code);
+  await file(r.issue, r.why === 'rude' ? '**Olga, testing:** I opened this letter, and closed it again quickly. Something in it would turn into ##### in Roblox. Please say it differently.' : r.why === 'late' ? '**Pat, front desk:** This came too late, the letter has changed in the meantime. Open the post on the site to see the newest one.' : `**Olga, testing:** This letter says it is from **${md(r.letter.by ? r.letter.b.name : r.letter.a.name)}**, but it was signed by somebody else. Nice try. I kept the envelope.`);
+}
 for (const i of issues) if (labels(i).includes(POST) && !labels(i).includes(LABEL) && i.state === 'open' && !whose(i.number)) await file(i.number, inside.get(i.number).length ? '**Pat, front desk:** Sorted! Every letter is in its own pigeonhole now.' : `**Olga, testing:** There is no letter in this envelope. The site writes them for you: ${SITE}/#post`);
 
 // ------------------------------------------------------------------ the list

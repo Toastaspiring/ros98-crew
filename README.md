@@ -47,6 +47,8 @@ The robot updates this list whenever somebody arrives, changes or leaves. To giv
 
 **How does it know that it is me?** The first time you make somebody, your browser makes a staff pass (a key pair) and signs everything with it. Only the public half leaves your browser. Take a copy of your pass if you want to change your person from another device.
 
+**Can I swear?** No. Roblox would turn it into #####. The wizard tells you, and the robot does not let it onto the board. No links and no phone numbers either.
+
 **I found a bug.** Olga is very proud of you. Tell me on Discord.
 
 ## For people who read code
@@ -60,6 +62,7 @@ Plain HTML, CSS and JavaScript modules, nothing to build. `python -m http.server
 | `js/roblox.js`, `js/doll.js`, `js/faces.js` | avatars, clothes, the paper doll |
 | `js/maker.js`, `js/social.js` | the wizard |
 | `js/post.js`, `js/postbox.js`, `js/mail.js` | letters: what counts, what waits in this browser, and the windows |
+| `js/polite.js` | what does not get onto the board |
 | `js/key.js`, `js/sign.js`, `js/code.js`, `js/staff.js` | the staff pass, signatures, and short codes |
 | `js/studio.js`, `js/booth.js` | the microphone, and the recording booth around it |
 | `js/flac.js`, `js/zip.js`, `js/send.js` | sound without loss, and one file with everything in it |

@@ -3,6 +3,7 @@ import { agreed, board, data, forms, inbox, link, mineHere, onBoard, outbox, peo
 import { clean, newLine } from './npc.js';
 import { DAYS, ODDS, PLACE, SCENES, TALK, TALKS, TIMES } from './office.js';
 import { face } from './people.js';
+import { rude, written } from './polite.js';
 import { newLetter, ready, reply, where } from './post.js';
 import { box } from './postbox.js';
 import { drafts, memo } from './shelf.js';
@@ -129,6 +130,7 @@ export function write(l, me) {
   };
   const go = async () => {
     if (guest && !l.a.name) { bad.textContent = 'Who are you? A nickname is fine.'; return $('.guest', w.d)?.focus(); }
+    if (rude(written(l))) { bad.textContent = 'Roblox would turn something in here into #####. Try other words, please.'; return; }
     if (!ready(l)) { bad.textContent = line ? 'There is nothing in it yet.' : `Both of you have to say something. Otherwise it is a speech.`; return; }
     await sign({ ...l, rev: l.rev || 1, by: me, word: 'ask' });
     await recount();

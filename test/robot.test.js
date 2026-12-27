@@ -81,3 +81,18 @@ test('letters inside other forms, forged ones, and a guest with a line for Kevin
   assert.match(said(r, 3), /signed by somebody else/); assert.match(said(r, 4), /says yes to everything/); assert.match(said(r, 5), /no letter in this envelope/);
   assert.ok(!r.did.some((d) => d.path === '/issues/1' && d.body?.state === 'closed'));
 });
+
+test('bad words stay outside, unless Tooooste says that they are fine', async () => {
+  const w = [...'tihs'].reverse().join(''), zed = person('Zed'), foul = person('Yan', { job: `Head of ${w}` }), form = crewText(foul, await pack(foul, keys.yan)), names = ['Zed', 'Kevin'];
+  const l = await letter({ ...newLetter({ id: zed.id, name: 'Zed' }, { id: 'kevin', name: 'Kevin' }, { lines: [[0, `Oh ${w}.`], [1, 'What?']] }), rev: 1 }, keys.zed, names);
+  const crew = issue(1, crewText(zed, await pack(zed, keys.zed)), { comments: 1 }), r = await work([crew, issue(2, form), post(3, l)]);
+  assert.match(r.out, /1 at a desk, 0 waiting, 1 odd, 0 letters, 1 returned/);
+  assert.ok(!JSON.stringify([r.saved, r.readme, r.did]).includes(w)); // nobody repeats it
+  for (const n of [2, 3]) { const d = r.did.find((x) => x.path === `/issues/${n}` && x.body?.title); assert.equal(d.body.title, 'Olga is reading this one'); assert.match(d.body.body, /[RT]98\./); assert.match(said(r, n), /#####/); }
+  assert.deepEqual(r.did.find((x) => x.path === '/issues/2/labels').body.labels, ['needs a fix']); assert.ok(r.did.some((x) => x.path === '/issues/3' && x.body?.state === 'closed')); assert.ok(!r.did.some((x) => x.path === '/issues/2' && x.body?.state === 'closed'));
+  const hidden = r.did.find((x) => x.path === '/issues/2' && x.body?.title).body;
+  const again = await work([crew, issue(2, hidden.body, { title: hidden.title, comments: 1, labels: [{ name: 'crew' }, { name: 'needs a fix' }] })]);
+  assert.deepEqual(again.did, []); // and nothing is said twice
+  const ok = await work([crew, issue(2, hidden.body, { title: hidden.title, comments: 1, labels: [{ name: 'crew' }, { name: 'needs a fix' }, { name: 'let them in' }] })]);
+  assert.deepEqual(ok.saved.crew.map((p) => p.name), ['Zed', 'Yan']); assert.equal(ok.did.find((x) => x.path === '/issues/2' && x.method === 'PATCH').body.title, 'Yan');
+});

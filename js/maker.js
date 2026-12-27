@@ -8,6 +8,7 @@ import { send } from './mail.js';
 import { clean, describe, lines, missing, newLine, pack, roll, title } from './npc.js';
 import { ACTS, APPS, GESTURES, GREETINGS, HOW_OFTEN, JOBS, ORDER, PLACES, ROBOTS, SCENES, SHIFTS, TRAITS, WALKS } from './office.js';
 import { COLORS, npcBadge } from './people.js';
+import { trouble } from './polite.js';
 import { KINDS, avatar, bundle, findUser, item, outfit, outfits, pictures, search, wanted, wear, wearable } from './roblox.js';
 import { plain } from './script.js';
 import { AGREE, parcel, recorded } from './send.js';
@@ -175,11 +176,14 @@ function day() {
 }
 
 // ------------------------------------------------------------------ 4. words
+const NO = { word: 'Roblox would turn this into #####. Try other words, please.', link: 'No links in the office. Roblox eats them.', phone: 'That looks like a phone number. Keep it, the boss does not call back.' };
 const pool = (scene) => data.cast.flatMap((c) => c.scenes.filter((s) => s.id === scene).flatMap((s) => s.lines.map((l) => ({ ...l, from: c.name, text: plain(l.say) }))));
 function steal(scene) {
   const have = new Set(M.npc.says[scene].map((l) => l.text)), left = pool(scene).filter((l) => !have.has(l.text) && !/\b(Kevin|Gerald|Rob|Mo|Ana)\b/.test(l.text));
   const l = any(left.length ? left : pool(scene));
-  return newLine(l.text, { say: l.say, how: l.how, from: l.from });
+  // (whoever says their name says mine now)
+  const me = (s) => (M.npc.name ? s.replaceAll(new RegExp(`\\b${l.from}\\b`, 'g'), M.npc.name) : s);
+  return newLine(me(l.text), { say: me(l.say), how: l.how, from: l.from });
 }
 function words() {
   const { npc } = M, sum = h('p', { role: 'status' });
@@ -191,9 +195,11 @@ function words() {
     const draw = () => {
       if (!npc.says[k].length) npc.says[k].push(newLine());
       box.replaceChildren(h('ol', {}, npc.says[k].map((l, i) => {
-        const from = h('small', {}, l.from ? `from ${l.from}` : '');
-        const t = h('textarea', { rows: 1, maxlength: 120, 'aria-label': `${name}, line ${i + 1}`, placeholder: i ? '...' : tip, oninput: () => { l.text = t.value.replace(/\s+/g, ' ').trimStart(); if (l.say && plain(l.say) !== l.text.trim()) { delete l.say; delete l.how; delete l.from; from.textContent = ''; } save(); count(); } });
+        const from = h('small', { role: 'status' });
+        const t = h('textarea', { rows: 1, maxlength: 120, 'aria-label': `${name}, line ${i + 1}`, placeholder: i ? '...' : tip, oninput: () => { l.text = t.value.replace(/\s+/g, ' ').trimStart(); if (l.say && plain(l.say) !== l.text.trim()) { delete l.say; delete l.how; delete l.from; } save(); count(); hint(); } });
+        const hint = () => { const no = trouble(l.text); from.textContent = no ? NO[no] : l.from ? `from ${l.from}` : ''; from.classList.toggle('no', !!no); };
         t.value = l.text;
+        hint();
         return h('li', {}, t, from, npc.says[k].length > 1 || l.text ? h('button', { type: 'button', class: 'bin', 'aria-label': 'Remove this line', title: 'Remove', onclick: () => { npc.says[k].splice(i, 1); save(); draw(); } }, icon('bin', 26)) : null);
       })));
       more.hidden = npc.says[k].length >= most;
@@ -254,7 +260,7 @@ function sign() {
       const links = files.map((f) => h('a', { href: URL.createObjectURL(f), download: f.name }));
       for (const a of links) a.click();
       const share = navigator.canShare?.({ files });
-      out.replaceChildren(h('p', {}, h('b', {}, files.map((f) => `${f.name} (${(f.size / 1e6).toFixed(1)} MB)`).join(' and ')), files.length > 1 ? ' are in your downloads.' : ' is in your downloads.', ' Drop it into our Discord chat, and you are hired. Thank you!'),
+      out.replaceChildren(h('p', {}, h('b', {}, files.map((f) => `${f.name} (${(f.size / 1e6).toFixed(1)} MB)`).join(' and ')), files.length > 1 ? ' are in your downloads.' : ' is in your downloads.', ' Send it to me on Discord, and you are hired. Thank you!'),
         h('div', { class: 'does' }, share && button('Share it', () => navigator.share({ files, title: `${npc.name} for ROS 98` }).catch(() => {})), button('Save it again', () => links.forEach((a) => a.click()))));
       ink(out);
     } finally { file.disabled = false; }
@@ -277,7 +283,7 @@ function sign() {
   const tell = button('Copy a message for Tooooste', async () => {
     if (!sure() || !form) return;
     const text = form.paste ? `Hi! I made somebody for your office: ${npc.name}, ${npc.job}. Made by ${npc.by}. It is too long for a link, here is the code:\n${form.paste}` : `Hi! I made somebody for your office: ${npc.name}, ${npc.job}. Made by ${npc.by}.\nOne click for you, then we are on the list: ${form.url}`;
-    if (await copy(text)) list.replaceChildren(h('p', {}, 'Copied! Now paste it into our chat.'));
+    if (await copy(text)) list.replaceChildren(h('p', {}, 'Copied! Now send it to me on Discord.'));
     else { const t = h('textarea', { readonly: true, 'aria-label': 'The message' }); t.value = text; list.replaceChildren(h('div', { class: 'field' }, t)); t.select(); }
   });
   if (!n) link();

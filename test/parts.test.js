@@ -20,6 +20,7 @@ const keys = { zoe: await make(), yan: await make(), bad: await make() }, pub = 
 const full = (more = {}) => { const n = Object.assign(blank(), { name: 'Zed', job: 'Naps', by: 'Zoe' }, more); n.look.user = 156; n.look.who = 'builderman'; for (const k of ORDER) for (let i = 0; i < SCENES[k][0]; i++) n.says[k].push({ id: k + i, text: `Line ${i} for ${k}.` }); return n; };
 const issue = async (number, n, more = {}, key = keys.zoe) => ({ number, title: 'x', body: crewText(n, await pack(n, key)), state: 'open', labels: [{ name: 'crew' }], user: { login: 'someone' }, html_url: `https://github.com/x/${number}`, created_at: '2026-12-27T12:00:00Z', ...more });
 
+import { rude, said, trouble } from '../js/polite.js';
 test('sixteen people, 479 lines, no mark left in the words', () => {
   assert.equal(temps.size, 16);
   const lines = [...cast.cast, cast.everybody].flatMap((c) => c.scenes).flatMap((s) => s.lines);
@@ -220,4 +221,21 @@ test('zip', async () => {
   assert.equal(v.getUint16(b.length - 12, true), 2);
   assert.equal(v.getUint32(14, true), 0x3610a686); // crc of "hello"
   assert.equal(v.getUint32(v.getUint32(b.length - 6, true), true), 0x02014b50);
+});
+
+test('what nobody says here, and what everybody may say', () => {
+  const back = (w) => [...w].reverse().join(''); // (so that everybody can read this file)
+  for (const w of ['kcuf', 'tihs', 'hctib', 'elohssa', 'drannoc', 'ssa', 'xes', 'erohw'].map(back)) {
+    const dressed = w.replaceAll('i', '1').replaceAll('e', '3').replaceAll('o', '0').replaceAll('a', '@');
+    for (const t of [w, `Well, ${w}!`, w.toUpperCase(), w.replace(/[aeiou]/, (v) => v.repeat(5)), [...w].join(' '), [...w].join('.'), dressed, `"${dressed}"`]) assert.equal(trouble(t), 'word', t.length + ' ' + back(w));
+  }
+  for (const w of ['gnikcuf', 'yttihs', 'flesruoy llik'].map(back)) assert.equal(trouble(`It is ${w} here`), 'word');
+  for (const t of ['join discord.gg/abc', 'my-shop.com', 'see bit.ly/x']) assert.equal(trouble(t), 'link', t);
+  for (const t of ['call 06 12 34 56 78', '+33612345678']) assert.equal(trouble(t), 'phone', t);
+  for (const t of ['The Essex classic: a cocktail, grapes and shiitake.', 'Assess the passage, assemble the class, embarrass the bass.', 'I push it. As shown. Hello, shell!', 'Mishaps in Sussex, analysis in Fukuoka, a unique technique.', 'The cat bites. The cactus pricks. A pros and cons list.', 'command.com is my favourite program. Visit roblox.com!', 'ROS98.exe, setup.bat, node.js', 'It is 1998, 640 x 480, 16777216 colours.', 'Desole pour le retard, j\'ai pris le pique-nique.', 'Moby is a whale. A big, gay parade of whales.', 'Hmm. Mmm. Aaaaah! Noooo! Zzz.', '...', '']) assert.equal(trouble(t), '', t);
+  const texts = cast.cast.flatMap((c) => [c.name, c.job, c.about, ...c.scenes.flatMap((x) => x.lines.map((l) => l.say.replace(/[*_/^~|]/g, '')))]);
+  for (const x of cast.everybody.scenes ?? []) texts.push(...x.lines.map((l) => (l.say ?? l).replace(/[*_/^~|]/g, '')));
+  assert.ok(texts.length > 350, String(texts.length)); assert.equal(rude(texts), '');
+  assert.deepEqual(missing(full({ job: `Head of ${back('tihs')}` })).map(([step]) => step), ['self']);
+  assert.ok(said(full()).length >= 13);
 });
