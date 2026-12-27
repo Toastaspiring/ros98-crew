@@ -115,6 +115,8 @@ test('who may change somebody', async () => {
   // an old version does not come back
   assert.deepEqual(await read(await at({ ...zed, job: 'Old' }, keys.zoe, 'x', {}, { when: 5 })), ['Naps', '']);
   // whatever Tooooste sends in for others does not make him their owner
+  // somebody from before there were signatures: the same account can sign, nobody else
+  for (const [who, is] of [['Toastaspiring', 'New'], ['else', 'Naps']]) { const old = { ...base, body: crewText(zed, await pack(zed)), user: { login: 'Toastaspiring' } }, c = await readBoard([old, await at(neu, keys.zoe, who, {}, later)], temps); assert.equal(c.crew[0].job, is); }
   const his = { ...base, user: { login: 'Toastaspiring' } }, b = await readBoard([his, await at(neu, keys.bad, 'Toastaspiring', {}, later)], temps); assert.equal(b.odd[0].why, 'key');
   // a signature belongs to its words
   const c = (await pack(zed, keys.zoe)).split('.'), d = (await pack(neu, keys.zoe)).split('.'); assert.equal((await open([d[0], d[1], c[2], c[3]].join('.'))).pub, '');

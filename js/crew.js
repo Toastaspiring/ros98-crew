@@ -38,8 +38,9 @@ export const mineHere = () => drafts.all().map(clean).filter((n) => n.name);
 export function news(npc) {
   const person = onBoard(npc.id);
   if (!person) return null;
-  const same = alike(npc, person.npc), touched = (drafts.get(npc.id)?.touched ?? 0) / 1000;
-  return { person, ours: mine(pubs(npc.id)), changed: !same && person.when <= touched, newer: !same && person.when > touched };
+  // (the very first ones came without a signature: they are sent once more, then they are really theirs)
+  const same = alike(npc, person.npc), touched = (drafts.get(npc.id)?.touched ?? 0) / 1000, bare = !person.pub && !!drafts.get(npc.id);
+  return { person, bare, ours: bare || mine(pubs(npc.id)), changed: bare || (!same && person.when <= touched), newer: !bare && !same && person.when > touched };
 }
 
 let asking = null;

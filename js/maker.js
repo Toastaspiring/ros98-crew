@@ -48,7 +48,7 @@ function drawSide() {
   if (side.firstChild && now === last) return;
   last = now;
   side.replaceChildren(h('ul', { class: 'cards one' }, npcBadge(npc, { state: n?.person.state })),
-    n?.changed ? h('div', { class: 'note' }, h('p', {}, 'Changed, but nobody knows it yet.'), button('Send the changes', () => send())) : h('p', { class: 'fine' }, n ? 'This is what everybody sees on the board.' : npc.about ? describe(npc) : 'This is how your card will look on the board.'));
+    n?.changed ? h('div', { class: 'note' }, h('p', {}, n.bare ? 'This one has no signature yet. Send it once more, then it is really yours.' : 'Changed, but nobody knows it yet.'), button(n.bare ? 'Sign it' : 'Send the changes', () => send())) : h('p', { class: 'fine' }, n ? 'This is what everybody sees on the board.' : npc.about ? describe(npc) : 'This is how your card will look on the board.'));
   ink(side);
 }
 /** The board has news: whatever is open may look different now. */
@@ -289,9 +289,9 @@ function sign() {
     ink(list);
   };
   const board = !n ? [h('h3', {}, '2. The list'), h('p', {}, 'So that everybody can see who has a desk already, and can write to you. The list is on GitHub, without your voice. No GitHub account? Then send me the message, and I do it.'), h('div', { class: 'does' }, go, tell), list]
-    : [h('h3', {}, '2. The list'), h('p', {}, `${npc.name} is on the board: `, h('a', { href: n.person.url, target: '_blank', rel: 'noopener' }, `number ${n.person.issue}`), `. ${n.changed ? 'But that is the old one. You changed something.' : 'Everybody sees the newest version. Change whatever you like, whenever you like, and send it again.'}`),
+    : [h('h3', {}, '2. The list'), h('p', {}, `${npc.name} is on the board: `, h('a', { href: n.person.url, target: '_blank', rel: 'noopener' }, `number ${n.person.issue}`), `. ${n.bare ? 'It has no signature yet, though. Send it once more, and nobody else can ever touch it.' : n.changed ? 'But that is the old one. You changed something.' : 'Everybody sees the newest version. Change whatever you like, whenever you like, and send it again.'}`),
       !n.ours && h('p', { class: 'rule' }, 'This one was signed with another staff pass. If you still have it, bring it here. If not: changes only count when they come from the GitHub account that signed the contract, or when Tooooste says so.'),
-      h('div', { class: 'does' }, n.changed && button('Send the changes', () => send(), { class: 'big' }), !n.ours && button('My staff pass', () => showPass()), button('I quit', quit, { class: 'quiet' })), list];
+      h('div', { class: 'does' }, n.changed && button(n.bare ? 'Sign it' : 'Send the changes', () => send(), { class: 'big' }), !n.ours && button('My staff pass', () => showPass()), button('I quit', quit, { class: 'quiet' })), list];
   return [head(n ? 'Your contract' : 'Sign here', gaps.length ? 'Nearly! Something is still missing.' : n ? `${npc.name} works here.` : `Everything is there. ${npc.name} can start on Monday.`),
     gaps.length > 0 && h('div', { class: 'way gaps' }, h('h3', {}, 'Still missing'), h('ul', {}, gaps.map(([step, text]) => h('li', {}, h('a', { href: `#me-${npc.id}-${step}` }, text))))),
     h('div', { class: 'two' }, field('Name for the credits', by), h('div', {})),

@@ -36,8 +36,14 @@ export async function person(issue) {
   };
 }
 
-/** Whether somebody may change a person who is here already: same key, same GitHub account (what Tooooste sends in for others is not his), or Tooooste says so. */
-export const may = (base, p) => (!!base.pub && p.pub === base.pub) || (!!p.pub && !p.robot && !!p.login && p.login !== OWNER && p.login === base.login) || (!!p.pub && p.trusted);
+/**
+ * Whether somebody may change a person who is here already: same key, same GitHub account (what Tooooste sends in for others
+ * is not his, except when nobody has signed it yet), or Tooooste says so.
+ */
+export function may(base, p) {
+  const account = !p.robot && !!p.login && p.login === base.login && (p.login !== OWNER || !base.pub);
+  return !!p.pub && (p.pub === base.pub || account || p.trusted);
+}
 
 /** All letters in some issues, opened. */
 export async function letters(issues) {
