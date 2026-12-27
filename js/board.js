@@ -81,10 +81,17 @@ export async function readBoard(issues, temps, more = []) {
 }
 export const keys = (people) => new Map(people.map((p) => [p.npc.id, { name: p.name, pubs: [p.pub, ...p.was].filter(Boolean) }]));
 
+// who goes home first, when nobody has chosen a desk. The others talk about Kevin all day, so he is the last
+const GOES = ['Tim', 'Ivy', 'Luis', 'Dana', 'Priya', 'Pat', 'Zoe', 'Ben', 'Finn', 'Mina', 'Olga', 'Ana', 'Rob', 'Walt', 'Mo', 'Kevin'];
 /** Who sits where: the new ones first, then those who only keep the chairs warm. names: of the placeholders. */
 export function desks(crew, names) {
-  const left = [...names];
-  const out = crew.map((p) => { const i = Math.max(0, left.indexOf(p.npc.seat)); return { person: p, instead: left.splice(i, 1)[0] }; });
+  const left = [...names], chosen = new Set(crew.map((p) => p.npc.seat));
+  const out = crew.map((p) => {
+    // (a desk that somebody else asked for stays free for them)
+    const who = left.includes(p.npc.seat) ? p.npc.seat : GOES.find((n) => left.includes(n) && !chosen.has(n)) ?? GOES.find((n) => left.includes(n)) ?? left[0];
+    left.splice(left.indexOf(who), 1);
+    return { person: p, instead: who };
+  });
   return [...out, ...left.slice(0, Math.max(0, DESKS - out.length)).map((temp) => ({ temp }))];
 }
 

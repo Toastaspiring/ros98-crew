@@ -77,7 +77,7 @@ test('the board: desks, waiting list, names that are taken', async () => {
   assert.deepEqual(r.crew.map((p) => p.name), ['Yan', 'Zed']);
   assert.deepEqual(r.odd.map((p) => p.why), ['name', 'name', 'code']);
   const t = desks(r.crew, names);
-  assert.equal(t.length, DESKS); assert.equal(t[0].instead, 'Rob'); assert.equal(t.filter((x) => x.temp).length, 14); assert.ok(!t.some((x) => x.temp === 'Rob'));
+  assert.equal(t.length, DESKS); assert.equal(t[0].instead, 'Rob'); assert.equal(t[1].instead, 'Tim'); assert.equal(desks(r.crew.map((p) => ({ ...p, npc: { ...p.npc, seat: '' } })), names).at(-1).temp, 'Finn'); assert.ok(desks(Array.from({ length: 15 }, () => ({ npc: { seat: '' } })), names).at(-1).temp === 'Kevin'); assert.equal(t.filter((x) => x.temp).length, 14); assert.ok(!t.some((x) => x.temp === 'Rob'));
   const many = await Promise.all(Array.from({ length: 19 }, (_, i) => issue(20 + i, full({ name: 'Nr' + i })))), m = await readBoard(many, temps);
   assert.equal(m.crew.length, 16); assert.equal(m.waiting.length, 3); assert.equal(desks(m.crew, names).length, 16);
 });
