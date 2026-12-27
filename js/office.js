@@ -29,6 +29,8 @@ export const GESTURES = {
   Sneaky: 'sneaks', Salute: 'salutes', Curtsy: 'curtsies', QuietWaves: 'calms everybody down', Stadium: 'does the stadium wave', Tantrum: 'has a tantrum',
   Dizzy: 'gets dizzy', Cower: 'hides',
 };
+/** Everything a body can do in a special moment. */
+export const MOVES = { Hello: 'waves', HighWave: 'waves with the whole arm', ...GESTURES };
 export const GREETINGS = { Hello: 'a normal wave', HighWave: 'a big wave', QuietWaves: 'a slow, calm one', Salute: 'a salute', Curtsy: 'a curtsy', Shy: 'very shy', Point: 'finger guns', RockOn: 'rock on!', Tilt: 'only a nod', Sneaky: 'sneaks away', Beckon: 'come here!' };
 
 // what there is to do, and where
@@ -77,3 +79,52 @@ export const SCENES = {
   bye: [1, 2, 'The last thing you say before the lift closes.'],
 };
 export const ORDER = Object.keys(SCENES);
+
+// ------------------------------------------------------------------ moments: when something certain happens
+// with whom, and what can happen then
+export const WHO = { player: 'a player', friend: 'a certain player', anycrew: 'a colleague', crew: 'a certain colleague', boss: 'the boss', me: 'nobody (I am alone)' };
+const PLAYER = { talk: 'talks to me', near: 'comes close', join: 'comes into the office', wave: 'waves at me', dance: 'dances near me', laugh: 'laughs next to me', cheer: 'cheers', chair: 'wants my chair' };
+const PASSES = { near: 'walks by' };
+export const EVENTS = { player: PLAYER, friend: PLAYER, anycrew: PASSES, crew: PASSES, boss: PASSES, me: { do: 'am there' } };
+export const TIMES = { any: 'at any time', morning: 'in the morning', noon: 'around noon', afternoon: 'in the afternoon', evening: 'in the evening', night: 'at night', start: 'right after I arrived', end: 'just before I go home', fire: 'while the servers burn' };
+export const DAYS = { any: 'on any day', monday: 'on a Monday', friday: 'on a Friday', weekend: 'at the weekend', december: 'in December', halloween: 'on Halloween', newyear: "on New Year's Eve", date: 'on a certain date' };
+export const ODDS = { always: 'every time', often: 'mostly', rare: 'now and then', once: 'only once per visit' };
+export const PLACE = {
+  work: 'at a computer', meeting: 'in a meeting', whiteboard: 'at the whiteboard', servers: 'in the server room', phone: 'on the phone', copy: 'at the copier', front: 'at the reception', shredder: 'at the shredder',
+  coffee: 'at the coffee machine', water: 'at the water cooler', donuts: 'at the donuts', fridge: 'at the fridge', toaster: 'at the toaster', microwave: 'at the microwave', vending: 'at the vending machine', stool: 'at the high table',
+  sofa: 'on the sofa', armchair: 'in the armchair', beans: 'in the bean bag', arcade: 'at the arcade', radio: 'at the radio', book: 'at the bookshelf', fish: 'at the fish tank', window: 'at the window',
+  roof: 'on the roof', walk: 'on the way somewhere', plants: 'at the plants', cat: 'next to the boss', board: 'at the pinboard', faces: 'at the wall of faces', wash: 'at the sink', toilet: 'on the toilet',
+};
+export const MOMENTS = 14; // so many at most
+
+// to steal from
+export const IDEAS = [
+  { who: 'player', on: 'talk', time: 'night', lines: ['You are still here, too? Nobody tells us to go home. I like it.', 'At night the printer hums a different song.'] },
+  { who: 'player', on: 'chair', lines: ['Take it. It was judging me anyway.'] },
+  { who: 'player', on: 'talk', at: 'roof', time: 'evening', lines: ['Shh. The sun is going down. They draw it again every day.'] },
+  { who: 'player', on: 'dance', move: 'KeepingTime', lines: ['Finally! Somebody who understands the assignment.'] },
+  { who: 'player', on: 'near', at: 'toilet', lines: ['There is a door. It is a very good door.'] },
+  { who: 'player', on: 'talk', time: 'fire', move: 'Shrug', lines: ['It is fine. How are you, though?'] },
+  { who: 'player', on: 'talk', day: 'friday', lines: ['It is Friday. Whatever it is, it can wait until it is not my problem.'] },
+  { who: 'player', on: 'join', time: 'morning', move: 'HighWave', lines: ['Good morning! You are the first one who smiled.'] },
+  { who: 'player', on: 'laugh', move: 'Confused', lines: ['Was it my hair? Be honest.'] },
+  { who: 'boss', on: 'near', move: 'Salute', lines: ['Good morning, sir. You look fluffy today, sir.'] },
+  { who: 'boss', on: 'near', at: 'work', lines: ['Not the keyboard. Please, sir. Not the keyb... asdfghjkl.'] },
+  { who: 'anycrew', on: 'near', time: 'morning', at: 'coffee', lines: ['Do not speak. Not yet.'] },
+  { who: 'anycrew', on: 'near', time: 'end', lines: ['See you tomorrow! Unless one of us wins something.'] },
+  { who: 'me', on: 'do', at: 'microwave', lines: ['Three... two... one... Why is it always cold in the middle?'] },
+  { who: 'me', on: 'do', at: 'window', time: 'night', lines: ['One light over there. Somebody else is working late. Hello, stranger.'] },
+  { who: 'me', on: 'do', time: 'end', lines: ['Lights, keys, dignity. All there.'] },
+];
+// conversations: 0 is you, 1 is the other one
+export const TALKS = [
+  { at: 'donuts', lines: [[0, 'Was that the last donut?'], [1, 'What donut?'], [0, 'You have sugar on your nose.'], [1, 'That is my nose.']] },
+  { at: 'coffee', time: 'morning', lines: [[0, 'Do not speak. Not yet.'], [1, 'I said nothing.'], [0, 'You were thinking loudly.']] },
+  { at: 'toaster', lines: [[0, 'Are you talking to the toaster?'], [1, 'No. It was talking to me.'], [0, 'What does it want?'], [1, 'Bread. It is always bread.']] },
+  { at: 'copy', lines: [[1, 'Is it broken again?'], [0, 'It is not broken. It is resting.'], [1, 'I also need to rest.'], [0, 'Get in line.']] },
+  { at: 'roof', time: 'evening', lines: [[0, 'Do you think somebody draws all of this?'], [1, 'Then they gave me the wrong hair.'], [0, 'I think they were in a hurry.']] },
+  { at: 'window', time: 'night', lines: [[0, 'Everybody went home.'], [1, 'Finally. Shall we turn up the radio?'], [0, 'I was hoping you would say that.']] },
+  { at: 'servers', lines: [[0, 'Is it supposed to blink like that?'], [1, 'Which one?'], [0, 'All of them.'], [1, 'Then yes.']] },
+  { at: 'fish', lines: [[0, 'He is looking at me.'], [1, 'He is a fish.'], [0, 'He knows what I did.'], [1, 'What did you do?'], [0, 'Nothing. He is a fish.']] },
+];
+export const TALK = 8; // lines in a conversation, at most

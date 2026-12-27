@@ -70,8 +70,9 @@ export async function openBooth(root, p) {
   B.watch = new ResizeObserver(drawTune);
   B.watch.observe(ui.page);
   document.fonts.ready.then(drawTune);
-  const empty = B.lines.findIndex((l) => !keptOf(l));
-  go(empty < 0 ? 0 : empty, true);
+  // where to begin: with what was asked for, or with the first line that is still missing
+  const at = p.at ? B.lines.findIndex((l) => l.scene.id === p.at && !keptOf(l)) : -1, there = at < 0 && p.at ? B.lines.findIndex((l) => l.scene.id === p.at) : at, empty = B.lines.findIndex((l) => !keptOf(l));
+  go(there >= 0 ? there : empty < 0 ? 0 : empty, true);
   needleLoop();
 }
 
@@ -109,7 +110,7 @@ function go(i, first = false) {
   B.at = i;
   const { ui, p } = B, l = line(), have = ready().length, old = !keptOf(l) && B.takes[l.key]?.length;
   ui.clap.textContent = l.scene.title;
-  ui.cue.textContent = l.before ? `A colleague just said: "${plain(l.before.say)}" You answer.` : l.first ? 'Two colleagues meet. You start.' : l.scene.cue;
+  ui.cue.textContent = l.before ? `${l.before.from ?? 'A colleague'} just said: "${plain(l.before.say)}" You answer.` : l.first ? (l.scene.talk?.letter ? `${l.scene.cue} You start.` : 'Two colleagues meet. You start.') : l.scene.cue;
   ui.how.hidden = !l.how;
   ui.how.replaceChildren(h('b', {}, 'How: '), l.how || '');
   ink(ui.how);

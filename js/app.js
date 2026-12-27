@@ -1,21 +1,21 @@
-// ROS 98 Crew: the office with its 16 desks, and the way from there to the wizard and the recording booth.
-import { DESKS, REPO, desks, fetchBoard } from './board.js';
+// ROS 98 Crew: the office with its 16 desks, the post, and the way from there to the wizard and the recording booth.
+import { DESKS, REPO } from './board.js';
 import { leaveBooth, openBooth } from './booth.js';
+import { board, data, inbox, mineHere, news, outbox, refresh, seats } from './crew.js';
 import { portrait, prepare } from './faces.js';
 import { ink } from './ink.js';
-import { closeMaker, openMaker } from './maker.js';
+import { mine as ours } from './key.js';
+import { overtime, part as script } from './lines.js';
+import { arrive, openPost, start as writeTo } from './mail.js';
+import { boardChanged, closeMaker, openMaker } from './maker.js';
 import { blank, clean, describe, lines, missing } from './npc.js';
-import { ACTS, ORDER, SCENES, SHIFTS, TRAITS, WALKS } from './office.js';
+import { ACTS, SCENES, SHIFTS, TRAITS, WALKS } from './office.js';
 import { COLORS, badge, behind, npcBadge, paint } from './people.js';
-import { guess, plain } from './script.js';
+import { plain } from './script.js';
 import { recorded } from './send.js';
 import { drafts, memo, takes } from './shelf.js';
+import { fetchHome, showPass } from './staff.js';
 import { $, any, beside, button, dialog, h, icon, many, wait } from './ui.js';
-
-const data = await fetch('data/cast.json').then((r) => r.json());
-const temps = data.cast.map((c) => c.name);
-data.taken = temps.map((n) => n.toLowerCase());
-const board = { crew: [], waiting: [], live: null, at: 0 };
 
 // ------------------------------------------------------------------ somebody new
 /** seat: whose desk; like: whom to borrow everything from */
@@ -33,7 +33,7 @@ function hire({ seat = '', like = null } = {}) {
 let shown = 'all';
 
 function drawOffice() {
-  const all = desks(board.crew, temps), real = all.filter((d) => d.person), free = all.filter((d) => d.temp), list = shown === 'real' ? real : shown === 'free' ? free : all;
+  const all = seats(), real = all.filter((d) => d.person), free = all.filter((d) => d.temp), list = shown === 'real' ? real : shown === 'free' ? free : all;
   prepare(real.map((d) => d.person.npc.look));
   $('#cards').replaceChildren(...list.map((d) => {
     if (d.temp) {
@@ -41,7 +41,8 @@ function drawOffice() {
       return badge({ id: c.id, name: c.name, job: c.job, text: c.tag, color: c.colour, pattern: c.id, picture: `img/${c.id}.webp`, temp: true, foot: [h('span', { class: 'dot' }), 'placeholder: this desk is free'], onclick: () => showTemp(c) });
     }
     const p = d.person;
-    return npcBadge(p.npc, { id: 'p' + p.issue, name: p.name, job: p.job, state: p.state, foot: [h('span', { class: 'dot' }), h('span', {}, 'made by ', h('b', {}, p.by))], onclick: () => showPerson(p, d.instead) });
+    const me = ours([p.pub, ...p.was]);
+    return npcBadge(p.npc, { id: 'p' + p.issue, name: p.name, job: p.job, state: p.state, mine: me, foot: [h('span', { class: 'dot' }), h('span', {}, 'made by ', h('b', {}, me ? 'you' : p.by))], onclick: () => showPerson(p, d.instead) });
   }));
   const n = { all: all.length, real: real.length, free: free.length };
   for (const b of document.querySelectorAll('.filter button')) { b.setAttribute('aria-pressed', b.dataset.show === shown); $('b', b).textContent = n[b.dataset.show]; }
@@ -55,32 +56,61 @@ function showTemp(c) {
   const d = dialog(c.name, 'user', h('div', { class: 'with' }, h('img', { class: 'temp-pic', src: `img/${c.id}.webp`, alt: `${c.name}, ${c.job}` }), h('div', {},
     h('p', {}, h('b', {}, `${c.name}, ${c.job}. `), c.tag),
     h('p', {}, `${c.name} is a placeholder, and only keeps this chair warm until somebody real comes along. ${c.name} does not know. Please be gentle.`),
-    h('div', { class: 'does' }, button('Take this desk', () => { d.close(); hire({ seat: c.name }); }, { class: 'big' }), button(`Take it, and borrow everything from ${c.name}`, () => { d.close(); hire({ seat: c.name, like: c }); })))));
+    h('div', { class: 'does' }, button('Take this desk', () => { d.close(); hire({ seat: c.name }); }, { class: 'big' }), button(`Take it, and borrow everything from ${c.name}`, () => { d.close(); hire({ seat: c.name, like: c }); })),
+    h('p', { class: 'fine or' }, 'Or stay who you are, and ', h('button', { type: 'button', class: 'as-link', onclick: () => { d.close(); writeTo(c.id); } }, `write something for ${c.name}`), ': a line, or a whole conversation.'))));
 }
 
 function showPerson(p, instead) {
-  const n = p.npc, pic = h('img', { src: 'img/ui/nobody.webp', alt: p.name }), top = Object.entries(n.likes).filter(([, v]) => v > 2).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => ACTS[k].toLowerCase());
+  const n = p.npc, me = ours([p.pub, ...p.was]), pic = h('img', { src: 'img/ui/nobody.webp', alt: p.name }), top = Object.entries(n.likes).filter(([, v]) => v > 2).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => ACTS[k].toLowerCase());
   portrait(n.look).then((src) => { pic.src = src; });
   const say = lines(n).filter((l) => l.scene === 'chat' || l.scene === 'hello');
-  dialog(p.name, 'user', h('div', { class: 'with' }, pic, h('div', {},
-    h('p', {}, h('b', {}, p.name), `, ${p.job}. Made by `, h('b', {}, p.by), '.'), h('p', {}, n.about || describe(n)),
+  /** Brings somebody from the board into this browser. */
+  const bring = () => { if (!drafts.get(n.id)) fetchHome([p]); d.close(); location.hash = `me-${n.id}`; };
+  const d = dialog(p.name, 'user', h('div', { class: 'with' }, pic, h('div', {},
+    h('p', {}, h('b', {}, p.name), `, ${p.job}. Made by `, h('b', {}, me ? 'you' : p.by), '.'), h('p', {}, n.about || describe(n)),
     say.length > 0 && h('p', { class: 'quote' }, `"${any(say).text}"`),
     h('p', { class: 'fine' }, [`Hours: ${SHIFTS[n.shift][0].toLowerCase()} (${SHIFTS[n.shift][2]}).`, top.length && ` Likes: ${top.join(', ')}.`, instead && ` Sits where ${instead} used to sit. ${instead} took it well.`]),
     h('p', {}, { new: 'Has signed. The voice is still on its way.', recorded: 'The voice is here. Moving in soon.', 'in the game': 'Works in the game. Go and say hello!' }[p.state]),
-    h('p', { class: 'fine' }, h('a', { href: p.url }, `On GitHub: number ${p.issue}`)))));
+    h('div', { class: 'does' }, me ? button('Change something', bring, { class: 'big' }) : button(`Write to ${p.name}`, () => { d.close(); writeTo(n.id); }, { class: 'big' })),
+    h('p', { class: 'fine' }, h('a', { href: p.url, target: '_blank', rel: 'noopener' }, `Number ${p.issue} on GitHub`), !me && [' · ', h('button', { type: 'button', class: 'as-link', onclick: () => { d.close(); claim(p, bring); } }, 'This is mine!')]))));
+}
+/** Somebody says that this is their person, but this browser has another pass. */
+function claim(p, bring) {
+  const d = dialog('Is this you?', 'key', beside('me-point', 'Tooooste points at you', h('p', {}, `${p.name} was signed with a staff pass that is not in this browser. Where is it?`),
+    h('div', { class: 'does stack' }, button('I have my pass with me', () => { d.close(); showPass(); }), button('I lost it, but I signed with my own GitHub account', () => { d.close(); bring(); })),
+    h('p', { class: 'fine' }, 'With the same account you can still change everything: send it from there, and the new pass counts from then on. Neither of both? Ask me on Discord.')));
 }
 
-async function refresh() {
-  board.at = Date.now();
-  try {
-    Object.assign(board, await fetchBoard(data.taken.slice(0, temps.length)));
-    data.taken = [...temps, ...board.crew.map((p) => p.name), ...board.waiting.map((p) => p.name)].map((n) => n.toLowerCase());
-    $('#news').textContent = (board.live ? 'This list is fresh from GitHub.' : 'GitHub is a bit slow today, so this list may be a few minutes old.') + (board.waiting.length ? ` ${many(board.waiting.length, 'person is', 'people are')} waiting in the kitchen.` : '');
-  } catch {
-    $('#news').textContent = 'I could not reach GitHub, so I do not know who is here. Ask me on Discord.';
-  }
+/** The board has news. */
+function drawBoard() {
+  $('#news').textContent = board.live === null ? 'I could not reach GitHub, so I do not know who is here. Ask me on Discord.' : (board.live ? 'This list is fresh from GitHub.' : 'GitHub is a bit slow today, so this list may be a few minutes old.') + (board.waiting.length ? ` ${many(board.waiting.length, 'person is', 'people are')} waiting in the kitchen.` : '');
   drawOffice();
+  drawMine();
+  boardChanged();
 }
+/** What is waiting for this browser: post, and things that nobody has seen yet. */
+let told = 0;
+function drawPost() {
+  const asks = inbox().length, out = outbox().length + mineHere().filter((n) => news(n)?.changed).length, b = $('#post');
+  b.dataset.n = asks || '';
+  b.classList.toggle('new', asks > 0);
+  b.classList.toggle('out', !asks && out > 0);
+  b.setAttribute('aria-label', asks ? `Post: ${many(asks, 'letter')} for you` : out ? 'Post: something is waiting to be sent' : 'Post');
+  $('#letters').hidden = !asks;
+  $('#letters').lastChild.data = ` You have post${asks > 1 ? ` (${asks})` : ''}`;
+  if (asks > told && !$('dialog[open]')) {
+    const l = inbox()[0], from = l.names[l.letter.by], p = h('button', { type: 'button', class: 'balloon', 'data-ink': 3, 'data-round': 14, onclick: () => { p.remove(); openPost(); } }, h('b', {}, 'You have post!'), h('span', {}, asks > 1 ? `${asks} letters. ${from} is one of them.` : l.letter.rev > 1 ? `${from} says: yes, but...` : `${from} wrote to you.`));
+    $('.balloon')?.remove();
+    document.body.append(p);
+    ink(p);
+    setTimeout(() => p.remove(), 14000);
+  }
+  told = asks;
+}
+$('#post').addEventListener('click', () => openPost());
+$('#letters').addEventListener('click', () => openPost());
+addEventListener('board', () => { drawBoard(); drawPost(); });
+addEventListener('person', () => { drawMine(); drawPost(); route(); });
 addEventListener('list', refresh);
 for (const b of document.querySelectorAll('.filter button')) b.addEventListener('click', () => { shown = b.dataset.show; drawOffice(); });
 for (const b of document.querySelectorAll('[data-new]')) b.addEventListener('click', () => hire());
@@ -93,7 +123,7 @@ function drawMine() {
 }
 
 async function bossPicks() {
-  const free = desks(board.crew, temps).filter((d) => d.temp).map((d) => data.cast.find((c) => c.name === d.temp));
+  const free = seats().filter((d) => d.temp).map((d) => data.cast.find((c) => c.name === d.temp));
   const text = h('p', { role: 'status' }, 'The boss is looking at the list.'), pic = h('img', { src: 'img/boss-back.webp', alt: 'The boss, from behind' }), does = h('div', { class: 'does' });
   const d = dialog('The boss decides', 'find', h('div', { class: 'with' }, pic, h('div', {}, text, does)));
   if (!free.length) { text.textContent = 'Every desk is taken. The boss purrs. That is as good as it gets.'; pic.src = 'img/boss.webp'; return; }
@@ -113,11 +143,9 @@ $('#pick').addEventListener('click', bossPicks);
 
 // ------------------------------------------------------------------ the booth, for one of them
 const WARM = data.cast.filter((c) => c.name !== 'Rob').map((c) => c.warm);
-function talk(npc, extra) {
-  const scenes = extra ? data.everybody.scenes : ORDER.map((k) => ({ ...data.scenes[k], lines: npc.says[k].filter((l) => l.text) })).filter((s) => s.lines.length);
-  const list = scenes.flatMap((s) => s.lines.map((l, i) => (extra
-    ? { key: 'all-' + l.id, say: l.say, how: l.how, scene: s, before: s.talk && i ? s.lines[i - 1] : null, first: s.talk && !i }
-    : { key: l.id, say: l.say && plain(l.say) === l.text ? l.say : guess(l.text), how: l.how ?? '', scene: s, line: l })));
+/** what: 'overtime', the id of a scene to begin with, or nothing */
+function talk(npc, what) {
+  const extra = what === 'overtime', scenes = extra ? overtime() : script(npc, () => drafts.save(npc)), list = scenes.flatMap((s) => s.lines.map((l) => ({ ...l, scene: s })));
   if (!list.length) { location.hash = `me-${npc.id}-words`; return; }
   const pic = h('img', { class: 'who', src: 'img/ui/nobody.webp', alt: npc.name });
   portrait(npc.look).then((src) => { pic.src = src; });
@@ -129,7 +157,7 @@ function talk(npc, extra) {
     h('h3', {}, 'Good to know'),
     h('ul', { class: 'dos' }, h('li', {}, 'Smile while you talk. People can hear it.'), h('li', {}, 'Move, too. Hands, eyebrows, everything.'), h('li', {}, 'You made this person. You cannot do it wrong.'), h('li', { class: 'no' }, 'No voice changer. Your own voice is the whole point.')),
     h('div', { class: 'warm' }, h('h3', {}, 'Warm-up'), h('p', {}, WARM[[...npc.id].reduce((s, c) => s + c.charCodeAt(0), 0) % WARM.length])));
-  openBooth($('#booth'), { id: npc.id, name: npc.name || 'No name yet', extra, lines: list, sheet, robot: [1 + npc.robot[1] / 8, npc.robot[2]], slow: npc.traits.lazy > 3 || WALKS[npc.walk][2] < 4.5, back: `#me-${npc.id}-voice`, done: () => { location.hash = `me-${npc.id}-${extra ? 'voice' : 'sign'}`; }, onmark: (l) => { if (l.line) { l.line.say = l.say; drafts.save(npc); } } });
+  openBooth($('#booth'), { id: npc.id, name: npc.name || 'No name yet', extra, lines: list, sheet, robot: [1 + npc.robot[1] / 8, npc.robot[2]], slow: npc.traits.lazy > 3 || WALKS[npc.walk][2] < 4.5, back: `#me-${npc.id}-voice`, at: what, done: () => { location.hash = `me-${npc.id}-${extra ? 'voice' : 'sign'}`; }, onmark: (l) => l.mark?.(l.say) });
 }
 
 // ------------------------------------------------------------------ the bar, the menu, and silly things
@@ -141,7 +169,7 @@ menu.addEventListener('keydown', (e) => {
   const items = [...menu.querySelectorAll('[role=menuitem]')], i = items.indexOf(document.activeElement);
   if (e.key === 'Escape') { toggle(false); start.focus(); } else if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); items.at(i - 1).focus(); }
 });
-menu.addEventListener('click', (e) => { const x = e.target.closest('[role=menuitem]'); if (!x) return; toggle(false); ({ mine, boss: findBoss, off, new: hire })[x.dataset.do]?.(); });
+menu.addEventListener('click', (e) => { const x = e.target.closest('[role=menuitem]'); if (!x) return; toggle(false); ({ mine, boss: findBoss, off, new: () => hire(), post: () => openPost(), pass: () => showPass() })[x.dataset.do]?.(); });
 
 async function mine() {
   const list = h('ul', { class: 'list' }), bad = memo.get('binned', 0), d = dialog('My people', 'cd', list, h('div', { class: 'does' }, button('Make somebody new', () => { d.close(); hire(); }, { class: 'big' })),
@@ -151,8 +179,8 @@ async function mine() {
   for (const n of all) {
     const pic = h('img', { src: 'img/ui/nobody.webp', alt: '' }), state = h('small', {}, '');
     portrait(n.look).then((src) => { pic.src = src; });
-    recorded(n, data.everybody).then(({ own }) => { const a = own.filter((l) => l.take).length, gaps = missing(n).length; state.textContent = `${n.job || 'no job yet'}, ${gaps ? 'not finished' : 'finished'}, ${a} of ${own.length} lines recorded`; });
-    const out = h('button', { type: 'button', class: 'bin', title: 'Fire', 'aria-label': `Remove ${n.name}`, onclick: async (e) => { if (!out.classList.contains('sure')) { out.classList.add('sure'); state.textContent = 'Really? Click again, and this person and all recordings are gone.'; return; } drafts.drop(n.id); await takes.clear(n.id).catch(() => {}); out.closest('li').remove(); drawMine(); } }, icon('bin', 30));
+    recorded(n).then(({ own }) => { const a = own.filter((l) => l.take).length, gaps = missing(n).length, x = news(n); state.textContent = `${n.job || 'no job yet'}, ${x ? (x.changed ? 'changed, not sent yet' : 'on the board') : gaps ? 'not finished' : 'finished, not signed yet'}, ${a} of ${own.length} lines recorded`; });
+    const out = h('button', { type: 'button', class: 'bin', title: 'Fire', 'aria-label': `Remove ${n.name}`, onclick: async (e) => { if (!out.classList.contains('sure')) { out.classList.add('sure'); state.textContent = news(n) ? 'Really? Click again, and this person and all recordings are gone from this browser. (Not from the board: that is in the contract.)' : 'Really? Click again, and this person and all recordings are gone.'; return; } drafts.drop(n.id); await takes.clear(n.id).catch(() => {}); out.closest('li').remove(); drawMine(); } }, icon('bin', 30));
     list.append(h('li', {}, h('a', { href: `#me-${n.id}`, style: paint(COLORS[n.tint], behind(n)), 'data-ink': 2.8, 'data-round': 12, onclick: () => d.close() }, h('span', {}, pic), h('span', {}, h('b', {}, n.name || 'No name yet'), state)), out));
   }
   ink(d);
@@ -185,7 +213,7 @@ function clock() {
 }
 
 function route() {
-  const id = decodeURIComponent(location.hash.slice(1)), [what, who, part] = id.split('-');
+  const id = decodeURIComponent(location.hash.slice(1)), [what, who, ...rest] = id.split('-'), part = rest.join('-');
   $('dialog[open]')?.close();
   leaveBooth();
   closeMaker();
@@ -201,14 +229,22 @@ function route() {
     task.setAttribute('aria-current', 'page');
     $('#task-office').removeAttribute('aria-current');
     scrollTo({ top: 0, behavior: 'instant' });
-    return what === 'me' ? openMaker($('#maker'), npc, part, data) : talk(npc, part === 'overtime');
+    return what === 'me' ? openMaker($('#maker'), npc, part) : talk(npc, part);
   }
   task.removeAttribute('aria-current');
   $('#task-office').setAttribute('aria-current', 'page');
   document.title = 'ROS 98 Crew';
   drawMine();
   if (id === 'new') return hire();
+  if (what === 'post') return post(id.slice(5));
   if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+}
+
+/** A link to the post: #post, or #post-T98... with a letter in it. */
+async function post(code) {
+  history.replaceState(null, '', location.pathname + location.search);
+  await first;
+  if (code) arrive(code); else openPost();
 }
 
 addEventListener('hashchange', route);
@@ -219,5 +255,5 @@ for (const a of document.querySelectorAll('[data-repo]')) a.href = `https://gith
 drawOffice();
 ink();
 clock();
+const first = refresh();
 route();
-refresh();

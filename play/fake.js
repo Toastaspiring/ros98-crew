@@ -1,6 +1,6 @@
-// For trying the booth without a microphone: await (await import('/test/fake.js')).fake()
+// For trying the booth without a microphone: await (await import('/play/fake.js')).fake()
 export const until = async (f, ms = 12000) => { const t = performance.now(); while (!f() && performance.now() - t < ms) await new Promise((r) => setTimeout(r, 25)); return Math.round(performance.now() - t); };
-export async function fake(file = '/test/voice.wav') {
+export async function fake(file = '/play/voice.wav') {
   const ctx = new AudioContext(); await ctx.resume();
   const voice = await ctx.decodeAudioData(await (await fetch(file)).arrayBuffer());
   const out = ctx.createMediaStreamDestination(), loud = ctx.createGain(), noise = ctx.createGain(), hiss = ctx.createBufferSource(), b = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), x = b.getChannelData(0);

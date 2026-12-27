@@ -22,7 +22,7 @@ export function h(tag, props, ...kids) {
   return e;
 }
 export const icon = (name, size = 30) => h('img', { src: `img/ui/${name}.webp`, alt: '', width: size, height: size });
-export const button = (text, onclick, more = {}) => h('button', { type: 'button', onclick, 'data-ink': 3, 'data-round': 12, 'data-boil': true, ...more, class: 'button ' + (more.class ?? '') }, text);
+export const button = (text, onclick, more = {}) => h('button', { type: 'button', onclick, ...(more.class?.includes('quiet') ? {} : { 'data-ink': 3, 'data-round': 12, 'data-boil': true }), ...more, class: 'button ' + (more.class ?? '') }, text);
 export const TAIL = '<svg class="tail" viewBox="0 0 48 44" aria-hidden="true"><path class="in" d="M-5 3L43 13L-5 39Z"/><path class="edge" d="M-1 4C14 5 30 8 44 13C30 20 14 30-1 38"/></svg>';
 
 export function dialog(title, pic, ...body) {
@@ -37,6 +37,24 @@ export function dialog(title, pic, ...body) {
   ink(d);
   return d;
 }
+/** A wide window whose inside changes. */
+export function pane(title, pic) {
+  const d = dialog(title, pic), body = $('.body', d), name = $('h2', d);
+  d.classList.add('wide');
+  return { d, body, show(text, ...kids) { name.textContent = text; body.replaceChildren(h('div', { class: 'view' }, ...kids)); body.scrollTop = 0; ink(d); } };
+}
+export const head = (text, ...more) => h('div', { class: 'head' }, h('h2', {}, text), ...more.filter(Boolean).map((m) => h('p', {}, m)));
+export const field = (label, input, note) => h('label', { class: 'field' }, label, input, note && h('small', {}, note));
+/** entries: [value, name] */
+export const select = (entries, value, onchange, more = {}) => h('select', { onchange: (e) => onchange(e.target.value), ...more }, entries.map(([k, name]) => h('option', { value: k, selected: k === value }, name)));
+/** A line of text that grows with what is in it. */
+export function writing(value, onchange, more = {}) {
+  const t = h('textarea', { rows: 1, maxlength: 120, ...more, oninput: () => onchange(t.value.replace(/\s+/g, ' ').trimStart()) });
+  t.value = value;
+  t.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+  return t;
+}
+export async function copy(text) { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } }
 export const beside = (pic, alt, ...kids) => h('div', { class: 'with' }, h('img', { src: `img/${pic}.webp`, alt }), h('div', {}, ...kids));
 
 /** Five steps from one end to the other. */

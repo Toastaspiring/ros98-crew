@@ -1,24 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { DESKS, desks, field, form, readBoard } from '../js/board.js';
+import { DESKS, crewForm, crewText, desks, field, fold, postForm, readBoard, unfold } from '../js/board.js';
+import { find } from '../js/code.js';
 import { flac, wav } from '../js/flac.js';
-import { bare, blank, clean, describe, lines, missing, pack, roll, title, unpack, words } from '../js/npc.js';
-import { ACTS, JOBS, ORDER, SCENES, SHIFTS } from '../js/office.js';
+import { alike, bare, blank, clean, describe, lines, missing, newMoment, open, pack, roll, sentence, title, unpack, words } from '../js/npc.js';
+import { ACTS, EVENTS, GESTURES, IDEAS, JOBS, MOMENTS, ORDER, PLACE, SCENES, SHIFTS, TALK, TALKS, TIMES, DAYS, ODDS } from '../js/office.js';
+import { newLetter, open as openLetter, pack as seal, ready, reply, threads } from '../js/post.js';
 import { wanted, wear } from '../js/roblox.js';
+import { check, make } from '../js/sign.js';
 
 globalThis.matchMedia = () => ({ matches: false });
 globalThis.ResizeObserver = class { observe() {} };
 const { guess, mark, plain, read, seconds } = await import('../js/script.js');
 const { zip } = await import('../js/zip.js');
 const cast = JSON.parse(readFileSync(new URL('../data/cast.json', import.meta.url), 'utf8'));
-const temps = cast.cast.map((c) => c.name);
+const temps = new Map(cast.cast.map((c) => [c.id, c.name])), names = [...temps.values()];
+const keys = { zoe: await make(), yan: await make(), bad: await make() }, pub = (k) => k.x + k.y;
 const full = (more = {}) => { const n = Object.assign(blank(), { name: 'Zed', job: 'Naps', by: 'Zoe' }, more); n.look.user = 156; n.look.who = 'builderman'; for (const k of ORDER) for (let i = 0; i < SCENES[k][0]; i++) n.says[k].push({ id: k + i, text: `Line ${i} for ${k}.` }); return n; };
-const body = (n, code) => `### Name\n\n${n.name}\n\n### Job\n\n${n.job}\n\n### Made by\n\n${n.by}\n\n### Roblox avatar\n\nx\n\n### Code\n\n${code}\n`;
-const issue = async (number, n, more = {}) => ({ number, title: 'x', body: body(n, await pack(n)), state: 'open', labels: [{ name: 'crew' }], user: { login: 'someone' }, html_url: `https://github.com/x/${number}`, created_at: '2026-12-27T12:00:00Z', ...more });
+const issue = async (number, n, more = {}, key = keys.zoe) => ({ number, title: 'x', body: crewText(n, await pack(n, key)), state: 'open', labels: [{ name: 'crew' }], user: { login: 'someone' }, html_url: `https://github.com/x/${number}`, created_at: '2026-12-27T12:00:00Z', ...more });
 
 test('sixteen people, 479 lines, no mark left in the words', () => {
-  assert.equal(temps.length, 16);
+  assert.equal(temps.size, 16);
   const lines = [...cast.cast, cast.everybody].flatMap((c) => c.scenes).flatMap((s) => s.lines);
   assert.equal(lines.length, 479);
   for (const l of lines) {
@@ -38,17 +41,21 @@ test('a person survives the trip through a code', async () => {
     assert.deepEqual(b, a);
     assert.ok(describe(n).length < 200);
   }
-  const url = form(full(), await pack(full()));
-  assert.ok(url.length < 7000, String(url.length));
+  const { url, paste } = crewForm(full(), await pack(full(), keys.zoe));
+  assert.ok(url.length < 7000 && !paste, String(url.length));
 });
 
 test('the longest possible person still fits into a link', async () => {
   const n = full({ about: 'x y z '.repeat(30) });
   const word = () => Math.random().toString(36).slice(2, 9);
   for (const k of ORDER) n.says[k] = Array.from({ length: SCENES[k][1] }, () => ({ text: Array.from({ length: 15 }, word).join(' ').slice(0, 118) }));
-  const code = await pack(n);
+  let code = await pack(n, keys.zoe);
   assert.ok(await unpack(code));
-  assert.ok(code.length < 7000, `random words: ${code.length}`);
+  assert.equal(crewForm(n, code).paste, '', `random words: ${code.length}`);
+  // with all the moments it does not, and then the code is pasted
+  n.moments = Array.from({ length: MOMENTS }, () => newMoment({ lines: Array.from({ length: 3 }, () => Array.from({ length: 15 }, word).join(' ').slice(0, 118)) }));
+  code = await pack(n, keys.zoe);
+  assert.equal((await unpack(code)).moments.length, MOMENTS); assert.equal(crewForm(n, code).paste, code); assert.ok(crewForm(n, code).url.length < 900);
 });
 
 test('nonsense and nastiness', async () => {
@@ -69,19 +76,72 @@ test('the board: desks, waiting list, names that are taken', async () => {
   const r = await readBoard([a, b, c, d, { ...a, number: 11, body: 'hello' }], temps);
   assert.deepEqual(r.crew.map((p) => p.name), ['Yan', 'Zed']);
   assert.deepEqual(r.odd.map((p) => p.why), ['name', 'name', 'code']);
-  const t = desks(r.crew, temps);
+  const t = desks(r.crew, names);
   assert.equal(t.length, DESKS); assert.equal(t[0].instead, 'Rob'); assert.equal(t.filter((x) => x.temp).length, 14); assert.ok(!t.some((x) => x.temp === 'Rob'));
   const many = await Promise.all(Array.from({ length: 19 }, (_, i) => issue(20 + i, full({ name: 'Nr' + i })))), m = await readBoard(many, temps);
-  assert.equal(m.crew.length, 16); assert.equal(m.waiting.length, 3); assert.equal(desks(m.crew, temps).length, 16);
+  assert.equal(m.crew.length, 16); assert.equal(m.waiting.length, 3); assert.equal(desks(m.crew, names).length, 16);
 });
 
 test('closing gives the desk back, unless they have moved in; states', async () => {
   const n = full(), at = async (more) => (await readBoard([await issue(1, n, more)], temps)).crew[0]?.state;
   assert.equal(await at({ state: 'closed' }), undefined);
-  assert.equal(await at({ state: 'closed', labels: [{ name: 'In the game' }] }), 'in the game');
+  assert.equal(await at({ state: 'closed', labels: [{ name: 'crew' }, { name: 'In the game' }] }), 'in the game');
   assert.equal(await at({ labels: ['crew', 'voice recorded'] }), 'recorded');
   assert.equal(await at({ pull_request: {} }), undefined);
   assert.equal(field('### Name\r\n\r\nWalt\r\n', 'name'), 'Walt');
+});
+
+test('moments: every choice makes a sentence, and nonsense does not get in', async () => {
+  for (const [who, on] of Object.entries(EVENTS)) for (const e of Object.keys(on)) assert.match(sentence(newMoment({ who, on: e, at: 'roof', time: 'night', day: 'date', date: '02-29' })), /^When .+on the roof at night on 29 February$/);
+  for (const i of IDEAS) { const m = clean({ v: 1, moments: [newMoment(structuredClone(i))] }).moments[0]; for (const k of ['who', 'on', 'at', 'time', 'day', 'move']) if (i[k]) assert.equal(m[k], i[k], JSON.stringify(i)); assert.ok(i.lines.every((l) => l.length <= 120)); }
+  for (const t of TALKS) { assert.ok(!t.at || PLACE[t.at], t.at); assert.ok(!t.time || TIMES[t.time]); assert.ok(t.lines.length <= TALK && t.lines.every(([w, l]) => (w === 0 || w === 1) && l.length <= 120)); }
+  assert.deepEqual(Object.keys(PLACE).sort(), Object.keys(ACTS).sort());
+  const n = clean({ v: 1, moments: [null, 5, { who: 'constructor', on: 'talk', at: '__proto__', day: 'date', date: '13-99', odds: 'x', move: 'Explode', lines: ['a', { text: '<b>b' }, 'c', 'd'] }, ...Array(30).fill({ who: 'friend', name: 'x', user: '156' })], near: ['kevin', 'kevin', '../x', 7], far: 'no' });
+  assert.equal(n.moments.length, MOMENTS - 2); const [m] = n.moments; assert.deepEqual([m.who, m.at, m.day, m.date, m.odds, m.move, m.lines.map((l) => l.text)], ['player', 'any', 'any', '', 'always', '', ['a', 'b', 'c']]);
+  assert.deepEqual(n.near, ['kevin']); assert.deepEqual(n.far, []);
+  assert.ok(Object.keys(DAYS).length > 5 && Object.keys(ODDS).length > 3 && Object.keys(GESTURES).length > 20);
+  const f = full(); f.moments = [newMoment({ who: 'friend', name: 'nobody', user: 0, lines: ['Hi'] })]; assert.deepEqual(missing(f), [['moments', 'a name in one of your moments']]);
+});
+
+test('who may change somebody', async () => {
+  const zed = full(), base = await issue(1, zed, { user: { login: 'zoe' } }), at = async (n, key, login, more = {}, opt) => ({ ...(await issue(5, n, more, key)), body: crewText(n, await pack(n, key, opt)), user: { login } });
+  const read = async (...l) => { const b = await readBoard([base, ...l], temps); return [b.crew.map((p) => p.job).join(), b.odd.map((o) => o.why).join()]; }, neu = { ...zed, job: 'New' }, later = { when: Date.now() / 1000 + 50 };
+  assert.deepEqual(await read(await at(neu, keys.zoe, 'whoever', {}, later)), ['New', '']);
+  assert.deepEqual(await read(await at(neu, keys.bad, 'whoever', {}, later)), ['Naps', 'key']);
+  assert.deepEqual(await read(await at(neu, keys.bad, 'zoe', {}, later)), ['New', '']); // the same account
+  assert.deepEqual(await read(await at(neu, keys.bad, 'whoever', { labels: ['crew', 'let them in'] }, later)), ['New', '']);
+  assert.deepEqual(await read({ ...(await at(neu, keys.bad, 'zoe')), body: crewText(neu, await pack(neu)) }), ['Naps', 'key']); // nobody signed it
+  assert.deepEqual(await read(await at(neu, keys.zoe, 'x', {}, { gone: true, ...later })), ['', '']);
+  // an old version does not come back
+  assert.deepEqual(await read(await at({ ...zed, job: 'Old' }, keys.zoe, 'x', {}, { when: 5 })), ['Naps', '']);
+  // whatever Tooooste sends in for others does not make him their owner
+  const his = { ...base, user: { login: 'Toastaspiring' } }, b = await readBoard([his, await at(neu, keys.bad, 'Toastaspiring', {}, later)], temps); assert.equal(b.odd[0].why, 'key');
+  // a signature belongs to its words
+  const c = (await pack(zed, keys.zoe)).split('.'), d = (await pack(neu, keys.zoe)).split('.'); assert.equal((await open([d[0], d[1], c[2], c[3]].join('.'))).pub, '');
+  assert.ok(await check(keys.zoe)); assert.ok(!(await check({ ...keys.zoe, d: keys.bad.d }))); assert.ok(alike(zed, await unpack(await pack(zed, keys.zoe)))); assert.ok(!alike(zed, neu));
+});
+
+test('conversations: yes, no, "yes, but...", and everything that does not count', async () => {
+  const people = new Map([['nzed01', { name: 'Zed', pubs: [pub(keys.zoe)] }], ['nyan01', { name: 'Yan', pubs: [pub(keys.yan)] }]]), Z = { id: 'nzed01', name: 'Zed' }, Y = { id: 'nyan01', name: 'Yan' };
+  const go = async (...codes) => { const l = []; for (const [i, c] of codes.entries()) { const o = await openLetter(c); if (o) l.push({ ...o, order: i }); } const r = threads(l, people, temps), t = r.threads[0]; return { t, is: t ? `${t.state} ${t.turn} ${t.letter.rev}` : '-', odd: r.odd.map((o) => o.why).join() }; };
+  const first = { ...newLetter(Z, Y, { at: 'donuts', lines: [[0, 'Was that the last donut?'], [1, 'What donut?']] }), rev: 1 }, a = await seal(first, keys.zoe), A = await go(a);
+  assert.equal(A.is, 'ask 1 1');
+  const b = await seal({ ...reply(A.t, 1, 'ask'), lines: [[0, 'Was that the last donut?'], [1, 'Define last.']] }, keys.yan), B = await go(a, b); assert.equal(B.is, 'ask 0 2');
+  const c = await seal(reply(B.t, 0, 'yes'), keys.zoe); assert.equal((await go(a, b, c)).is, 'yes null 3'); assert.equal((await go(c)).is, 'yes null 3'); assert.equal((await go(a, c)).is, 'yes null 3');
+  assert.equal((await go(a, await seal(reply(A.t, 1, 'no'), keys.yan))).is, 'no null 2');
+  assert.deepEqual(await go(a, await seal(reply(A.t, 1, 'yes'), keys.bad)).then((r) => [r.is, r.odd]), ['ask 1 1', 'key']); // forged
+  assert.deepEqual(await go(a, await seal(reply(A.t, 0, 'yes'), keys.zoe)).then((r) => [r.is, r.odd]), ['ask 1 1', 'late']); // yes to oneself
+  assert.deepEqual(await go(a, await seal({ ...reply(A.t, 1, 'yes'), lines: [[0, 'I am stupid'], [1, 'Yes']], of: '' }, keys.yan)).then((r) => [r.is, r.odd]), ['ask 1 1', 'late']); // yes to other words
+  assert.equal((await go(a, await seal({ ...reply(A.t, 1, 'yes'), a: Y, b: Z }, keys.yan))).odd, 'mixed');
+  assert.equal((await go(await seal({ ...newLetter({ id: 'kevin', name: 'Kevin' }, Z, { lines: [[0, 'x'], [1, 'y']] }), rev: 1 }, keys.bad))).is, '-'); // nobody writes for Kevin
+  assert.equal((await go(await seal({ ...newLetter(Z, { id: 'kevin', name: 'Kevin' }, { lines: [[0, 'x'], [1, 'y']] }), rev: 1 }, keys.zoe))).is, 'yes null 1'); // but he likes everything
+  assert.equal(ready({ kind: 'talk', lines: [[0, 'a'], [0, 'b']] }), false); assert.equal(await openLetter('T98.' + 'A'.repeat(80)), null);
+  // several in one form, also when a program has broken the lines
+  const f = postForm([{ letter: A.t.letter, code: a, names: ['Zed', 'Yan'] }, { letter: B.t.letter, code: b, names: ['Zed', 'Yan'] }], cast.scenes), text = new URL(f.url).searchParams.get('code');
+  assert.deepEqual(find('T98', text), [a, b]); assert.deepEqual(find('T98', text.replace(/(.{70})/g, '$1\n')), [a, b]); assert.ok(f.url.length < 7400);
+  // the robot's list says the same
+  const zed = full({ id: 'nzed01', name: 'Zed' }), yan = full({ id: 'nyan01', name: 'Yan' }), issues = [await issue(1, zed), await issue(2, yan, {}, keys.yan), { number: 3, state: 'open', labels: ['post'], user: {}, html_url: 'https://github.com/x/3', body: a }], live = await readBoard(issues, temps), old = await unfold(JSON.parse(JSON.stringify(fold(live))), temps);
+  assert.deepEqual(old.crew.map((p) => p.name), ['Zed', 'Yan']); assert.equal(old.threads[0].state, 'ask'); assert.equal(old.threads[0].turn, 1);
 });
 
 test('what is missing', () => {

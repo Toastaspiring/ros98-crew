@@ -453,7 +453,7 @@ dialog .body h3 { font-size: 27px; margin-bottom: 8px; }
 .lines .bin { width: 34px; height: 44px; display: grid; place-items: center; opacity: .7; }
 .lines .bin:hover { opacity: 1; }
 .part .does { margin-top: 10px; }
-.rule { background: #fff6cf; padding: 9px 14px; border-radius: 8px; }
+.rule { background: #fff6cf; padding: 9px 14px; border-radius: 8px; margin-bottom: 12px; }
 .way { background: #f3efe4; }
 .way h3 { margin: 0 0 4px; }
 .way h4 { margin-top: 0; }
@@ -495,3 +495,86 @@ dialog .body h3 { font-size: 27px; margin-bottom: 8px; }
   .cards:not(.one) .card.real .who { height: 206px; bottom: -14px; }
   .with > img { max-height: 210px; }
 }
+
+/* ---------------------------------------------------------------- faces */
+.face { position: relative; display: block; flex: none; width: 52px; height: 52px; border-radius: 11px; overflow: hidden; background: var(--wax), var(--c, #d9d3c4); border: 2.6px solid var(--ink); }
+.face img { position: absolute; left: 50%; top: 3px; height: 116px; width: auto; max-width: none; transform: translateX(-50%); }
+.face.huge { width: 84px; height: 84px; } .face.huge img { height: 176px; }
+.face.tiny { width: 40px; height: 40px; border-radius: 9px; } .face.tiny img { height: 88px; }
+.face.cut img { left: 0; top: 0; width: 100%; height: 100%; transform: none; }
+.faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 12px; margin: 10px 0 6px; }
+.faces button { position: relative; display: grid; justify-items: center; gap: 4px; padding: 9px 4px 7px; background: #fff; border-radius: 12px; line-height: 1.1; }
+.faces button:hover { background: #fff6cf; }
+.faces small { font-size: 17px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; }
+.faces [data-mark]::after { content: attr(data-mark); position: absolute; top: -9px; right: -7px; z-index: 4; font: 400 14px/1 var(--marker); color: #fff; padding: 4px 8px 5px; border: 2.4px solid var(--ink); border-radius: 8px 10px 7px 11px; transform: rotate(5deg); background: var(--green); }
+.faces [data-mark=avoids]::after { background: var(--red); transform: rotate(-4deg); }
+
+/* ---------------------------------------------------------------- the post */
+dialog.wide { width: min(780px, 100% - 24px); }
+.view > :first-child { margin-top: 0; }
+.lead { font-size: 21px; line-height: 1.3; margin-bottom: 12px; }
+.pile { margin-bottom: 20px; }
+.pile h3, .view .way h3 { font-size: 21px !important; color: var(--blue); margin: 0 0 6px !important; }
+.pile .fine { margin: -2px 0 8px; }
+.row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; text-align: left; background: var(--paper); border-radius: 12px; padding: 7px 14px 7px 8px; margin: 0 0 9px; line-height: 1.2; }
+.row:hover { background: #fff6cf; }
+.row b { font-family: var(--marker); font-weight: 400; font-size: 18px; display: block; }
+.row small { display: block; font-size: 17px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.when { display: flex; gap: 9px; align-items: center; color: var(--soft); margin: 0 0 12px; }
+.talk { display: grid; gap: 12px; margin: 14px 0 18px; }
+.talk > div { display: grid; grid-template-columns: 52px minmax(0, max-content) 34px; gap: 13px; align-items: center; justify-content: start; padding-right: 40px; }
+.talk > .me { grid-template-columns: 34px minmax(0, max-content) 52px; justify-content: end; padding: 0 0 0 40px; }
+.talk > .me > :first-child { grid-area: 1 / 3; } .talk > .me > :nth-child(2) { grid-area: 1 / 2; } .talk > .me > .bin { grid-area: 1 / 1; }
+.talk p { margin: 0; background: #fff; border-radius: 14px; padding: 9px 16px 10px; line-height: 1.25; font-size: 20px; }
+.talk .me p { background: #fff3bd; }
+.talk.edit > div { grid-template-columns: 52px minmax(0, 1fr) 34px; } .talk.edit > .me { grid-template-columns: 34px minmax(0, 1fr) 52px; }
+.talk textarea, .gapped input, .player input { background: #fff; border: 3px solid var(--ink); border-radius: 12px 15px 11px 16px; padding: 8px 14px; font-size: 20px; line-height: 1.25; min-height: 48px; width: 100%; resize: none; field-sizing: content; display: block; }
+.talk .me textarea { background: #fff8dc; }
+.swap { border-radius: 11px; } .swap:hover .face { background-color: var(--sun); }
+.talk .bin, .moment > .bin { width: 34px; height: 44px; display: grid; place-items: center; opacity: .7; } .talk .bin:hover, .moment > .bin:hover { opacity: 1; }
+.red { color: var(--red); min-height: 1.3em; margin: 8px 0 0; }
+.does.stack { display: grid; justify-items: start; }
+.button.gone { background-color: #cfe9c8; }
+.as-link { color: var(--blue); text-decoration: underline; font: inherit; display: inline; }
+.or { margin-top: 16px; }
+.mailbox { position: relative; display: grid; place-items: center; min-width: 38px; height: 38px; }
+.mailbox::after { content: attr(data-n); position: absolute; right: -3px; top: -3px; min-width: 21px; height: 21px; border-radius: 11px; background: var(--red); color: #fff; border: 2.2px solid var(--ink); font: 400 13px/17px var(--marker); text-align: center; padding: 0 3px; display: none; }
+.mailbox.new::after { display: block; }
+.mailbox.out::after { display: block; content: ""; min-width: 13px; width: 13px; height: 13px; background: var(--sun); }
+.mailbox.new img, .letters img { animation: ring-bell 2.6s 3; }
+@keyframes ring-bell { 0%, 40%, 100% { transform: none; } 6%, 18%, 30% { transform: rotate(-11deg) scale(1.06); } 12%, 24%, 36% { transform: rotate(10deg) scale(1.06); } }
+.letters { background-color: #fff3bd; padding-block: 2px; }
+.balloon { position: fixed; right: 14px; bottom: 76px; z-index: 22; background: #fffbe0; border-radius: 14px; padding: 12px 20px 13px; text-align: left; line-height: 1.25; box-shadow: 5px 6px 0 rgb(30 30 70 / .3); animation: rise .45s cubic-bezier(.3, 1.5, .6, 1) both; max-width: min(330px, 80vw); }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+.balloon b { font-family: var(--marker); font-weight: 400; font-size: 20px; display: block; }
+.count-dot { font: 400 14px/18px var(--marker); min-width: 22px; height: 22px; border-radius: 11px; background: var(--red); color: #fff; border: 2px solid var(--ink); text-align: center; }
+.post-way { background: #fff6cf; margin-bottom: 6px; }
+.note { background: #fff6cf; border-radius: 10px; padding: 11px 14px 13px; margin-top: 14px; } .note .button { margin-top: 2px; }
+.with.small-pic > .face { align-self: start; }
+.way.with { grid-template-columns: 74px minmax(0, 1fr); margin-top: 14px; padding: 14px 18px 16px; }
+.way.with > img { margin: 4px 0 0; }
+
+/* ---------------------------------------------------------------- moments: sentences with gaps */
+.moments { display: grid; gap: 18px; margin: 16px 0; }
+.moment { position: relative; background: #fff; border-radius: 14px; padding: 14px 56px 14px 20px; }
+.moment > .bin { position: absolute; right: 12px; top: 8px; }
+.gapped { font-size: 20px; line-height: 2.35; margin: 0 0 8px; }
+.gapped select, .gapped input, .step .gapped select { display: inline-block; width: auto; max-width: 100%; min-height: 40px; height: 40px; padding: 2px 8px; font-size: 19px; background: #fff6cf; border: 0; border-bottom: 3px solid var(--ink); border-radius: 7px 9px 0 0; vertical-align: middle; text-overflow: ellipsis; }
+.gapped input { width: 170px; } .gapped input[type=date] { width: 160px; }
+.gapped small { color: var(--soft); line-height: 1.3; }
+.gapped.small { font-size: 18px; margin: 6px 0 0; line-height: 2.2; } .gapped .button.quiet { min-height: 40px; padding: 0 8px 0 0; vertical-align: middle; }
+.player { display: inline-flex; gap: 8px; align-items: center; vertical-align: middle; }
+.moment .lines textarea { width: 100%; background: #fff; border: 3px solid var(--ink); border-radius: 7px 10px 6px 11px; padding: 8px 13px; font-size: 20px; line-height: 1.25; min-height: 48px; resize: none; field-sizing: content; display: block; }
+.card.mine { box-shadow: 0 0 0 5px var(--sun), 5px 7px 0 4px rgb(30 30 60 / .22); }
+.tabs a { padding-inline: 14px; }
+
+@media (max-width: 1280px) { .tabs a { font-size: 18px; padding-inline: 11px; gap: 6px; } .tabs { gap: 5px; } }
+@media (max-width: 820px) {
+  .row { gap: 11px; padding-right: 10px; } .row small { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .talk > div { gap: 9px; padding-right: 8px; } .talk > .me { padding-left: 8px; } .talk:not(.edit) > div { grid-template-columns: 52px minmax(0, max-content); } .talk:not(.edit) > .me { grid-template-columns: minmax(0, max-content) 52px; } .talk:not(.edit) > .me > :first-child { grid-area: 1 / 2; } .talk:not(.edit) > .me > :nth-child(2) { grid-area: 1 / 1; }
+  .talk p, .talk textarea { font-size: 18px; }
+  .moment { padding: 12px 14px 12px; } .moment > .bin { position: static; float: right; margin: -4px -6px 0 4px; }
+  .gapped { font-size: 18px; } .gapped select, .step .gapped select { font-size: 17px; }
+  .balloon { bottom: 70px; }
+}
+@media (max-width: 430px) { .mailbox { min-width: 34px; } .way.with { grid-template-columns: 54px minmax(0, 1fr); gap: 12px; } }

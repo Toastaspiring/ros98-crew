@@ -1,0 +1,26 @@
+name: Post for a colleague
+description: A conversation somebody suggests, an answer, or a line for somebody else. The site fills this in for you.
+title: "Post"
+labels: ["post"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Nearly there!** Everything below comes from https://toastaspiring.github.io/ros98-crew. Press the green button, and Pat at the front desk brings the letter to the right person.
+        If this form is empty, please start [over there](https://toastaspiring.github.io/ros98-crew/#post).
+  - type: textarea
+    id: words
+    attributes:
+      label: The words
+      description: Only for people who like to read along. What counts is the code below.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: The letter, signed and sealed. Please do not open it, it is not addressed to you.
+      render: text
+    validations:
+      required: true

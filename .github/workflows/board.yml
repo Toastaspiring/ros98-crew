@@ -21,9 +21,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Keep the list
         run: |
-          git diff --quiet && exit 0
+          git add README.md data/board.json
+          git diff --cached --quiet && exit 0
           git config user.name "Reception robot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Who is here"
+          git commit -m "Who is here"
           git pull --rebase
           git push

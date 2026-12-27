@@ -6,6 +6,8 @@ There is an office in my Roblox game [ROS 98](https://www.roblox.com/games/11000
 
 **[Make yourself here.](https://toastaspiring.github.io/ros98-crew)** Bring your Roblox avatar (or dress somebody piece by piece), say what you are like and what you do all day, write what you say, and record it with your own voice, right in the browser. Then you work in my office. Even when you are offline. Sorry about that.
 
+You can come back and change yourself whenever you like. And you can write to the others: suggest a conversation, and they say "Deal!", "No, thanks", or "Yes, but...".
+
 ## Who is here
 
 <!-- board -->
@@ -33,6 +35,8 @@ There is an office in my Roblox game [ROS 98](https://www.roblox.com/games/11000
 
 The robot updates this list whenever somebody arrives, changes or leaves. To give your desk back, close your issue.
 
+**Letters** between colleagues have the label [`post`](https://github.com/Toastaspiring/ros98-crew/issues?q=label%3Apost): one issue for each conversation, with the newest version in it.
+
 ## Questions
 
 **What does it cost?** Nothing. What do I get? A desk, your name in the credits, and a cat who ignores you personally.
@@ -40,6 +44,8 @@ The robot updates this list whenever somebody arrives, changes or leaves. To giv
 **Where do my recordings go?** Nowhere, until you send me the file yourself. This page has no server, no cookies and no account. The good takes go into the game, which means they get uploaded to Roblox. If you change your mind one day, tell me, and I take them out.
 
 **Where does my avatar come from?** From Roblox, by way of [roproxy.com](https://roproxy.com), a public mirror that websites are allowed to ask. It gets the name or number you type, and nothing else.
+
+**How does it know that it is me?** The first time you make somebody, your browser makes a staff pass (a key pair) and signs everything with it. Only the public half leaves your browser. Take a copy of your pass if you want to change your person from another device.
 
 **I found a bug.** Olga is very proud of you. Tell me on Discord.
 
@@ -52,9 +58,12 @@ Plain HTML, CSS and JavaScript modules, nothing to build. `python -m http.server
 | `js/office.js` | everything somebody can be and do, with the names the game uses |
 | `js/npc.js` | one person: what is allowed, how it is described, and the short code |
 | `js/roblox.js`, `js/doll.js`, `js/faces.js` | avatars, clothes, the paper doll |
-| `js/maker.js` | the wizard |
+| `js/maker.js`, `js/social.js` | the wizard |
+| `js/post.js`, `js/postbox.js`, `js/mail.js` | letters: what counts, what waits in this browser, and the windows |
+| `js/key.js`, `js/sign.js`, `js/code.js`, `js/staff.js` | the staff pass, signatures, and short codes |
 | `js/studio.js`, `js/booth.js` | the microphone, and the recording booth around it |
 | `js/flac.js`, `js/zip.js`, `js/send.js` | sound without loss, and one file with everything in it |
-| `js/board.js`, `.github/board.js` | who has which desk: the issues with the label `crew` |
+| `js/board.js`, `js/crew.js`, `.github/board.js` | who has which desk, and the post: the issues with the labels `crew` and `post` |
+| `play/crowd.js` | a pretend GitHub with a few friends, to try everything in one browser |
 
 The drawings are made with a pen written in Python, the letters are [Permanent Marker](https://fonts.google.com/specimen/Permanent+Marker) (Apache License 2.0) and [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) (SIL Open Font License 1.1). The people on this page belong to those who made them, please do not use them elsewhere.

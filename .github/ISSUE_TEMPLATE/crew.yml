@@ -39,5 +39,6 @@ body:
     attributes:
       label: Code
       description: Looks, personality, routine and words, squeezed into one line. Please do not touch, it bites.
+      render: text
     validations:
       required: true
