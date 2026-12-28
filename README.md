@@ -31,6 +31,8 @@ You can come back and change yourself whenever you like. And you can write to th
 | 14 | *Rob* | *placeholder* | | free |
 | 15 | *Dana* | *placeholder* | | free |
 | 16 | *Finn* | *placeholder* | | free |
+
+[Conversations](https://github.com/Toastaspiring/ros98-crew/issues?q=label%3Apost): 0 agreed, 1 still being argued about.
 <!-- /board -->
 
 The robot updates this list whenever somebody arrives, changes or leaves. To give your desk back, close your issue.
