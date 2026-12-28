@@ -11,25 +11,25 @@ You can come back and change yourself whenever you like. And you can write to th
 ## Who is here
 
 <!-- board -->
-**15 of 16 desks are free.**
+**14 of 16 desks are free.**
 
 | Desk | Name | Job | Made by | |
 | --: | --- | --- | --- | --- |
 | 1 | **[Tooooste](https://github.com/Toastaspiring/ros98-crew/issues/2)** | founder | Tooooste | signed, voice on its way |
-| 2 | *Kevin* | *placeholder* | | free |
-| 3 | *Ana* | *placeholder* | | free |
-| 4 | *Ben* | *placeholder* | | free |
-| 5 | *Mo* | *placeholder* | | free |
-| 6 | *Priya* | *placeholder* | | free |
-| 7 | *Walt* | *placeholder* | | free |
-| 8 | *Zoe* | *placeholder* | | free |
-| 9 | *Luis* | *placeholder* | | free |
-| 10 | *Mina* | *placeholder* | | free |
-| 11 | *Pat* | *placeholder* | | free |
-| 12 | *Olga* | *placeholder* | | free |
-| 13 | *Rob* | *placeholder* | | free |
-| 14 | *Dana* | *placeholder* | | free |
-| 15 | *Ivy* | *placeholder* | | free |
+| 2 | **[Izzy](https://github.com/Toastaspiring/ros98-crew/issues/9)** | Assistant to the cat | Izzy\! | signed, voice on its way |
+| 3 | *Kevin* | *placeholder* | | free |
+| 4 | *Ana* | *placeholder* | | free |
+| 5 | *Ben* | *placeholder* | | free |
+| 6 | *Mo* | *placeholder* | | free |
+| 7 | *Priya* | *placeholder* | | free |
+| 8 | *Walt* | *placeholder* | | free |
+| 9 | *Zoe* | *placeholder* | | free |
+| 10 | *Luis* | *placeholder* | | free |
+| 11 | *Mina* | *placeholder* | | free |
+| 12 | *Pat* | *placeholder* | | free |
+| 13 | *Olga* | *placeholder* | | free |
+| 14 | *Rob* | *placeholder* | | free |
+| 15 | *Dana* | *placeholder* | | free |
 | 16 | *Finn* | *placeholder* | | free |
 <!-- /board -->
 
