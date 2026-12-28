@@ -1,12 +1,11 @@
 // The Employee Setup Wizard: from a Roblox name to a colleague.
 import { crewForm } from './board.js';
-import { speak } from './booth.js';
 import { data, inbox, news, outbox, passOf, taken } from './crew.js';
 import { ink } from './ink.js';
 import { all } from './lines.js';
 import { send } from './mail.js';
 import { clean, describe, lines, missing, newLine, pack, roll, title } from './npc.js';
-import { ACTS, APPS, GESTURES, GREETINGS, HOW_OFTEN, JOBS, ORDER, PLACES, ROBOTS, SCENES, SHIFTS, TRAITS, WALKS } from './office.js';
+import { ACTS, APPS, GESTURES, GREETINGS, HOW_OFTEN, JOBS, ORDER, PLACES, SCENES, SHIFTS, TRAITS, WALKS } from './office.js';
 import { COLORS, npcBadge } from './people.js';
 import { trouble } from './polite.js';
 import { KINDS, avatar, bundle, findUser, item, outfit, outfits, pictures, search, wanted, wear, wearable } from './roblox.js';
@@ -227,14 +226,10 @@ function voice() {
     go.replaceChildren(n > 0 && h('a', { class: 'button big', href: `#talk-${npc.id}`, 'data-ink': 3.4, 'data-round': 12, 'data-boil': true }, a ? (a < n ? 'Go on recording' : 'Listen, or do it again') : 'Open the recorder'));
     ink(go);
   });
-  const pick = h('select', { id: 'robot', onchange: () => { npc.robot[0] = pick.value; save(); } }, Object.entries(ROBOTS).map(([k, t]) => h('option', { value: k, selected: k === npc.robot[0] }, t)));
-  const say = () => speak(any(lines(npc))?.text ?? 'Hello. I am the replacement.', [1 + npc.robot[1] / 8, npc.robot[2]]);
   return [head('Now say it!', 'This is the best part. You get every line on paper, with the words to lean on and a melody. Record it as often as you like.'),
     beside('me-listen', 'Tooooste at the microphone', state, go),
     h('div', { class: 'way' }, h('h3', {}, 'Overtime'), h('p', {}, 'There are lines that everybody in the office says.'), extra, h('div', { class: 'does' }, h('a', { class: 'button', href: `#talk-${npc.id}-overtime`, 'data-ink': 3, 'data-round': 12, 'data-boil': true }, 'Do some overtime'))),
-    h('div', { class: 'way' }, h('h3', {}, 'No voice today?'), h('p', {}, 'Then a robot speaks for you. He is very proud of it. He also does everything you have not recorded.'),
-      h('div', { class: 'two' }, field('Which robot', pick), h('div', { class: 'scales' }, pips(Math.round((npc.robot[1] + 6) / 3), (v) => { npc.robot[1] = v * 3 - 6; save(); }, { label: 'Pitch', left: 'low', right: 'high' }), pips(Math.round((npc.robot[2] - 0.8) / 0.1), (v) => { npc.robot[2] = Math.round((0.8 + v * 0.1) * 100) / 100; save(); }, { label: 'Speed', left: 'slow', right: 'fast' }))),
-      h('div', { class: 'does' }, button('Something like this', say), h('small', { class: 'fine' }, '(The one in the game is a bit better.)')))];
+    h('div', { class: 'way' }, h('h3', {}, 'No voice today?'), h('p', {}, 'No problem. Whatever you have not recorded appears in a speech bubble, without a sound. You can come back and say it any day.'))];
 }
 
 // ------------------------------------------------------------------ the contract

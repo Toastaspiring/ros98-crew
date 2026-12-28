@@ -9,9 +9,11 @@ const part = (v, a, b, other) => (Number.isFinite(+v) ? Math.min(b, Math.max(a, 
 export const one = (v, list, other) => (Object.hasOwn(list, v) ? v : other);
 const color = (v, other = null) => (/^#[0-9a-f]{6}$/i.test(v ?? '') ? v.toLowerCase() : other);
 
+/** What people write between two stars when they do not say it but do it: *sigh* stays, as (sigh). */
+const NOISE = /^(sigh|gasp|yawn|giggle|laugh|chuckle|cough|shrug|groan|sniff|whisper|gulp|hum|sob|scream|wink|wave|nod|cry|pout|faint)(s|es)?$|^cries$/i;
 /** Plain words: no markup, no links, no control characters, not too long. */
 export function words(v, most) {
-  const s = String(v ?? '').replace(/https?:\/\/\S+|www\.\S+/gi, '').replace(/<[^>]*>/g, '').replace(/[<>`{}[\]\\|*~]/g, '').replace(/[\p{C}\p{Z}]+/gu, ' ').trim();
+  const s = String(v ?? '').replace(/\*\s*([^*\n]{1,40}?)\s*\*/g, (_, t) => (/\s/.test(t) || NOISE.test(t) ? `(${t})` : t)).replace(/https?:\/\/\S+|www\.\S+/gi, '').replace(/<[^>]*>/g, '').replace(/[<>`{}[\]\\|*~]/g, '').replace(/[\p{C}\p{Z}]+/gu, ' ').trim();
   return [...s].slice(0, most).join('').trim();
 }
 /** A name: words, but only letters, numbers and a few signs. */
