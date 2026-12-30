@@ -53,6 +53,10 @@ The robot updates this list whenever somebody arrives, changes or leaves. To giv
 
 **I found a bug.** Olga is very proud of you. Tell me on Discord.
 
+## Thanks
+
+The voices over the loudspeakers in the office are from [Freesound](https://freesound.org): ["Code Red"](https://freesound.org/s/371106/), ["Janitor Page"](https://freesound.org/s/371113/) and ["Hypertension Announcement"](https://freesound.org/s/371114/) by mccormick_iain, and ["martin"](https://freesound.org/s/140212/) by AmyGee, all under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). I shortened them and made them sound like an old loudspeaker. The chime is ["Store Public Addess Chimes2"](https://freesound.org/s/238428/) by nigelcoop (CC0).
+
 ## For people who read code
 
 Plain HTML, CSS and JavaScript modules, nothing to build. `python -m http.server` in this folder, and it runs. `node --test` tests the parts that do not need a screen.
