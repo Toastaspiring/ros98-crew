@@ -39,11 +39,26 @@ The robot updates this list whenever somebody arrives, changes or leaves. To giv
 
 **Letters** between colleagues have the label [`post`](https://github.com/Toastaspiring/ros98-crew/issues?q=label%3Apost): one issue for each conversation, with the newest version in it.
 
+## On the air
+
+There are loudspeakers in the ceiling of the office. Now and then somebody says something over them, and that can be you: **[make an announcement](https://toastaspiring.github.io/ros98-crew/#air)**. One sentence, your voice, and you hear right away how it sounds in there. I listen to every single one before anybody else does. (Really. That is my whole evening.)
+
+<!-- air -->
+**4 on the air**.
+
+| Ding dong... | Said by | |
+| --- | --- | --- |
+| We have a code red, an unmarked code red in the fridge\. If nobody wants it, I will gladly take it\. | mccormick\_iain | **in the game** |
+| Paging all janitorial staff to the cafeteria\. There is, um, soup, just everywhere\. | mccormick\_iain | **in the game** |
+| We have a strong case of hypertension next door\. | mccormick\_iain | **in the game** |
+| Martin, your first appointment has arrived\. | AmyGee | **in the game** |
+<!-- /air -->
+
 ## Questions
 
 **What does it cost?** Nothing. What do I get? A desk, your name in the credits, and a cat who ignores you personally.
 
-**Where do my recordings go?** Nowhere, until you send me the file yourself. This page has no server, no cookies and no account. The good takes go into the game, which means they get uploaded to Roblox. If you change your mind one day, tell me, and I take them out.
+**Where do my recordings go?** Nowhere, until you send me the file yourself. (An announcement is small enough to travel inside the form on GitHub, as a very long code. If you do not want that, send it to me as a file.) This page has no server, no cookies and no account. The good takes go into the game, which means they get uploaded to Roblox. If you change your mind one day, tell me, and I take them out.
 
 **Where does my avatar come from?** From Roblox, by way of [roproxy.com](https://roproxy.com), a public mirror that websites are allowed to ask. It gets the name or number you type, and nothing else.
 
@@ -73,6 +88,9 @@ Plain HTML, CSS and JavaScript modules, nothing to build. `python -m http.server
 | `js/studio.js`, `js/booth.js` | the microphone, and the recording booth around it |
 | `js/flac.js`, `js/zip.js`, `js/send.js` | sound without loss, and one file with everything in it |
 | `js/board.js`, `js/crew.js`, `.github/board.js` | who has which desk, and the post: the issues with the labels `crew` and `post` |
-| `play/crowd.js` | a pretend GitHub with a few friends, to try everything in one browser |
+| `js/air.js`, `js/ear.js`, `js/horn.js` | announcements: the page, how to hear them, and what the loudspeaker does to a voice |
+| `js/squeeze.js`, `js/call.js`, `js/onair.js` | a voice so small that it fits into a form, what an announcement is, and what has become of it |
+| `js/desk.js`, `.github/air.js` | my desk, where I say yes or no, and the robot that does what I say |
+| `play/crowd.js`, `play/desk.js` | a pretend GitHub with a few friends, to try everything in one browser |
 
 The drawings are made with a pen written in Python, the letters are [Permanent Marker](https://fonts.google.com/specimen/Permanent+Marker) (Apache License 2.0) and [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) (SIL Open Font License 1.1). The people on this page belong to those who made them, please do not use them elsewhere.

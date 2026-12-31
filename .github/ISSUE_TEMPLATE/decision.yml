@@ -1,0 +1,18 @@
+name: Yes or no
+description: Only for Tooooste. His desk on the site fills this in.
+title: "A decision"
+labels: ["decision"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **For Tooooste.** This comes from [the desk](https://toastaspiring.github.io/ros98-crew/#desk). Press the green button, and Pat does the rest.
+        You are somebody else? You can send this, but only Olga will read it, and she will smile.
+  - type: textarea
+    id: says
+    attributes:
+      label: What Tooooste says
+      description: "One line for each: yes 14, or no 15 and why."
+      render: text
+    validations:
+      required: true

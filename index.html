@@ -39,6 +39,7 @@
         <button type="button" class="button letters" id="letters" hidden data-ink="3" data-round="12" data-boil><img src="img/ui/mail.webp" alt="" width="36" height="36"> You have post</button>
         <span id="mine" hidden><a class="button" href="#" data-ink="3" data-round="12" data-boil>Go on</a></span>
         <a class="button" href="#office" data-ink="3" data-round="12" data-boil>Who is here?</a>
+        <a class="button" href="#air" data-ink="3" data-round="12" data-boil><img src="img/ui/speaker.webp" alt="" width="30" height="30"> Ding dong!</a>
       </p>
     </div>
     <img class="host" src="img/me-hello.webp" width="562" height="729" alt="Tooooste's avatar waves at you. Red hair, Christmas sweater, and a snow globe instead of a helmet.">
@@ -57,6 +58,23 @@
     <ol class="cards" id="cards"></ol>
     <p class="nobody" id="nobody" hidden></p>
     <div class="status"><span id="news" role="status">Asking GitHub who is here...</span><a data-repo="/issues?q=label%3Acrew" href="#office">The same list on GitHub</a></div>
+  </section>
+
+  <section class="win" id="air" data-ink="4.2">
+    <div class="title" data-ink="3.4" data-under><img src="img/ui/speaker.webp" alt="" width="30" height="30"><h2>The loudspeakers</h2><span class="extra" id="air-tally"></span><span class="knobs" aria-hidden="true"><i data-knob="fold">_</i><i data-knob="big">▢</i><i data-knob="drop">×</i></span></div>
+    <div class="air">
+      <div class="air-hello">
+        <img class="horn" src="img/ui/horn.webp" width="768" height="614" alt="An old loudspeaker">
+        <p class="lead">There are loudspeakers in the ceiling of the office. Now and then somebody says something over them, and everybody has to listen.</p>
+        <p>That somebody can be you. One sentence, your voice, and you hear right away how it sounds in there. With all the crackles.</p>
+        <p class="does"><a class="button big" href="#say" data-ink="3.4" data-round="12" data-boil>Make an announcement</a></p>
+        <p class="fine">You do not need a desk for this. I listen to every single one first, and what I like goes into the game.</p>
+      </div>
+      <div class="air-list">
+        <ul class="my-calls" id="my-calls" hidden></ul>
+        <ol class="calls" id="calls"></ol>
+      </div>
+    </div>
   </section>
 
   <div class="pair" id="how">
@@ -92,8 +110,10 @@
       <details><summary>I don't have a good microphone.</summary><p>Take your phone, go to a room with a bed in it, and put a blanket over your head. You will look silly and sound great. Hold the phone a hand away from your mouth, a bit to the side.</p></details>
       <details><summary>I have an accent.</summary><p>Perfect, everybody has one. Keep yours. Just don't put on a fake one: Olga would notice, and she writes reports.</p></details>
       <details><summary>What happens to the people who are here now?</summary><p>They are placeholders. For every real person, one of them goes home. We have not told them yet. Please do not tell Ben, he only started on Monday.</p></details>
-      <details><summary>What happens to my recordings?</summary><p>They stay on your device until you send me the file. No upload, no account, no cookies. Then the good takes go into the game, which means they get uploaded to Roblox. If you change your mind one day, tell me and I take them out again.</p></details>
+      <details><summary>What happens to my recordings?</summary><p>They stay on your device until you send me the file. No upload, no account, no cookies. (Only announcements travel inside the form on GitHub, as a very long code. You can send those as a file, too.) Then the good takes go into the game, which means they get uploaded to Roblox. If you change your mind one day, tell me and I take them out again.</p></details>
       <details><summary>Where does my avatar come from?</summary><p>From Roblox, by way of roproxy.com, a public mirror that websites are allowed to ask. It gets the name you type, and nothing else.</p></details>
+      <details><summary>Who decides what comes out of the loudspeakers?</summary><p>I do. I listen to every announcement, and it only goes on the air when I say yes. If I say no, I tell you why. Usually it is the fan.</p></details>
+      <details><summary>How often does the office hear my announcement?</summary><p>Nobody knows. Some days there are two, some days none, and never in the evening. That is what makes it exciting. (The boss has asked for fewer.)</p></details>
       <details><summary>Can I swear?</summary><p>No. Roblox would turn it into #####, and it is hard to say ##### with feeling. Olga reads everything before it goes on the board. No links and no phone numbers either.</p></details>
       <details><summary>I'm not 18 yet.</summary><p>No problem. Just ask a parent first, please, and use a nickname. They may not laugh at the donut lines, but ask anyway.</p></details>
       <details><summary>What time is it in the office?</summary><p>A whole day takes 21 minutes. At nine it gets busy, at five most people stamp their card and go home. At night only a few stay, somebody lights a fire on the roof, and nobody has to do anything.</p></details>
@@ -109,6 +129,8 @@
 
 <main id="maker" hidden></main>
 <main id="booth" hidden></main>
+<main id="say" hidden></main>
+<main id="desk" hidden></main>
 
 <footer class="bar">
   <button type="button" class="start" id="start" aria-haspopup="menu" aria-expanded="false" data-ink="3" data-round="8"><img src="img/ui/logo.png" alt="" width="28" height="28">Start</button>
@@ -122,6 +144,8 @@
   <div>
     <button type="button" role="menuitem" data-do="new"><img src="img/ui/computer.webp" alt="" width="34" height="34">Make somebody</button>
     <button type="button" role="menuitem" data-do="mine"><img src="img/ui/cd.webp" alt="" width="34" height="34">My people</button>
+    <a role="menuitem" href="#say"><img src="img/ui/speaker.webp" alt="" width="34" height="34">Make an announcement</a>
+    <a role="menuitem" href="#desk" id="my-desk" hidden><img src="img/ui/key.webp" alt="" width="34" height="34"><span>My desk</span></a>
     <button type="button" role="menuitem" data-do="post"><img src="img/ui/mail.webp" alt="" width="34" height="34">Post</button>
     <button type="button" role="menuitem" data-do="pass"><img src="img/ui/key.webp" alt="" width="34" height="34">My staff pass</button>
     <a role="menuitem" href="#office"><img src="img/ui/user.webp" alt="" width="34" height="34">The office</a>

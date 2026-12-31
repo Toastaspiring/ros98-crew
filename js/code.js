@@ -11,10 +11,11 @@ export async function close(kind, data, pass) {
 
 /** All codes of a kind in a text. (Some programs break long lines, so there is a second look without the gaps.) */
 export function find(kind, text) {
-  const look = (s) => s.match(new RegExp(`\\b${kind}\\.[\\w-]{10,9000}(?:\\.[\\w-]{86}\\.[\\w-]{86}(?![\\w-]))?`, 'g')) ?? [];
+  // (an announcement has its sound inside)
+  const look = (s) => s.match(new RegExp(`\\b${kind}\\.[\\w-]{10,${kind === 'A98' ? 60000 : 9000}}(?:\\.[\\w-]{86}\\.[\\w-]{86}(?![\\w-]))?`, 'g')) ?? [];
   const s = String(text ?? ''), found = look(s), whole = (l) => l.filter((c) => c.split('.').length === 4).length;
   if (found.length && whole(found) === found.length) return found;
-  const again = look(s.replace(/\s+(?=[RT]98\.)/g, '|').replace(/\s+/g, ''));
+  const again = look(s.replace(/\s+(?=[ART]98\.)/g, '|').replace(/\s+/g, ''));
   return whole(again) > whole(found) || !found.length ? again : found;
 }
 

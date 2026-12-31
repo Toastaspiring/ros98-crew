@@ -1,7 +1,9 @@
 // ROS 98 Crew: the office with its 16 desks, the post, and the way from there to the wizard and the recording booth.
+import { air, drawAir, leaveSay, openSay, point, tune } from './air.js';
 import { DESKS, REPO } from './board.js';
 import { leaveBooth, openBooth } from './booth.js';
 import { board, data, inbox, mineHere, news, outbox, refresh, seats } from './crew.js';
+import { his, knock, leaveDesk, openDesk } from './desk.js';
 import { portrait, prepare } from './faces.js';
 import { ink } from './ink.js';
 import { mine as ours } from './key.js';
@@ -107,9 +109,25 @@ function drawPost() {
   }
   told = asks;
 }
+/** For Tooooste: what waits on his desk. */
+let rang = 0;
+function drawDesk() {
+  const n = his() ? air.ask.length : 0;
+  $('#my-desk').hidden = !his();
+  $('#my-desk span').textContent = n ? `My desk (${n})` : 'My desk';
+  if (n > rang && !$('dialog[open]') && !location.hash.startsWith('#desk')) {
+    const p = h('button', { type: 'button', class: 'balloon', 'data-ink': 3, 'data-round': 14, onclick: () => { p.remove(); location.hash = 'desk'; } }, h('b', {}, 'Ding dong!'), h('span', {}, `${many(n, 'announcement')} on your desk.`));
+    $('.balloon')?.remove();
+    document.body.append(p);
+    ink(p);
+    setTimeout(() => p.remove(), 14000);
+  }
+  rang = n;
+}
 $('#post').addEventListener('click', () => openPost());
 $('#letters').addEventListener('click', () => openPost());
-addEventListener('board', () => { drawBoard(); drawPost(); });
+addEventListener('board', () => { drawBoard(); drawPost(); drawDesk(); });
+addEventListener('air', drawDesk);
 addEventListener('person', () => { drawMine(); drawPost(); route(); });
 addEventListener('list', refresh);
 for (const b of document.querySelectorAll('.filter button')) b.addEventListener('click', () => { shown = b.dataset.show; drawOffice(); });
@@ -217,8 +235,10 @@ function route() {
   $('dialog[open]')?.close();
   leaveBooth();
   closeMaker();
-  const old = (what === 'me' || what === 'talk') && drafts.get(who), npc = old && clean(old);
-  for (const k of ['home', 'maker', 'booth']) $('#' + k).hidden = k !== (npc ? (what === 'me' ? 'maker' : 'booth') : 'home');
+  leaveSay();
+  leaveDesk();
+  const old = (what === 'me' || what === 'talk') && drafts.get(who), npc = old && clean(old), alone = id === 'say' || what === 'desk' ? what : '';
+  for (const k of ['home', 'maker', 'booth', 'say', 'desk']) $('#' + k).hidden = k !== (npc ? (what === 'me' ? 'maker' : 'booth') : alone || 'home');
   const task = $('#task-npc');
   if (npc) {
     task.hidden = false;
@@ -232,12 +252,28 @@ function route() {
     return what === 'me' ? openMaker($('#maker'), npc, part) : talk(npc, part);
   }
   task.removeAttribute('aria-current');
+  if (alone) {
+    $('#task-office').removeAttribute('aria-current');
+    document.title = `${what === 'say' ? 'An announcement' : "Tooooste's desk"} - ROS 98 Crew`;
+    scrollTo({ top: 0, behavior: 'instant' });
+    return what === 'say' ? openSay($('#say')) : desk(id.slice(5));
+  }
   $('#task-office').setAttribute('aria-current', 'page');
   document.title = 'ROS 98 Crew';
   drawMine();
+  drawAir();
+  if (what === 'air' && who) return tuned.then(() => point(who));
   if (id === 'new') return hire();
   if (what === 'post') return post(id.slice(5));
   if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+}
+
+/** #desk, or #desk-<word>: his own link, which opens the door in this browser. */
+async function desk(word) {
+  if (word) { await knock(word); history.replaceState(null, '', '#desk'); }
+  await first;
+  if (location.hash.startsWith('#desk')) openDesk($('#desk'));
+  drawDesk();
 }
 
 /** A link to the post: #post, or #post-T98... with a letter in it. */
@@ -255,5 +291,5 @@ for (const a of document.querySelectorAll('[data-repo]')) a.href = `https://gith
 drawOffice();
 ink();
 clock();
-const first = refresh();
+const first = refresh(), tuned = tune();
 route();

@@ -250,13 +250,13 @@ const DIAL = [[-34, -52], [-20, -44], [-10, -27], [-7, -17], [-5, -8], [-3, 2], 
 let level = -60, hot = 0;
 studio.onlevel = (loud, peak) => { level = loud + 17; if (peak > 0.985) hot = performance.now(); studio.onhear?.(loud, peak); };
 
-function needleLoop() {
+export function needleLoop() {
   if (needleLoop.on) return;
   needleLoop.on = true;
   let angle = -52;
   const step = () => {
-    const dials = document.querySelectorAll('.vu');
-    if (!dials.length || !B) { needleLoop.on = false; return; }
+    const dials = [...document.querySelectorAll('.vu')].filter((d) => d.offsetParent);
+    if (!dials.length) { needleLoop.on = false; return; }
     const v = studio.ready ? Math.max(-34, Math.min(6, level)) : -34;
     let i = 0;
     while (i < DIAL.length - 2 && v > DIAL[i + 1][0]) i++;
@@ -314,14 +314,14 @@ function trouble(e) {
 }
 
 /** Opens the microphone; the first time (or when asked) with a look at the needle. */
-async function soundCheck(ask = false) {
+export async function soundCheck(ask = false) {
   if (!canRecord()) { trouble('cannot'); return false; }
   const wants = () => ({ clean: memo.get('clean', false), device: memo.get('device', '') });
   if (!ask && memo.get('checked', false)) {
     comment('Your browser may ask for the microphone. Say yes.');
     try { await studio.open(wants()); return true; } catch (e) { trouble(e); return false; }
   }
-  if (B.mode === 'rec' || B.mode === 'count') cancel();
+  if (B?.mode === 'rec' || B?.mode === 'count') cancel();
   const me = B;
   const text = h('p', { role: 'status' }, 'Your browser asks whether I may use the microphone. Please say yes.');
   const vu = h('div', { class: 'vu', 'data-ink': 3.4, 'data-round': 9 }, h('img', { src: 'img/ui/vu.webp', alt: 'A needle that shows how loud you are', width: 676, height: 390 }), h('span', { html: '<svg viewBox="0 0 260 150" aria-hidden="true"><line class="needle" x1="130" y1="178" x2="130" y2="44"/></svg>', style: 'display:contents' }));

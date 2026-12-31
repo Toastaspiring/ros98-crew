@@ -1,0 +1,31 @@
+name: An announcement
+description: Something for the loudspeakers in the office, with your voice inside. The site fills this in for you.
+title: "Announcement by "
+labels: ["announcement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Nearly on the air!** This comes from https://toastaspiring.github.io/ros98-crew. The site has copied your recording: click into the last field, paste it, and press the green button.
+        Tooooste listens to it first. If this form is empty, please start [over there](https://toastaspiring.github.io/ros98-crew/#air).
+  - type: input
+    id: by
+    attributes:
+      label: By
+      description: The name for the credits. A nickname is fine.
+    validations:
+      required: true
+  - type: input
+    id: words
+    attributes:
+      label: What it says
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: Paste it here (Ctrl+V, or hold your finger on the field). It is long, because your voice is in it. Really.
+      render: text
+    validations:
+      required: true

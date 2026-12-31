@@ -72,15 +72,16 @@ export class Studio {
     const speaks = loud > Math.max(-46, Math.min(-24, this.floor + 12));
     if (speaks) { this.run = (this.run ?? 0) + 1; if (this.run > 2) this.spoke = now; } else this.run = 0;
     if (this.patience && this.spoke && now - this.spoke > this.patience) this.stop('quiet');
-    else if (now - this.since > 60) this.stop('long');
+    else if (now - this.since > this.most) this.stop('long');
   }
 
-  /** patience: stop by itself after so many seconds of silence (0: never) */
-  record(patience = 0) {
+  /** patience: stop by itself after so many seconds of silence (0: never). most: and after so many in any case */
+  record(patience = 0, most = 60) {
     if (!this.ready || this.recording) return;
     this.hushed();
     this.pieces = this.before.slice();
     this.patience = patience;
+    this.most = most;
     this.spoke = 0; this.run = 0;
     this.since = this.ctx.currentTime;
     this.recording = true;

@@ -2,6 +2,8 @@ name: The robot at the reception
 on:
   issues:
     types: [opened, edited, closed, reopened, deleted, labeled, unlabeled]
+  issue_comment:
+    types: [created]
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,6 +13,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   board:
+    # (an answer only matters when it comes from the owner: "yes" or "no" to an announcement)
+    if: github.event_name != 'issue_comment' || github.event.comment.user.login == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -19,9 +23,13 @@ jobs:
         run: node .github/board.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Listen to the loudspeaker
+        run: node .github/air.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Keep the list
         run: |
-          git add README.md data/board.json
+          git add -A README.md data/board.json data/air.json data/air
           git diff --cached --quiet && exit 0
           git config user.name "Reception robot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
