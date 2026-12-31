@@ -1,7 +1,7 @@
 // The robot at the loudspeaker. It opens every announcement that comes in, puts it on Tooooste's desk, and does what he says:
 // a yes brings the sound into data/air/ and the words onto the site, a no takes everything away again. It works with the same rules
 // as the site (js/onair.js). Yes and no only count when they come from the owner of the project.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { REPO, labels } from '../js/board.js';
 import { bad, long } from '../js/call.js';
 import { CALL, DECISION, FIX, GAME, OWNER, STATE, answer, callText, decisions, print, read } from '../js/onair.js';
@@ -108,6 +108,8 @@ for (const issue of issues) {
 // ------------------------------------------------------------------ the list
 const list = { on: [...given, ...on], ask, no: no.slice(-40) };
 writeFileSync(LIST, JSON.stringify(list, null, 1) + '\n');
+// (sounds that nobody needs any more, when somebody has deleted a whole issue for example)
+if (existsSync('data/air')) for (const f of readdirSync('data/air')) if (!list.on.some((x) => `${x.id}.txt` === f)) rmSync(`data/air/${f}`);
 const rows = list.on.map((x) => `| ${md(x.words)} | ${x.url ? `[${md(x.by)}](${x.url})` : md(x.by)} | ${x.game || !x.issue ? '**in the game**' : 'on its way into the game'} |`);
 const readme = readFileSync('README.md', 'utf8'), next = readme.replace(/(<!-- air -->)[\s\S]*(<!-- \/air -->)/, (_, a, b) => `${a}\n${[`**${list.on.length} on the air**${ask.length ? `, and ${ask.length} on Tooooste's desk` : ''}.`, '', '| Ding dong... | Said by | |', '| --- | --- | --- |', ...rows].join('\n')}\n${b}`);
 if (next !== readme) writeFileSync('README.md', next);

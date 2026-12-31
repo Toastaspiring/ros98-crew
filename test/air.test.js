@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -34,7 +34,7 @@ async function work(list, { before, files = {}, comments = {} } = {}) {
     const { stdout } = await run(process.execPath, ['--import', './github.mjs', '.github/air.js', '--dry'], { cwd: dir, encoding: 'utf8', env: { ...process.env, GITHUB_REPOSITORY: 'x/y' } });
     const did = stdout.trim().split('\n').slice(0, -1).map((l) => { const [, method, path, body] = /^(\w+) (\S+) ?(.*)$/.exec(l); return { method, path, body: body && body !== 'undefined' ? JSON.parse(body) : null }; });
     const saved = JSON.parse(readFileSync(join(dir, 'data/air.json'), 'utf8')), there = (id) => existsSync(join(dir, `data/air/${id}.txt`)) && readFileSync(join(dir, `data/air/${id}.txt`), 'utf8');
-    return { did, saved, readme: readFileSync(join(dir, 'README.md'), 'utf8').split('<!-- air -->')[1].split('<!-- /air -->')[0], files: Object.fromEntries([...saved.on, ...saved.ask, ...saved.no].map((x) => [x.id, there(x.id)])), said: (n) => did.filter((d) => d.path === `/issues/${n}/comments`).map((d) => d.body.body).join('\n'), labels: (n) => did.filter((d) => d.path === `/issues/${n}/labels`).flatMap((d) => d.body.labels), shut: (n) => did.some((d) => d.path === `/issues/${n}` && d.body?.state === 'closed') };
+    return { did, saved, left: readdirSync(join(dir, 'data/air')), readme: readFileSync(join(dir, 'README.md'), 'utf8').split('<!-- air -->')[1].split('<!-- /air -->')[0], files: Object.fromEntries([...saved.on, ...saved.ask, ...saved.no].map((x) => [x.id, there(x.id)])), said: (n) => did.filter((d) => d.path === `/issues/${n}/comments`).map((d) => d.body.body).join('\n'), labels: (n) => did.filter((d) => d.path === `/issues/${n}/labels`).flatMap((d) => d.body.labels), shut: (n) => did.some((d) => d.path === `/issues/${n}` && d.body?.state === 'closed') };
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
@@ -132,4 +132,5 @@ test('his own go on the air at once, a closed one is taken back, and the first o
   const given = { id: 'afridge1', by: 'someone', words: 'We have a code red.', seconds: 13, given: 'CC BY 3.0' }, before = { on: [given], ask: [], no: [] }, c = call('Izzy', 'The boss is adorable.');
   const r = await work([issue(5, await form(c), boss)], { before }); assert.deepEqual(r.saved.on.map((x) => x.id), ['afridge1', c.id]); assert.ok(!/^@/.test(r.said(5)));
   const back = await work([issue(5, '', { ...as('on the air'), state: 'closed', comments: 1 })], { before: r.saved, files: { [c.id]: 'x' } }); assert.deepEqual(back.saved.on, [given]); assert.deepEqual(back.saved.no, []);
+  const lost = await work([], { before: r.saved, files: { afridge1: 'y', [c.id]: 'x' } }); assert.deepEqual(lost.left, ['afridge1.txt']); // somebody has deleted the whole issue
 });
