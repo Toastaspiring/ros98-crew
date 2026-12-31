@@ -44,7 +44,7 @@ The robot updates this list whenever somebody arrives, changes or leaves. To giv
 There are loudspeakers in the ceiling of the office. Now and then somebody says something over them, and that can be you: **[make an announcement](https://toastaspiring.github.io/ros98-crew/#air)**. One sentence, your voice, and you hear right away how it sounds in there. I listen to every single one before anybody else does. (Really. That is my whole evening.)
 
 <!-- air -->
-**5 on the air**.
+**4 on the air**.
 
 | Ding dong... | Said by | |
 | --- | --- | --- |
@@ -52,7 +52,6 @@ There are loudspeakers in the ceiling of the office. Now and then somebody says 
 | Paging all janitorial staff to the cafeteria\. There is, um, soup, just everywhere\. | mccormick\_iain | **in the game** |
 | We have a strong case of hypertension next door\. | mccormick\_iain | **in the game** |
 | Martin, your first appointment has arrived\. | AmyGee | **in the game** |
-| You again? Did you bring donuts? | [Test](https://github.com/Toastaspiring/ros98-crew/issues/14) | on its way into the game |
 <!-- /air -->
 
 ## Questions
